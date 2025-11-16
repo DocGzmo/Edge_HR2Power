@@ -16,6 +16,10 @@ class MyDataField extends WatchUi.DataField {
     // hidden var currentRatioPositionY;
     // hidden var currentRatioTextOrientation;
 
+    // --- Variablen für die Geräte-Dimensionen ---
+    hidden var totalScreenWidth as Number = 0;
+    hidden var totalScreenHeight as Number = 0;
+
     // --- Variablen für den gleitenden 15-Sekunden-Durchschnitt ---
     private var hrHistory as Array<Number> = [];
     private var powerHistory as Array<Number> = [];
@@ -83,6 +87,13 @@ class MyDataField extends WatchUi.DataField {
         // um den allerersten Frame-Aufbau zu unterstützen.
         //width = dc.getWidth();
         //height = dc.getHeight();
+
+        // --- Lese die gesamte Bildschirmgröße aus ---
+        var settings = System.getDeviceSettings();
+        if (settings != null) {
+            self.totalScreenWidth = settings.screenWidth;
+            self.totalScreenHeight = settings.screenHeight;
+        }
     }    
 
     // Der Konstruktor wird beim Start des Datafields aufgerufen
@@ -327,114 +338,181 @@ class MyDataField extends WatchUi.DataField {
     }
     
 
-    // onUpdate wird aufgerufen, um die Ansicht auf dem Bildschirm zu aktualisieren
+// onUpdate wird aufgerufen, um die Ansicht auf dem Bildschirm zu aktualisieren
     public function onUpdate(dc as Dc) as Void {
         // === ANFANG DER SPACE BESTIMMUNG ===
         
-        // 1. Hole die wahren Dimensionen für den *aktuellen* Slot
+        // 1. Hole die wahren Dimensionen für den *aktuellen* Slot 
         var currentWidth = dc.getWidth();
-        var currentHeight = dc.getHeight();
+        var currentHeight = dc.getHeight(); 
 
-        // 2. Ermittle die Fähigkeiten für den *aktuellen* Slot (als lokale Variablen)
-        var hasGraphSpace = (currentWidth >= 125 && currentHeight >= 101);
-        var hasAverageSpace = (currentWidth >= 150);
-
-        // 3. Berechne die Positionen für den *aktuellen* Slot (als lokale Variablen)
-        var localRatioPosX;
-        var localRatioPosY = 5;
-        var localRatioAlign;
-
-        if (hasAverageSpace) {
-            localRatioPosX = 5;
-            localRatioAlign = Graphics.TEXT_JUSTIFY_LEFT;
-        } else {
-            localRatioPosX = currentWidth / 2;
-            localRatioAlign = Graphics.TEXT_JUSTIFY_CENTER;
+        // 2. Fallback, falls onLayout nicht richtig funktioniert hat
+        //    oder wenn onUpdate vor onLayout aufgerufen wird
+        if (self.totalScreenWidth == 0) {
+            var settings = System.getDeviceSettings();
+            if (settings != null) {
+                self.totalScreenWidth = settings.screenWidth;
+                self.totalScreenHeight = settings.screenHeight;
+            }
         }
-        // === ENDE DER SPACE BESTIMMUNG ===
 
-        // Bildschirm-Setup
-        dc.setColor(Graphics.COLOR_TRANSPARENT, Graphics.COLOR_BLACK);
-        dc.clear();
-        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+        // 3. Berechne die Verhältnisse (Ratios)
+        //    Stelle sicher, dass nicht durch 0 geteilt wird
+        var widthRatio = 0.0f;
+        var heightRatio = 0.0f;
+        
+        if (self.totalScreenWidth > 0) {
+            widthRatio = currentWidth.toFloat() / self.totalScreenWidth.toFloat();
+        }
+        if (self.totalScreenHeight > 0) {
+            heightRatio = currentHeight.toFloat() / self.totalScreenHeight.toFloat();
+        }
 
-        // --- Haupt-Anzeige: Aktuelles 15s-Verhältnis ---
-        var ratioString = currentRatio.format("%.2f");
-        dc.drawText(localRatioPosX, localRatioPosY, Graphics.FONT_NUMBER_MEDIUM, ratioString, localRatioAlign);
-        dc.drawText(localRatioPosX, 45, Graphics.FONT_XTINY, "Watt / HR (15s)", localRatioAlign);
+        // 4. Definiere Layouts basierend auf den Ratios
+        //    (Diese Werte sind gute Startpunkte, passe sie bei Bedarf an)
+        
+        // z.B. 1er-Feld (breit und hoch)
+        var isLargeLayout = (widthRatio > 0.49) && (heightRatio > 0.49); 
+        
+        // z.B. 2er-Feld (breit, aber nicht hoch)
+        var isMediumLayout = (widthRatio > 0.49) && (heightRatio <= 0.49); 
+        
+        // Alles andere (z.B. 4er, 6er, 8er-Feld)
+        // var isSmallLayout = (widthRatio <= 0.49); // Wird durch 'else' abgedeckt
 
-        // --- Neben-Anzeige: Durchschnitt & Drift (Seite-an-Seite, klein) ---
-        if (hasAverageSpace) {
+        
+        // --- Bildschirm-Setup ---
+        dc.setColor(Graphics.COLOR_TRANSPARENT, Graphics.COLOR_BLACK); 
+        dc.clear(); 
+        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT); 
+
+        // --- PRÜFE VON GROSS NACH KLEIN ---
+
+        if (isLargeLayout) {
+            // === LAYOUT: GROSS (Alles zeichnen) ===
             
-            // --- 1. Drift-Logik (unverändert) ---
-            var driftString = "---";
-            var driftLabel = "Drift";
-            var driftColor = Graphics.COLOR_WHITE;
+            // --- 1. Haupt-Anzeige: Aktuelles 15s-Verhältnis ---
+            var ratioString = currentRatio.format("%.2f"); 
+            // Links positionieren
+            dc.drawText(5, 5, Graphics.FONT_NUMBER_MEDIUM, ratioString, Graphics.TEXT_JUSTIFY_LEFT); 
+            dc.drawText(5, 45, Graphics.FONT_XTINY, "Watt / HR (15s)", Graphics.TEXT_JUSTIFY_LEFT); 
 
-            // Zustand 1: Drift wird angezeigt
-            if (baselineSamples > 0 && self.elapsedTime > BASELINE_END_TIME) {
-                // HIER ANPASSEN:
-                driftString = self.smoothedDriftPercentage.format("%.1f") + "%";
-                
-                // HIER ANPASSEN:
-                if (self.smoothedDriftPercentage < -5.0) {
-                    driftColor = Graphics.COLOR_RED;
-                // HIER ANPASSEN:
-                } else if (self.smoothedDriftPercentage > 5.0) {
-                    driftColor = Graphics.COLOR_GREEN;
+            // --- 2. Neben-Anzeige: Durchschnitt & Drift ---
+            // (Dein Code aus der 'hasAverageSpace' Sektion)
+            
+            // Drift-Logik
+            var driftString = "---"; 
+            var driftLabel = "Drift"; 
+            var driftColor = Graphics.COLOR_WHITE; 
+
+            if (baselineSamples > 0 && self.elapsedTime > BASELINE_END_TIME) { 
+                driftString = self.smoothedDriftPercentage.format("%.1f") + "%"; 
+                if (self.smoothedDriftPercentage < -5.0) { 
+                    driftColor = Graphics.COLOR_RED; 
+                } else if (self.smoothedDriftPercentage > 5.0) { 
+                    driftColor = Graphics.COLOR_GREEN; 
                 }
             }
-
-            // Zustand 2: Baseline wird gemessen
-            else if (self.elapsedTime >= BASELINE_START_TIME && self.elapsedTime <= BASELINE_END_TIME) {
-                driftString = "Base...";
-                driftLabel = "Baseline";
+            else if (self.elapsedTime >= BASELINE_START_TIME && self.elapsedTime <= BASELINE_END_TIME) { // [cite: 104]
+                driftString = "Base..."; 
+                driftLabel = "Baseline"; 
             }
-            // Zustand 3: Keine Baseline-Daten
-            else if (self.elapsedTime > BASELINE_END_TIME && baselineSamples == 0) {
-                driftString = "N/A";
-                driftLabel = "No Base";
+            else if (self.elapsedTime > BASELINE_END_TIME && baselineSamples == 0) { // [cite: 105]
+                driftString = "N/A"; 
+                driftLabel = "No Base"; 
             }
             
-            // --- 2. Durchschnitts-String (unverändert) ---
-            var avgString = Lang.format("Ø $1$", [overallAverageRatio.format("%.2f")]);
-
-            // --- 3. Layout-Positionen definieren ---
-            // Wir teilen den rechten Bereich in zwei Spalten
+            // Durchschnitts-String
+            var avgString = Lang.format("Ø $1$", [overallAverageRatio.format("%.2f")]); 
             
-            // Spalte 1: Durchschnitt (linksbündig in diesem Bereich)
-            var xAvg = currentWidth / 2 + 10;
-            
-            // Spalte 2: Drift (rechtsbündig am Bildschirmrand)
+            // Layout-Positionen
+            var xAvg = currentWidth / 2 + 10; 
             var xDrift = currentWidth - 5; 
+            var yValues = 10; 
+            var yLabels = 30; 
 
-            // Y-Positionen (kompakt oben)
-            var yValues = 10;  // Höhe für die Zahlenwerte
-            var yLabels = 30; // Höhe für die Labels darunter
+            // Zeichnen (Durchschnitt)
+            dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT); 
+            dc.drawText(xAvg, yValues, Graphics.FONT_MEDIUM, avgString, Graphics.TEXT_JUSTIFY_LEFT); 
+            dc.drawText(xAvg, yLabels, Graphics.FONT_XTINY, "Avg W/HR", Graphics.TEXT_JUSTIFY_LEFT); 
+            
+            // Zeichnen (Drift)
+            dc.setColor(driftColor, Graphics.COLOR_TRANSPARENT); 
+            dc.drawText(xDrift, yValues, Graphics.FONT_MEDIUM, driftString, Graphics.TEXT_JUSTIFY_RIGHT); 
+            dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT); 
+            dc.drawText(xDrift, yLabels, Graphics.FONT_XTINY, driftLabel, Graphics.TEXT_JUSTIFY_RIGHT); 
 
-            // --- 4. Alles zeichnen ---
-
-            // A) Durchschnitt (Wert + Label)
-            dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(xAvg, yValues, Graphics.FONT_MEDIUM, avgString, Graphics.TEXT_JUSTIFY_LEFT);
-            dc.drawText(xAvg, yLabels, Graphics.FONT_XTINY, "Avg W/HR", Graphics.TEXT_JUSTIFY_LEFT);
-
-            // B) Drift (Wert + Label)
-            dc.setColor(driftColor, Graphics.COLOR_TRANSPARENT); // Farbe für den Drift-Wert
-            dc.drawText(xDrift, yValues, Graphics.FONT_MEDIUM, driftString, Graphics.TEXT_JUSTIFY_RIGHT);
-            dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT); // Farbe zurücksetzen
-            dc.drawText(xDrift, yLabels, Graphics.FONT_XTINY, driftLabel, Graphics.TEXT_JUSTIFY_RIGHT);
-        }
-        
-        // --- Graph zeichnen ---
-        if (hasGraphSpace) {
-            // Stelle sicher, dass genügend Daten vorhanden sind, bevor du zeichnest
-            if (graphHistory.size() >= 2) {
-                drawGraph(dc);
+            // --- 3. Graph zeichnen ---
+            if (graphHistory.size() >= 2) { 
+                drawGraph(dc); 
             }
+
+        } else if (isMediumLayout) {
+            // === LAYOUT: MITTEL (Hauptwert + Durchschnitt, KEIN Graph) ===
+            
+            // --- 1. Haupt-Anzeige: Aktuelles 15s-Verhältnis ---
+            var ratioString = currentRatio.format("%.2f"); 
+            // Links positionieren
+            dc.drawText(5, 5, Graphics.FONT_NUMBER_MEDIUM, ratioString, Graphics.TEXT_JUSTIFY_LEFT); 
+            dc.drawText(5, 45, Graphics.FONT_XTINY, "Watt / HR (15s)", Graphics.TEXT_JUSTIFY_LEFT);
+
+            // --- 2. Neben-Anzeige: Durchschnitt & Drift ---
+            // (Exakt derselbe Code wie im Large-Layout)
+            
+            var driftString = "---"; 
+            var driftLabel = "Drift"; 
+            var driftColor = Graphics.COLOR_WHITE; 
+
+            if (baselineSamples > 0 && self.elapsedTime > BASELINE_END_TIME) { 
+                driftString = self.smoothedDriftPercentage.format("%.1f") + "%";
+                if (self.smoothedDriftPercentage < -5.0) { 
+                    driftColor = Graphics.COLOR_RED; 
+                } else if (self.smoothedDriftPercentage > 5.0) { 
+                    driftColor = Graphics.COLOR_GREEN; 
+                }
+            }
+            else if (self.elapsedTime >= BASELINE_START_TIME && self.elapsedTime <= BASELINE_END_TIME) {
+                driftString = "Base..."; 
+                driftLabel = "Baseline"; 
+            }
+            else if (self.elapsedTime > BASELINE_END_TIME && baselineSamples == 0) { // [cite: 105]
+                driftString = "N/A"; 
+                driftLabel = "No Base"; 
+            }
+            
+            var avgString = Lang.format("Ø $1$", [overallAverageRatio.format("%.2f")]); 
+            
+            var xAvg = currentWidth / 2 + 10; 
+            var xDrift = currentWidth - 5; 
+            var yValues = 10; 
+            var yLabels = 30; 
+
+            dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT); 
+            dc.drawText(xAvg, yValues, Graphics.FONT_MEDIUM, avgString, Graphics.TEXT_JUSTIFY_LEFT); 
+            dc.drawText(xAvg, yLabels, Graphics.FONT_XTINY, "Avg W/HR", Graphics.TEXT_JUSTIFY_LEFT); 
+            
+            dc.setColor(driftColor, Graphics.COLOR_TRANSPARENT); 
+            dc.drawText(xDrift, yValues, Graphics.FONT_MEDIUM, driftString, Graphics.TEXT_JUSTIFY_RIGHT); 
+            dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT); 
+            dc.drawText(xDrift, yLabels, Graphics.FONT_XTINY, driftLabel, Graphics.TEXT_JUSTIFY_RIGHT); 
+
+            // KEIN Graph in diesem Layout
+
+        } else {
+            // === LAYOUT: KLEIN (Nur Hauptwert, zentriert) ===
+
+            var ratioString = currentRatio.format("%.2f"); 
+            var xPos = currentWidth / 2;
+            
+            // Y-Position leicht nach oben verschoben, um Platz für Label zu machen
+            var yPos = (currentHeight / 2) - 20; 
+            
+            dc.drawText(xPos, yPos, Graphics.FONT_NUMBER_MEDIUM, ratioString, Graphics.TEXT_JUSTIFY_CENTER);
+            
+            // Angepasstes Label für kleinen Platz
+            dc.drawText(xPos, yPos + 35, Graphics.FONT_XTINY, "W/HR", Graphics.TEXT_JUSTIFY_CENTER);
         }
     }
-
 
     // Hilfsfunktion zum Zeichnen des Graphen 
     private function drawGraph(dc as Dc) as Void {
