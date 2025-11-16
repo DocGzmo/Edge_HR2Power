@@ -1360,9 +1360,9 @@ _Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_F
     [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc"; @line = 342; @symbol_functiondef = [onUpdate,342,20,28]; @symbol_param<0> = [dc,342,29,31]; @symbol_param<0>_type<0> = [Dc,342,35,37]; ]
     public
     function onUpdate(dc as Dc) as Void {
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_342_47_515_4_start:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_342_47_520_4_start:
 [ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 346 8 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_342_47_515_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_342_47_515_4_stop" ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_342_47_520_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_342_47_520_4_stop" ]
         %currentWidth.1 = local;
         symbol [ currentWidth %currentWidth.1 346 12 24 ];
         %tmp.1 = lgetv %dc;
@@ -1373,7 +1373,7 @@ _Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_F
         lputv %currentWidth.1 %tmp.3;
         symbol [ currentWidth %currentWidth.1 346 12 24 ];
 [ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 347 8 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_342_47_515_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_342_47_515_4_stop" ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_342_47_520_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_342_47_520_4_stop" ]
         %currentHeight.2 = local;
         symbol [ currentHeight %currentHeight.2 347 12 25 ];
         %tmp.4 = lgetv %dc;
@@ -1439,14 +1439,14 @@ _Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_F
         goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_351_8_357_8_if_end;
 _Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_351_8_357_8_if_end:
 [ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 361 8 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_342_47_515_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_342_47_515_4_stop" ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_342_47_520_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_342_47_520_4_stop" ]
         %widthRatio.4 = local;
         symbol [ widthRatio %widthRatio.4 361 12 22 ];
         %tmp.24 = 0.0f;
         lputv %widthRatio.4 %tmp.24;
         symbol [ widthRatio %widthRatio.4 361 12 22 ];
 [ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 362 8 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_342_47_515_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_342_47_515_4_stop" ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_342_47_520_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_342_47_520_4_stop" ]
         %heightRatio.5 = local;
         symbol [ heightRatio %heightRatio.5 362 12 23 ];
         %tmp.25 = 0.0f;
@@ -1513,20 +1513,20 @@ _Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_F
         goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_367_8_369_8_if_end;
 _Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_367_8_369_8_if_end:
 [ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 375 8 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_342_47_515_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_342_47_515_4_stop" ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_342_47_520_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_342_47_520_4_stop" ]
         %isLargeLayout.6 = local;
         symbol [ isLargeLayout %isLargeLayout.6 375 12 25 ];
 _Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_375_28_375_70_begin:
         %tmp.50 = lgetv %widthRatio.4;
         symbol [ widthRatio %tmp.50 375 29 39 ];
-        %tmp.51 = 0.49;
+        %tmp.51 = 0.51;
         %tmp.52 = gt %tmp.50 %tmp.51;
         %tmp.53 = dup %tmp.52;
         bf %tmp.53 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_375_51_375_70_end;
 _Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_375_51_375_70_true:
         %tmp.54 = lgetv %heightRatio.5;
         symbol [ heightRatio %tmp.54 375 52 63 ];
-        %tmp.55 = 0.49;
+        %tmp.55 = 0.35;
         %tmp.56 = gt %tmp.54 %tmp.55;
         %tmp.57 = and %tmp.52 %tmp.56;
         push %tmp.57;
@@ -1535,20 +1535,20 @@ _Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_F
         lputv %isLargeLayout.6 %tmp.58;
         symbol [ isLargeLayout %isLargeLayout.6 375 12 25 ];
 [ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 378 8 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_342_47_515_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_342_47_515_4_stop" ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_342_47_520_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_342_47_520_4_stop" ]
         %isMediumLayout.7 = local;
         symbol [ isMediumLayout %isMediumLayout.7 378 12 26 ];
 _Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_378_29_378_72_begin:
         %tmp.59 = lgetv %widthRatio.4;
         symbol [ widthRatio %tmp.59 378 30 40 ];
-        %tmp.60 = 0.49;
+        %tmp.60 = 0.51;
         %tmp.61 = gt %tmp.59 %tmp.60;
         %tmp.62 = dup %tmp.61;
         bf %tmp.62 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_378_52_378_72_end;
 _Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_378_52_378_72_true:
         %tmp.63 = lgetv %heightRatio.5;
         symbol [ heightRatio %tmp.63 378 53 64 ];
-        %tmp.64 = 0.49;
+        %tmp.64 = 0.35;
         %tmp.65 = lte %tmp.63 %tmp.64;
         %tmp.66 = and %tmp.61 %tmp.65;
         push %tmp.66;
@@ -1591,11 +1591,11 @@ _Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_F
         %tmp.81 = getv %tmp.80 :COLOR_TRANSPARENT;
         invoke %tmp.76 %tmp.77(%tmp.79, %tmp.81);
 [ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 391 8 ]
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_391_8_514_8_if_stmt:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_391_8_519_8_if_stmt:
         %tmp.82 = lgetv %isLargeLayout.6;
         symbol [ isLargeLayout %tmp.82 391 12 25 ];
-        bf %tmp.82 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_391_8_514_8_if_false;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_391_8_514_8_if_true:
+        bf %tmp.82 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_391_8_519_8_if_false;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_391_8_519_8_if_true:
 _Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_391_27_450_8_start:
 [ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 395 12 ]
         [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_391_27_450_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_391_27_450_8_stop" ]
@@ -2019,14 +2019,14 @@ _Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_F
         goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_446_12_448_12_if_end;
 _Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_446_12_448_12_if_end:
 _Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_391_27_450_8_stop:
-        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_391_8_514_8_if_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_391_8_514_8_if_false:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_391_8_519_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_391_8_519_8_if_false:
 [ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 450 15 ]
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_450_15_514_8_if_stmt:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_450_15_519_8_if_stmt:
         %tmp.248 = lgetv %isMediumLayout.7;
         symbol [ isMediumLayout %tmp.248 450 19 33 ];
-        bf %tmp.248 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_450_15_514_8_if_else_false;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_450_15_514_8_if_true:
+        bf %tmp.248 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_450_15_519_8_if_else_false;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_450_15_519_8_if_true:
 _Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_450_35_501_8_start:
 [ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 454 12 ]
         [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_450_35_501_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_450_35_501_8_stop" ]
@@ -2428,11 +2428,11 @@ _Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_F
         %tmp.404 = getv %tmp.403 :TEXT_JUSTIFY_RIGHT;
         invoke %tmp.396 %tmp.397(%tmp.398, %tmp.399, %tmp.401, %tmp.402, %tmp.404);
 _Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_450_35_501_8_stop:
-        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_450_15_514_8_if_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_450_15_514_8_if_else_false:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_501_15_514_8_start:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_450_15_519_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_450_15_519_8_if_else_false:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_501_15_519_8_start:
 [ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 504 12 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_501_15_514_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_501_15_514_8_stop" ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_501_15_519_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_501_15_519_8_stop" ]
         %ratioString.26 = local;
         symbol [ ratioString %ratioString.26 504 16 27 ];
         symbol [ currentRatio %tmp.406 504 30 42 ];
@@ -2444,7 +2444,7 @@ _Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_F
         lputv %ratioString.26 %tmp.409;
         symbol [ ratioString %ratioString.26 504 16 27 ];
 [ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 505 12 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_501_15_514_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_501_15_514_8_stop" ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_501_15_519_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_501_15_519_8_stop" ]
         %xPos.27 = local;
         symbol [ xPos %xPos.27 505 16 20 ];
         %tmp.410 = lgetv %currentWidth.1;
@@ -2454,7 +2454,7 @@ _Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_F
         lputv %xPos.27 %tmp.412;
         symbol [ xPos %xPos.27 505 16 20 ];
 [ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 508 12 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_501_15_514_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_501_15_514_8_stop" ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_501_15_519_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_501_15_519_8_stop" ]
         %yPos.28 = local;
         symbol [ yPos %yPos.28 508 16 20 ];
         %tmp.413 = lgetv %currentHeight.2;
@@ -2465,842 +2465,858 @@ _Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_F
         %tmp.417 = sub %tmp.415 %tmp.416;
         lputv %yPos.28 %tmp.417;
         symbol [ yPos %yPos.28 508 16 20 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 509 12 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_501_15_519_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_501_15_519_8_stop" ]
+        %yPos_WHR.29 = local;
+        symbol [ yPos_WHR %yPos_WHR.29 509 16 24 ];
+        %tmp.418 = lgetv %yPos.28;
+        symbol [ yPos %tmp.418 509 27 31 ];
+        %tmp.419 = 35;
+        %tmp.420 = add %tmp.418 %tmp.419;
+        lputv %yPos_WHR.29 %tmp.420;
+        symbol [ yPos_WHR %yPos_WHR.29 509 16 24 ];
 [ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 510 12 ]
-        %tmp.418 = lgetv %dc;
-        symbol [ dc %tmp.418 510 12 14 ];
-        symbol [ drawText %tmp.419 510 15 23 ];
-        %tmp.419 = getv function %tmp.418 :drawText;
-        %tmp.420 = lgetv %xPos.27;
-        symbol [ xPos %tmp.420 510 24 28 ];
-        %tmp.421 = lgetv %yPos.28;
-        symbol [ yPos %tmp.421 510 30 34 ];
-        symbol [ Graphics %tmp.422 510 36 44 ];
-        %tmp.422 = getm $.Toybox.Graphics;
-        symbol [ FONT_NUMBER_MEDIUM %tmp.423 510 45 63 ];
-        %tmp.423 = getv %tmp.422 :FONT_NUMBER_MEDIUM;
-        %tmp.424 = lgetv %ratioString.26;
-        symbol [ ratioString %tmp.424 510 65 76 ];
-        symbol [ Graphics %tmp.425 510 78 86 ];
-        %tmp.425 = getm $.Toybox.Graphics;
-        symbol [ TEXT_JUSTIFY_CENTER %tmp.426 510 87 106 ];
-        %tmp.426 = getv %tmp.425 :TEXT_JUSTIFY_CENTER;
-        invoke %tmp.418 %tmp.419(%tmp.420, %tmp.421, %tmp.423, %tmp.424, %tmp.426);
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 513 12 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_510_12_513_12_if_stmt:
+        %tmp.421 = lgetv %currentHeight.2;
+        symbol [ currentHeight %tmp.421 510 15 28 ];
+        %tmp.422 = 90;
+        %tmp.423 = gt %tmp.421 %tmp.422;
+        bf %tmp.423 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_510_12_513_12_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_510_12_513_12_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_510_35_513_12_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 512 16 ]
+        %tmp.424 = lgetv %yPos_WHR.29;
+        symbol [ yPos_WHR %tmp.424 512 27 35 ];
+        %tmp.425 = 10;
+        %tmp.426 = add %tmp.424 %tmp.425;
+        lputv %yPos_WHR.29 %tmp.426;
+        symbol [ yPos_WHR %yPos_WHR.29 512 16 24 ];
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_510_35_513_12_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_510_12_513_12_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_510_12_513_12_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 515 12 ]
         %tmp.427 = lgetv %dc;
-        symbol [ dc %tmp.427 513 12 14 ];
-        symbol [ drawText %tmp.428 513 15 23 ];
+        symbol [ dc %tmp.427 515 12 14 ];
+        symbol [ drawText %tmp.428 515 15 23 ];
         %tmp.428 = getv function %tmp.427 :drawText;
         %tmp.429 = lgetv %xPos.27;
-        symbol [ xPos %tmp.429 513 24 28 ];
+        symbol [ xPos %tmp.429 515 24 28 ];
         %tmp.430 = lgetv %yPos.28;
-        symbol [ yPos %tmp.430 513 30 34 ];
-        %tmp.431 = 35;
-        %tmp.432 = add %tmp.430 %tmp.431;
-        symbol [ Graphics %tmp.433 513 41 49 ];
-        %tmp.433 = getm $.Toybox.Graphics;
-        symbol [ FONT_XTINY %tmp.434 513 50 60 ];
-        %tmp.434 = getv %tmp.433 :FONT_XTINY;
-        %tmp.435 = "W/HR";
-        symbol [ Graphics %tmp.436 513 70 78 ];
-        %tmp.436 = getm $.Toybox.Graphics;
-        symbol [ TEXT_JUSTIFY_CENTER %tmp.437 513 79 98 ];
-        %tmp.437 = getv %tmp.436 :TEXT_JUSTIFY_CENTER;
-        invoke %tmp.427 %tmp.428(%tmp.429, %tmp.432, %tmp.434, %tmp.435, %tmp.437);
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_501_15_514_8_stop:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_450_15_514_8_if_end:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_391_8_514_8_if_end:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_342_47_515_4_stop:
+        symbol [ yPos %tmp.430 515 30 34 ];
+        symbol [ Graphics %tmp.431 515 36 44 ];
+        %tmp.431 = getm $.Toybox.Graphics;
+        symbol [ FONT_NUMBER_MEDIUM %tmp.432 515 45 63 ];
+        %tmp.432 = getv %tmp.431 :FONT_NUMBER_MEDIUM;
+        %tmp.433 = lgetv %ratioString.26;
+        symbol [ ratioString %tmp.433 515 65 76 ];
+        symbol [ Graphics %tmp.434 515 78 86 ];
+        %tmp.434 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_CENTER %tmp.435 515 87 106 ];
+        %tmp.435 = getv %tmp.434 :TEXT_JUSTIFY_CENTER;
+        invoke %tmp.427 %tmp.428(%tmp.429, %tmp.430, %tmp.432, %tmp.433, %tmp.435);
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 518 12 ]
+        %tmp.436 = lgetv %dc;
+        symbol [ dc %tmp.436 518 12 14 ];
+        symbol [ drawText %tmp.437 518 15 23 ];
+        %tmp.437 = getv function %tmp.436 :drawText;
+        %tmp.438 = lgetv %xPos.27;
+        symbol [ xPos %tmp.438 518 24 28 ];
+        %tmp.439 = lgetv %yPos_WHR.29;
+        symbol [ yPos_WHR %tmp.439 518 30 38 ];
+        symbol [ Graphics %tmp.440 518 40 48 ];
+        %tmp.440 = getm $.Toybox.Graphics;
+        symbol [ FONT_XTINY %tmp.441 518 49 59 ];
+        %tmp.441 = getv %tmp.440 :FONT_XTINY;
+        %tmp.442 = "Watt / HR (15s)";
+        symbol [ Graphics %tmp.443 518 80 88 ];
+        %tmp.443 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_CENTER %tmp.444 518 89 108 ];
+        %tmp.444 = getv %tmp.443 :TEXT_JUSTIFY_CENTER;
+        invoke %tmp.436 %tmp.437(%tmp.438, %tmp.439, %tmp.441, %tmp.442, %tmp.444);
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_501_15_519_8_stop:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_450_15_519_8_if_end:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_391_8_519_8_if_end:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_342_47_520_4_stop:
     }
-    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc"; @line = 518; @symbol_functiondef = [drawGraph,518,21,30]; @symbol_param<0> = [dc,518,31,33]; @symbol_param<0>_type<0> = [Dc,518,37,39]; ]
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc"; @line = 523; @symbol_functiondef = [drawGraph,523,21,30]; @symbol_param<0> = [dc,523,31,33]; @symbol_param<0>_type<0> = [Dc,523,37,39]; ]
     private
     function drawGraph(dc as Dc) as Void {
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_518_49_624_4_start:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 519 8 ]
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_519_8_521_8_if_stmt:
-        symbol [ graphHistory %tmp.2 519 12 24 ];
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_523_49_629_4_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 524 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_524_8_526_8_if_stmt:
+        symbol [ graphHistory %tmp.2 524 12 24 ];
         %tmp.2 = getv ? :graphHistory;
-        symbol [ size %tmp.3 519 25 29 ];
+        symbol [ size %tmp.3 524 25 29 ];
         %tmp.3 = getv function %tmp.2 :size;
         %tmp.4 = invoke %tmp.2 %tmp.3();
         %tmp.5 = 2;
         %tmp.6 = lt %tmp.4 %tmp.5;
-        bf %tmp.6 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_519_8_521_8_if_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_519_8_521_8_if_true:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_519_37_521_8_start:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 520 12 ]
+        bf %tmp.6 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_524_8_526_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_524_8_526_8_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_524_37_526_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 525 12 ]
         ret ?;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_519_37_521_8_stop:
-        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_519_8_521_8_if_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_519_8_521_8_if_end:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 524 8 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_518_49_624_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_518_49_624_4_stop" ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_524_37_526_8_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_524_8_526_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_524_8_526_8_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 529 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_523_49_629_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_523_49_629_4_stop" ]
         %totalWidth.1 = local;
-        symbol [ totalWidth %totalWidth.1 524 12 22 ];
+        symbol [ totalWidth %totalWidth.1 529 12 22 ];
         %tmp.7 = lgetv %dc;
-        symbol [ dc %tmp.7 524 25 27 ];
-        symbol [ getWidth %tmp.8 524 28 36 ];
+        symbol [ dc %tmp.7 529 25 27 ];
+        symbol [ getWidth %tmp.8 529 28 36 ];
         %tmp.8 = getv function %tmp.7 :getWidth;
         %tmp.9 = invoke %tmp.7 %tmp.8();
         lputv %totalWidth.1 %tmp.9;
-        symbol [ totalWidth %totalWidth.1 524 12 22 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 525 8 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_518_49_624_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_518_49_624_4_stop" ]
+        symbol [ totalWidth %totalWidth.1 529 12 22 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 530 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_523_49_629_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_523_49_629_4_stop" ]
         %graphHeight.2 = local;
-        symbol [ graphHeight %graphHeight.2 525 12 23 ];
+        symbol [ graphHeight %graphHeight.2 530 12 23 ];
         %tmp.10 = 40;
         lputv %graphHeight.2 %tmp.10;
-        symbol [ graphHeight %graphHeight.2 525 12 23 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 526 8 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_518_49_624_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_518_49_624_4_stop" ]
+        symbol [ graphHeight %graphHeight.2 530 12 23 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 531 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_523_49_629_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_523_49_629_4_stop" ]
         %graphBottom.3 = local;
-        symbol [ graphBottom %graphBottom.3 526 12 23 ];
+        symbol [ graphBottom %graphBottom.3 531 12 23 ];
         %tmp.11 = lgetv %dc;
-        symbol [ dc %tmp.11 526 26 28 ];
-        symbol [ getHeight %tmp.12 526 29 38 ];
+        symbol [ dc %tmp.11 531 26 28 ];
+        symbol [ getHeight %tmp.12 531 29 38 ];
         %tmp.12 = getv function %tmp.11 :getHeight;
         %tmp.13 = invoke %tmp.11 %tmp.12();
         %tmp.14 = 15;
         %tmp.15 = sub %tmp.13 %tmp.14;
         lputv %graphBottom.3 %tmp.15;
-        symbol [ graphBottom %graphBottom.3 526 12 23 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 527 8 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_518_49_624_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_518_49_624_4_stop" ]
-        %graphTop.4 = local;
-        symbol [ graphTop %graphTop.4 527 12 20 ];
-        %tmp.16 = lgetv %graphBottom.3;
-        symbol [ graphBottom %tmp.16 527 23 34 ];
-        %tmp.17 = lgetv %graphHeight.2;
-        symbol [ graphHeight %tmp.17 527 37 48 ];
-        %tmp.18 = sub %tmp.16 %tmp.17;
-        lputv %graphTop.4 %tmp.18;
-        symbol [ graphTop %graphTop.4 527 12 20 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 530 8 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_518_49_624_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_518_49_624_4_stop" ]
-        %scaleWidth.5 = local;
-        symbol [ scaleWidth %scaleWidth.5 530 12 22 ];
-        %tmp.19 = 30;
-        lputv %scaleWidth.5 %tmp.19;
-        symbol [ scaleWidth %scaleWidth.5 530 12 22 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 533 8 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_518_49_624_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_518_49_624_4_stop" ]
-        %graphX_Start.6 = local;
-        symbol [ graphX_Start %graphX_Start.6 533 12 24 ];
-        %tmp.20 = lgetv %scaleWidth.5;
-        symbol [ scaleWidth %tmp.20 533 27 37 ];
-        lputv %graphX_Start.6 %tmp.20;
-        symbol [ graphX_Start %graphX_Start.6 533 12 24 ];
+        symbol [ graphBottom %graphBottom.3 531 12 23 ];
 [ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 535 8 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_518_49_624_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_518_49_624_4_stop" ]
-        %graphWidth.7 = local;
-        symbol [ graphWidth %graphWidth.7 535 12 22 ];
-        %tmp.21 = lgetv %totalWidth.1;
-        symbol [ totalWidth %tmp.21 535 25 35 ];
-        %tmp.22 = lgetv %scaleWidth.5;
-        symbol [ scaleWidth %tmp.22 535 38 48 ];
-        %tmp.23 = sub %tmp.21 %tmp.22;
-        lputv %graphWidth.7 %tmp.23;
-        symbol [ graphWidth %graphWidth.7 535 12 22 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 537 8 ]
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_537_8_537_39_if_stmt:
-        %tmp.24 = lgetv %graphWidth.7;
-        symbol [ graphWidth %tmp.24 537 12 22 ];
-        %tmp.25 = 0;
-        %tmp.26 = lte %tmp.24 %tmp.25;
-        bf %tmp.26 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_537_8_537_39_if_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_537_8_537_39_if_true:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_537_29_537_39_start:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 537 31 ]
-        ret ?;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_537_29_537_39_stop:
-        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_537_8_537_39_if_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_537_8_537_39_if_end:
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_523_49_629_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_523_49_629_4_stop" ]
+        %scaleWidth.4 = local;
+        symbol [ scaleWidth %scaleWidth.4 535 12 22 ];
+        %tmp.16 = 30;
+        lputv %scaleWidth.4 %tmp.16;
+        symbol [ scaleWidth %scaleWidth.4 535 12 22 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 538 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_523_49_629_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_523_49_629_4_stop" ]
+        %graphX_Start.5 = local;
+        symbol [ graphX_Start %graphX_Start.5 538 12 24 ];
+        %tmp.17 = lgetv %scaleWidth.4;
+        symbol [ scaleWidth %tmp.17 538 27 37 ];
+        lputv %graphX_Start.5 %tmp.17;
+        symbol [ graphX_Start %graphX_Start.5 538 12 24 ];
 [ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 540 8 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_518_49_624_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_518_49_624_4_stop" ]
-        %minHistoryValue.8 = local;
-        symbol [ minHistoryValue %minHistoryValue.8 540 12 27 ];
-        symbol [ graphHistory %tmp.28 540 30 42 ];
-        %tmp.28 = getv ? :graphHistory;
-        %tmp.29 = 0;
-        %tmp.30 = agetv %tmp.28 %tmp.29;
-        lputv %minHistoryValue.8 %tmp.30;
-        symbol [ minHistoryValue %minHistoryValue.8 540 12 27 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 541 8 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_518_49_624_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_518_49_624_4_stop" ]
-        %maxHistoryValue.9 = local;
-        symbol [ maxHistoryValue %maxHistoryValue.9 541 12 27 ];
-        symbol [ graphHistory %tmp.32 541 30 42 ];
-        %tmp.32 = getv ? :graphHistory;
-        %tmp.33 = 0;
-        %tmp.34 = agetv %tmp.32 %tmp.33;
-        lputv %maxHistoryValue.9 %tmp.34;
-        symbol [ maxHistoryValue %maxHistoryValue.9 541 12 27 ];
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_523_49_629_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_523_49_629_4_stop" ]
+        %graphWidth.6 = local;
+        symbol [ graphWidth %graphWidth.6 540 12 22 ];
+        %tmp.18 = lgetv %totalWidth.1;
+        symbol [ totalWidth %tmp.18 540 25 35 ];
+        %tmp.19 = lgetv %scaleWidth.4;
+        symbol [ scaleWidth %tmp.19 540 38 48 ];
+        %tmp.20 = sub %tmp.18 %tmp.19;
+        lputv %graphWidth.6 %tmp.20;
+        symbol [ graphWidth %graphWidth.6 540 12 22 ];
 [ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 542 8 ]
-        for @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_542_8_549_8_for_test @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_542_8_549_8_for_incr @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_542_8_549_8_for_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_542_8_549_8_for_init:
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_542_8_549_8_for_begin" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_542_8_549_8_for_end" ]
-        %i.10 = local;
-        symbol [ i %i.10 542 17 18 ];
-        %tmp.35 = 1;
-        lputv %i.10 %tmp.35;
-        symbol [ i %i.10 542 17 18 ];
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_542_8_549_8_for_test:
-        %tmp.36 = lgetv %i.10;
-        symbol [ i %tmp.36 542 24 25 ];
-        symbol [ graphHistory %tmp.38 542 28 40 ];
-        %tmp.38 = getv ? :graphHistory;
-        symbol [ size %tmp.39 542 41 45 ];
-        %tmp.39 = getv function %tmp.38 :size;
-        %tmp.40 = invoke %tmp.38 %tmp.39();
-        %tmp.41 = lt %tmp.36 %tmp.40;
-        bf %tmp.41 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_542_8_549_8_for_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_542_8_549_8_for_begin:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_542_54_549_8_start:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 543 12 ]
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_543_12_545_12_if_stmt:
-        symbol [ graphHistory %tmp.43 543 16 28 ];
-        %tmp.43 = getv ? :graphHistory;
-        %tmp.44 = lgetv %i.10;
-        symbol [ i %tmp.44 543 29 30 ];
-        %tmp.45 = agetv %tmp.43 %tmp.44;
-        %tmp.46 = lgetv %maxHistoryValue.9;
-        symbol [ maxHistoryValue %tmp.46 543 34 49 ];
-        %tmp.47 = gt %tmp.45 %tmp.46;
-        bf %tmp.47 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_543_12_545_12_if_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_543_12_545_12_if_true:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_543_51_545_12_start:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 544 16 ]
-        symbol [ graphHistory %tmp.49 544 34 46 ];
-        %tmp.49 = getv ? :graphHistory;
-        %tmp.50 = lgetv %i.10;
-        symbol [ i %tmp.50 544 47 48 ];
-        %tmp.51 = agetv %tmp.49 %tmp.50;
-        lputv %maxHistoryValue.9 %tmp.51;
-        symbol [ maxHistoryValue %maxHistoryValue.9 544 16 31 ];
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_543_51_545_12_stop:
-        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_543_12_545_12_if_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_543_12_545_12_if_end:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 546 12 ]
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_546_12_548_12_if_stmt:
-        symbol [ graphHistory %tmp.53 546 16 28 ];
-        %tmp.53 = getv ? :graphHistory;
-        %tmp.54 = lgetv %i.10;
-        symbol [ i %tmp.54 546 29 30 ];
-        %tmp.55 = agetv %tmp.53 %tmp.54;
-        %tmp.56 = lgetv %minHistoryValue.8;
-        symbol [ minHistoryValue %tmp.56 546 34 49 ];
-        %tmp.57 = lt %tmp.55 %tmp.56;
-        bf %tmp.57 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_546_12_548_12_if_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_546_12_548_12_if_true:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_546_51_548_12_start:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 547 16 ]
-        symbol [ graphHistory %tmp.59 547 34 46 ];
-        %tmp.59 = getv ? :graphHistory;
-        %tmp.60 = lgetv %i.10;
-        symbol [ i %tmp.60 547 47 48 ];
-        %tmp.61 = agetv %tmp.59 %tmp.60;
-        lputv %minHistoryValue.8 %tmp.61;
-        symbol [ minHistoryValue %minHistoryValue.8 547 16 31 ];
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_546_51_548_12_stop:
-        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_546_12_548_12_if_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_546_12_548_12_if_end:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_542_54_549_8_stop:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_542_8_549_8_for_incr:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 542 ]
-        %tmp.64 = lgetv %i.10;
-        symbol [ i %tmp.64 542 49 50 ];
-        %tmp.65 = add %tmp.64 1;
-        lputv %i.10 %tmp.65;
-        symbol [ i %i.10 542 49 50 ];
-        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_542_8_549_8_for_test;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_542_8_549_8_for_end:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 550 8 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_518_49_624_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_518_49_624_4_stop" ]
-        %valueRange.11 = local;
-        symbol [ valueRange %valueRange.11 550 12 22 ];
-        %tmp.66 = lgetv %maxHistoryValue.9;
-        symbol [ maxHistoryValue %tmp.66 550 25 40 ];
-        %tmp.67 = lgetv %minHistoryValue.8;
-        symbol [ minHistoryValue %tmp.67 550 43 58 ];
-        %tmp.68 = sub %tmp.66 %tmp.67;
-        lputv %valueRange.11 %tmp.68;
-        symbol [ valueRange %valueRange.11 550 12 22 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 551 8 ]
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_551_8_553_8_if_stmt:
-        %tmp.69 = lgetv %valueRange.11;
-        symbol [ valueRange %tmp.69 551 12 22 ];
-        %tmp.70 = 0;
-        %tmp.71 = lte %tmp.69 %tmp.70;
-        bf %tmp.71 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_551_8_553_8_if_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_551_8_553_8_if_true:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_551_29_553_8_start:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 552 12 ]
-        %tmp.72 = 1.0f;
-        lputv %valueRange.11 %tmp.72;
-        symbol [ valueRange %valueRange.11 552 12 22 ];
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_551_29_553_8_stop:
-        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_551_8_553_8_if_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_551_8_553_8_if_end:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 558 8 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_518_49_624_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_518_49_624_4_stop" ]
-        %stepX.12 = local;
-        symbol [ stepX %stepX.12 558 12 17 ];
-        %tmp.73 = lgetv %graphWidth.7;
-        symbol [ graphWidth %tmp.73 558 20 30 ];
-        symbol [ toFloat %tmp.74 558 31 38 ];
-        %tmp.74 = getv function %tmp.73 :toFloat;
-        %tmp.75 = invoke %tmp.73 %tmp.74();
-        symbol [ graphHistory %tmp.77 558 44 56 ];
-        %tmp.77 = getv ? :graphHistory;
-        symbol [ size %tmp.78 558 57 61 ];
-        %tmp.78 = getv function %tmp.77 :size;
-        %tmp.79 = invoke %tmp.77 %tmp.78();
-        %tmp.80 = 1;
-        %tmp.81 = sub %tmp.79 %tmp.80;
-        %tmp.82 = div %tmp.75 %tmp.81;
-        lputv %stepX.12 %tmp.82;
-        symbol [ stepX %stepX.12 558 12 17 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 559 8 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_518_49_624_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_518_49_624_4_stop" ]
-        %barWidth.13 = local;
-        symbol [ barWidth %barWidth.13 559 12 20 ];
-        symbol [ Math %tmp.83 559 23 27 ];
-        %tmp.83 = getm $.Toybox.Math;
-        symbol [ ceil %tmp.84 559 28 32 ];
-        %tmp.84 = getv function %tmp.83 :ceil;
-        %tmp.85 = lgetv %stepX.12;
-        symbol [ stepX %tmp.85 559 33 38 ];
-        %tmp.86 = invoke %tmp.83 %tmp.84(%tmp.85);
-        symbol [ toNumber %tmp.87 559 40 48 ];
-        %tmp.87 = getv function %tmp.86 :toNumber;
-        %tmp.88 = invoke %tmp.86 %tmp.87();
-        %tmp.89 = 1;
-        %tmp.90 = add %tmp.88 %tmp.89;
-        lputv %barWidth.13 %tmp.90;
-        symbol [ barWidth %barWidth.13 559 12 20 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 565 8 ]
-        %tmp.91 = lgetv %dc;
-        symbol [ dc %tmp.91 565 8 10 ];
-        symbol [ setColor %tmp.92 565 11 19 ];
-        %tmp.92 = getv function %tmp.91 :setColor;
-        symbol [ Graphics %tmp.93 565 20 28 ];
-        %tmp.93 = getm $.Toybox.Graphics;
-        symbol [ COLOR_DK_BLUE %tmp.94 565 29 42 ];
-        %tmp.94 = getv %tmp.93 :COLOR_DK_BLUE;
-        symbol [ Graphics %tmp.95 565 44 52 ];
-        %tmp.95 = getm $.Toybox.Graphics;
-        symbol [ COLOR_TRANSPARENT %tmp.96 565 53 70 ];
-        %tmp.96 = getv %tmp.95 :COLOR_TRANSPARENT;
-        invoke %tmp.91 %tmp.92(%tmp.94, %tmp.96);
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 566 8 ]
-        for @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_566_8_574_8_for_test @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_566_8_574_8_for_incr @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_566_8_574_8_for_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_566_8_574_8_for_init:
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_566_8_574_8_for_begin" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_566_8_574_8_for_end" ]
-        %i.14 = local;
-        symbol [ i %i.14 566 17 18 ];
-        %tmp.97 = 0;
-        lputv %i.14 %tmp.97;
-        symbol [ i %i.14 566 17 18 ];
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_566_8_574_8_for_test:
-        %tmp.98 = lgetv %i.14;
-        symbol [ i %tmp.98 566 24 25 ];
-        symbol [ graphHistory %tmp.100 566 28 40 ];
-        %tmp.100 = getv ? :graphHistory;
-        symbol [ size %tmp.101 566 41 45 ];
-        %tmp.101 = getv function %tmp.100 :size;
-        %tmp.102 = invoke %tmp.100 %tmp.101();
-        %tmp.103 = lt %tmp.98 %tmp.102;
-        bf %tmp.103 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_566_8_574_8_for_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_566_8_574_8_for_begin:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_566_54_574_8_start:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 568 12 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_566_54_574_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_566_54_574_8_stop" ]
-        %x.15 = local;
-        symbol [ x %x.15 568 16 17 ];
-        %tmp.104 = lgetv %graphX_Start.6;
-        symbol [ graphX_Start %tmp.104 568 20 32 ];
-        %tmp.105 = lgetv %i.14;
-        symbol [ i %tmp.105 568 36 37 ];
-        %tmp.106 = lgetv %stepX.12;
-        symbol [ stepX %tmp.106 568 40 45 ];
-        %tmp.107 = mul %tmp.105 %tmp.106;
-        symbol [ toNumber %tmp.108 568 47 55 ];
-        %tmp.108 = getv function %tmp.107 :toNumber;
-        %tmp.109 = invoke %tmp.107 %tmp.108();
-        %tmp.110 = add %tmp.104 %tmp.109;
-        lputv %x.15 %tmp.110;
-        symbol [ x %x.15 568 16 17 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 569 12 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_566_54_574_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_566_54_574_8_stop" ]
-        %yScaled.16 = local;
-        symbol [ yScaled %yScaled.16 569 16 23 ];
-        %tmp.111 = lgetv %graphBottom.3;
-        symbol [ graphBottom %tmp.111 569 26 37 ];
-        symbol [ graphHistory %tmp.113 569 42 54 ];
-        %tmp.113 = getv ? :graphHistory;
-        %tmp.114 = lgetv %i.14;
-        symbol [ i %tmp.114 569 55 56 ];
-        %tmp.115 = agetv %tmp.113 %tmp.114;
-        %tmp.116 = lgetv %minHistoryValue.8;
-        symbol [ minHistoryValue %tmp.116 569 60 75 ];
-        %tmp.117 = sub %tmp.115 %tmp.116;
-        %tmp.118 = lgetv %valueRange.11;
-        symbol [ valueRange %tmp.118 569 79 89 ];
-        %tmp.119 = div %tmp.117 %tmp.118;
-        %tmp.120 = lgetv %graphHeight.2;
-        symbol [ graphHeight %tmp.120 569 92 103 ];
-        %tmp.121 = mul %tmp.119 %tmp.120;
-        %tmp.122 = sub %tmp.111 %tmp.121;
-        lputv %yScaled.16 %tmp.122;
-        symbol [ yScaled %yScaled.16 569 16 23 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 570 12 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_566_54_574_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_566_54_574_8_stop" ]
-        %barHeight.17 = local;
-        symbol [ barHeight %barHeight.17 570 16 25 ];
-        %tmp.123 = lgetv %graphBottom.3;
-        symbol [ graphBottom %tmp.123 570 28 39 ];
-        %tmp.124 = lgetv %yScaled.16;
-        symbol [ yScaled %tmp.124 570 42 49 ];
-        %tmp.125 = sub %tmp.123 %tmp.124;
-        lputv %barHeight.17 %tmp.125;
-        symbol [ barHeight %barHeight.17 570 16 25 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 571 12 ]
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_571_12_571_48_if_stmt:
-        %tmp.126 = lgetv %barHeight.17;
-        symbol [ barHeight %tmp.126 571 16 25 ];
-        %tmp.127 = 0;
-        %tmp.128 = lt %tmp.126 %tmp.127;
-        bf %tmp.128 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_571_12_571_48_if_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_571_12_571_48_if_true:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_571_31_571_48_start:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 571 33 ]
-        %tmp.129 = 0;
-        lputv %barHeight.17 %tmp.129;
-        symbol [ barHeight %barHeight.17 571 33 42 ];
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_571_31_571_48_stop:
-        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_571_12_571_48_if_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_571_12_571_48_if_end:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_542_8_542_39_if_stmt:
+        %tmp.21 = lgetv %graphWidth.6;
+        symbol [ graphWidth %tmp.21 542 12 22 ];
+        %tmp.22 = 0;
+        %tmp.23 = lte %tmp.21 %tmp.22;
+        bf %tmp.23 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_542_8_542_39_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_542_8_542_39_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_542_29_542_39_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 542 31 ]
+        ret ?;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_542_29_542_39_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_542_8_542_39_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_542_8_542_39_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 545 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_523_49_629_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_523_49_629_4_stop" ]
+        %minHistoryValue.7 = local;
+        symbol [ minHistoryValue %minHistoryValue.7 545 12 27 ];
+        symbol [ graphHistory %tmp.25 545 30 42 ];
+        %tmp.25 = getv ? :graphHistory;
+        %tmp.26 = 0;
+        %tmp.27 = agetv %tmp.25 %tmp.26;
+        lputv %minHistoryValue.7 %tmp.27;
+        symbol [ minHistoryValue %minHistoryValue.7 545 12 27 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 546 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_523_49_629_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_523_49_629_4_stop" ]
+        %maxHistoryValue.8 = local;
+        symbol [ maxHistoryValue %maxHistoryValue.8 546 12 27 ];
+        symbol [ graphHistory %tmp.29 546 30 42 ];
+        %tmp.29 = getv ? :graphHistory;
+        %tmp.30 = 0;
+        %tmp.31 = agetv %tmp.29 %tmp.30;
+        lputv %maxHistoryValue.8 %tmp.31;
+        symbol [ maxHistoryValue %maxHistoryValue.8 546 12 27 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 547 8 ]
+        for @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_547_8_554_8_for_test @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_547_8_554_8_for_incr @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_547_8_554_8_for_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_547_8_554_8_for_init:
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_547_8_554_8_for_begin" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_547_8_554_8_for_end" ]
+        %i.9 = local;
+        symbol [ i %i.9 547 17 18 ];
+        %tmp.32 = 1;
+        lputv %i.9 %tmp.32;
+        symbol [ i %i.9 547 17 18 ];
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_547_8_554_8_for_test:
+        %tmp.33 = lgetv %i.9;
+        symbol [ i %tmp.33 547 24 25 ];
+        symbol [ graphHistory %tmp.35 547 28 40 ];
+        %tmp.35 = getv ? :graphHistory;
+        symbol [ size %tmp.36 547 41 45 ];
+        %tmp.36 = getv function %tmp.35 :size;
+        %tmp.37 = invoke %tmp.35 %tmp.36();
+        %tmp.38 = lt %tmp.33 %tmp.37;
+        bf %tmp.38 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_547_8_554_8_for_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_547_8_554_8_for_begin:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_547_54_554_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 548 12 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_548_12_550_12_if_stmt:
+        symbol [ graphHistory %tmp.40 548 16 28 ];
+        %tmp.40 = getv ? :graphHistory;
+        %tmp.41 = lgetv %i.9;
+        symbol [ i %tmp.41 548 29 30 ];
+        %tmp.42 = agetv %tmp.40 %tmp.41;
+        %tmp.43 = lgetv %maxHistoryValue.8;
+        symbol [ maxHistoryValue %tmp.43 548 34 49 ];
+        %tmp.44 = gt %tmp.42 %tmp.43;
+        bf %tmp.44 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_548_12_550_12_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_548_12_550_12_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_548_51_550_12_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 549 16 ]
+        symbol [ graphHistory %tmp.46 549 34 46 ];
+        %tmp.46 = getv ? :graphHistory;
+        %tmp.47 = lgetv %i.9;
+        symbol [ i %tmp.47 549 47 48 ];
+        %tmp.48 = agetv %tmp.46 %tmp.47;
+        lputv %maxHistoryValue.8 %tmp.48;
+        symbol [ maxHistoryValue %maxHistoryValue.8 549 16 31 ];
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_548_51_550_12_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_548_12_550_12_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_548_12_550_12_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 551 12 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_551_12_553_12_if_stmt:
+        symbol [ graphHistory %tmp.50 551 16 28 ];
+        %tmp.50 = getv ? :graphHistory;
+        %tmp.51 = lgetv %i.9;
+        symbol [ i %tmp.51 551 29 30 ];
+        %tmp.52 = agetv %tmp.50 %tmp.51;
+        %tmp.53 = lgetv %minHistoryValue.7;
+        symbol [ minHistoryValue %tmp.53 551 34 49 ];
+        %tmp.54 = lt %tmp.52 %tmp.53;
+        bf %tmp.54 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_551_12_553_12_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_551_12_553_12_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_551_51_553_12_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 552 16 ]
+        symbol [ graphHistory %tmp.56 552 34 46 ];
+        %tmp.56 = getv ? :graphHistory;
+        %tmp.57 = lgetv %i.9;
+        symbol [ i %tmp.57 552 47 48 ];
+        %tmp.58 = agetv %tmp.56 %tmp.57;
+        lputv %minHistoryValue.7 %tmp.58;
+        symbol [ minHistoryValue %minHistoryValue.7 552 16 31 ];
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_551_51_553_12_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_551_12_553_12_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_551_12_553_12_if_end:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_547_54_554_8_stop:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_547_8_554_8_for_incr:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 547 ]
+        %tmp.61 = lgetv %i.9;
+        symbol [ i %tmp.61 547 49 50 ];
+        %tmp.62 = add %tmp.61 1;
+        lputv %i.9 %tmp.62;
+        symbol [ i %i.9 547 49 50 ];
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_547_8_554_8_for_test;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_547_8_554_8_for_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 555 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_523_49_629_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_523_49_629_4_stop" ]
+        %valueRange.10 = local;
+        symbol [ valueRange %valueRange.10 555 12 22 ];
+        %tmp.63 = lgetv %maxHistoryValue.8;
+        symbol [ maxHistoryValue %tmp.63 555 25 40 ];
+        %tmp.64 = lgetv %minHistoryValue.7;
+        symbol [ minHistoryValue %tmp.64 555 43 58 ];
+        %tmp.65 = sub %tmp.63 %tmp.64;
+        lputv %valueRange.10 %tmp.65;
+        symbol [ valueRange %valueRange.10 555 12 22 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 556 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_556_8_558_8_if_stmt:
+        %tmp.66 = lgetv %valueRange.10;
+        symbol [ valueRange %tmp.66 556 12 22 ];
+        %tmp.67 = 0;
+        %tmp.68 = lte %tmp.66 %tmp.67;
+        bf %tmp.68 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_556_8_558_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_556_8_558_8_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_556_29_558_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 557 12 ]
+        %tmp.69 = 1.0f;
+        lputv %valueRange.10 %tmp.69;
+        symbol [ valueRange %valueRange.10 557 12 22 ];
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_556_29_558_8_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_556_8_558_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_556_8_558_8_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 563 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_523_49_629_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_523_49_629_4_stop" ]
+        %stepX.11 = local;
+        symbol [ stepX %stepX.11 563 12 17 ];
+        %tmp.70 = lgetv %graphWidth.6;
+        symbol [ graphWidth %tmp.70 563 20 30 ];
+        symbol [ toFloat %tmp.71 563 31 38 ];
+        %tmp.71 = getv function %tmp.70 :toFloat;
+        %tmp.72 = invoke %tmp.70 %tmp.71();
+        symbol [ graphHistory %tmp.74 563 44 56 ];
+        %tmp.74 = getv ? :graphHistory;
+        symbol [ size %tmp.75 563 57 61 ];
+        %tmp.75 = getv function %tmp.74 :size;
+        %tmp.76 = invoke %tmp.74 %tmp.75();
+        %tmp.77 = 1;
+        %tmp.78 = sub %tmp.76 %tmp.77;
+        %tmp.79 = div %tmp.72 %tmp.78;
+        lputv %stepX.11 %tmp.79;
+        symbol [ stepX %stepX.11 563 12 17 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 564 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_523_49_629_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_523_49_629_4_stop" ]
+        %barWidth.12 = local;
+        symbol [ barWidth %barWidth.12 564 12 20 ];
+        symbol [ Math %tmp.80 564 23 27 ];
+        %tmp.80 = getm $.Toybox.Math;
+        symbol [ ceil %tmp.81 564 28 32 ];
+        %tmp.81 = getv function %tmp.80 :ceil;
+        %tmp.82 = lgetv %stepX.11;
+        symbol [ stepX %tmp.82 564 33 38 ];
+        %tmp.83 = invoke %tmp.80 %tmp.81(%tmp.82);
+        symbol [ toNumber %tmp.84 564 40 48 ];
+        %tmp.84 = getv function %tmp.83 :toNumber;
+        %tmp.85 = invoke %tmp.83 %tmp.84();
+        %tmp.86 = 1;
+        %tmp.87 = add %tmp.85 %tmp.86;
+        lputv %barWidth.12 %tmp.87;
+        symbol [ barWidth %barWidth.12 564 12 20 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 570 8 ]
+        %tmp.88 = lgetv %dc;
+        symbol [ dc %tmp.88 570 8 10 ];
+        symbol [ setColor %tmp.89 570 11 19 ];
+        %tmp.89 = getv function %tmp.88 :setColor;
+        symbol [ Graphics %tmp.90 570 20 28 ];
+        %tmp.90 = getm $.Toybox.Graphics;
+        symbol [ COLOR_DK_BLUE %tmp.91 570 29 42 ];
+        %tmp.91 = getv %tmp.90 :COLOR_DK_BLUE;
+        symbol [ Graphics %tmp.92 570 44 52 ];
+        %tmp.92 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.93 570 53 70 ];
+        %tmp.93 = getv %tmp.92 :COLOR_TRANSPARENT;
+        invoke %tmp.88 %tmp.89(%tmp.91, %tmp.93);
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 571 8 ]
+        for @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_571_8_579_8_for_test @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_571_8_579_8_for_incr @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_571_8_579_8_for_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_571_8_579_8_for_init:
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_571_8_579_8_for_begin" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_571_8_579_8_for_end" ]
+        %i.13 = local;
+        symbol [ i %i.13 571 17 18 ];
+        %tmp.94 = 0;
+        lputv %i.13 %tmp.94;
+        symbol [ i %i.13 571 17 18 ];
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_571_8_579_8_for_test:
+        %tmp.95 = lgetv %i.13;
+        symbol [ i %tmp.95 571 24 25 ];
+        symbol [ graphHistory %tmp.97 571 28 40 ];
+        %tmp.97 = getv ? :graphHistory;
+        symbol [ size %tmp.98 571 41 45 ];
+        %tmp.98 = getv function %tmp.97 :size;
+        %tmp.99 = invoke %tmp.97 %tmp.98();
+        %tmp.100 = lt %tmp.95 %tmp.99;
+        bf %tmp.100 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_571_8_579_8_for_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_571_8_579_8_for_begin:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_571_54_579_8_start:
 [ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 573 12 ]
-        %tmp.130 = lgetv %dc;
-        symbol [ dc %tmp.130 573 12 14 ];
-        symbol [ fillRectangle %tmp.131 573 15 28 ];
-        %tmp.131 = getv function %tmp.130 :fillRectangle;
-        %tmp.132 = lgetv %x.15;
-        symbol [ x %tmp.132 573 29 30 ];
-        %tmp.133 = lgetv %yScaled.16;
-        symbol [ yScaled %tmp.133 573 32 39 ];
-        %tmp.134 = lgetv %barWidth.13;
-        symbol [ barWidth %tmp.134 573 41 49 ];
-        %tmp.135 = lgetv %barHeight.17;
-        symbol [ barHeight %tmp.135 573 51 60 ];
-        invoke %tmp.130 %tmp.131(%tmp.132, %tmp.133, %tmp.134, %tmp.135);
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_566_54_574_8_stop:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_566_8_574_8_for_incr:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 566 ]
-        %tmp.138 = lgetv %i.14;
-        symbol [ i %tmp.138 566 49 50 ];
-        %tmp.139 = add %tmp.138 1;
-        lputv %i.14 %tmp.139;
-        symbol [ i %i.14 566 49 50 ];
-        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_566_8_574_8_for_test;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_566_8_574_8_for_end:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 577 8 ]
-        %tmp.140 = lgetv %dc;
-        symbol [ dc %tmp.140 577 8 10 ];
-        symbol [ setColor %tmp.141 577 11 19 ];
-        %tmp.141 = getv function %tmp.140 :setColor;
-        symbol [ Graphics %tmp.142 577 20 28 ];
-        %tmp.142 = getm $.Toybox.Graphics;
-        symbol [ COLOR_DK_GRAY %tmp.143 577 29 42 ];
-        %tmp.143 = getv %tmp.142 :COLOR_DK_GRAY;
-        symbol [ Graphics %tmp.144 577 44 52 ];
-        %tmp.144 = getm $.Toybox.Graphics;
-        symbol [ COLOR_TRANSPARENT %tmp.145 577 53 70 ];
-        %tmp.145 = getv %tmp.144 :COLOR_TRANSPARENT;
-        invoke %tmp.140 %tmp.141(%tmp.143, %tmp.145);
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 578 8 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_518_49_624_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_518_49_624_4_stop" ]
-        %numScaleLines.18 = local;
-        symbol [ numScaleLines %numScaleLines.18 578 12 25 ];
-        %tmp.146 = 3;
-        lputv %numScaleLines.18 %tmp.146;
-        symbol [ numScaleLines %numScaleLines.18 578 12 25 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 580 8 ]
-        for @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_580_8_585_8_for_test @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_580_8_585_8_for_incr @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_580_8_585_8_for_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_580_8_585_8_for_init:
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_580_8_585_8_for_begin" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_580_8_585_8_for_end" ]
-        %i.19 = local;
-        symbol [ i %i.19 580 17 18 ];
-        %tmp.147 = 0;
-        lputv %i.19 %tmp.147;
-        symbol [ i %i.19 580 17 18 ];
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_580_8_585_8_for_test:
-        %tmp.148 = lgetv %i.19;
-        symbol [ i %tmp.148 580 24 25 ];
-        %tmp.149 = lgetv %numScaleLines.18;
-        symbol [ numScaleLines %tmp.149 580 28 41 ];
-        %tmp.150 = lt %tmp.148 %tmp.149;
-        bf %tmp.150 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_580_8_585_8_for_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_580_8_585_8_for_begin:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_580_48_585_8_start:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 581 12 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_580_48_585_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_580_48_585_8_stop" ]
-        %y.20 = local;
-        symbol [ y %y.20 581 16 17 ];
-        %tmp.151 = lgetv %graphBottom.3;
-        symbol [ graphBottom %tmp.151 581 21 32 ];
-        %tmp.152 = lgetv %i.19;
-        symbol [ i %tmp.152 581 36 37 ];
-        symbol [ toFloat %tmp.153 581 38 45 ];
-        %tmp.153 = getv function %tmp.152 :toFloat;
-        %tmp.154 = invoke %tmp.152 %tmp.153();
-        %tmp.155 = lgetv %numScaleLines.18;
-        symbol [ numScaleLines %tmp.155 581 51 64 ];
-        %tmp.156 = 1;
-        %tmp.157 = sub %tmp.155 %tmp.156;
-        %tmp.158 = div %tmp.154 %tmp.157;
-        %tmp.159 = lgetv %graphHeight.2;
-        symbol [ graphHeight %tmp.159 581 72 83 ];
-        %tmp.160 = mul %tmp.158 %tmp.159;
-        %tmp.161 = sub %tmp.151 %tmp.160;
-        symbol [ toNumber %tmp.162 581 86 94 ];
-        %tmp.162 = getv function %tmp.161 :toNumber;
-        %tmp.163 = invoke %tmp.161 %tmp.162();
-        lputv %y.20 %tmp.163;
-        symbol [ y %y.20 581 16 17 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 584 12 ]
-        %tmp.164 = lgetv %dc;
-        symbol [ dc %tmp.164 584 12 14 ];
-        symbol [ drawLine %tmp.165 584 15 23 ];
-        %tmp.165 = getv function %tmp.164 :drawLine;
-        %tmp.166 = lgetv %graphX_Start.6;
-        symbol [ graphX_Start %tmp.166 584 24 36 ];
-        %tmp.167 = lgetv %y.20;
-        symbol [ y %tmp.167 584 38 39 ];
-        %tmp.168 = lgetv %totalWidth.1;
-        symbol [ totalWidth %tmp.168 584 41 51 ];
-        %tmp.169 = lgetv %y.20;
-        symbol [ y %tmp.169 584 53 54 ];
-        invoke %tmp.164 %tmp.165(%tmp.166, %tmp.167, %tmp.168, %tmp.169);
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_580_48_585_8_stop:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_580_8_585_8_for_incr:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 580 ]
-        %tmp.172 = lgetv %i.19;
-        symbol [ i %tmp.172 580 43 44 ];
-        %tmp.173 = add %tmp.172 1;
-        lputv %i.19 %tmp.173;
-        symbol [ i %i.19 580 43 44 ];
-        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_580_8_585_8_for_test;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_580_8_585_8_for_end:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 588 8 ]
-        %tmp.174 = lgetv %dc;
-        symbol [ dc %tmp.174 588 8 10 ];
-        symbol [ setColor %tmp.175 588 11 19 ];
-        %tmp.175 = getv function %tmp.174 :setColor;
-        symbol [ Graphics %tmp.176 588 20 28 ];
-        %tmp.176 = getm $.Toybox.Graphics;
-        symbol [ COLOR_WHITE %tmp.177 588 29 40 ];
-        %tmp.177 = getv %tmp.176 :COLOR_WHITE;
-        symbol [ Graphics %tmp.178 588 42 50 ];
-        %tmp.178 = getm $.Toybox.Graphics;
-        symbol [ COLOR_TRANSPARENT %tmp.179 588 51 68 ];
-        %tmp.179 = getv %tmp.178 :COLOR_TRANSPARENT;
-        invoke %tmp.174 %tmp.175(%tmp.177, %tmp.179);
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 589 8 ]
-        %tmp.180 = lgetv %dc;
-        symbol [ dc %tmp.180 589 8 10 ];
-        symbol [ setPenWidth %tmp.181 589 11 22 ];
-        %tmp.181 = getv function %tmp.180 :setPenWidth;
-        %tmp.182 = 2;
-        invoke %tmp.180 %tmp.181(%tmp.182);
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 591 8 ]
-        for @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_591_8_600_8_for_test @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_591_8_600_8_for_incr @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_591_8_600_8_for_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_591_8_600_8_for_init:
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_591_8_600_8_for_begin" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_591_8_600_8_for_end" ]
-        %i.21 = local;
-        symbol [ i %i.21 591 17 18 ];
-        %tmp.183 = 1;
-        lputv %i.21 %tmp.183;
-        symbol [ i %i.21 591 17 18 ];
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_591_8_600_8_for_test:
-        %tmp.184 = lgetv %i.21;
-        symbol [ i %tmp.184 591 24 25 ];
-        symbol [ graphHistory %tmp.186 591 28 40 ];
-        %tmp.186 = getv ? :graphHistory;
-        symbol [ size %tmp.187 591 41 45 ];
-        %tmp.187 = getv function %tmp.186 :size;
-        %tmp.188 = invoke %tmp.186 %tmp.187();
-        %tmp.189 = lt %tmp.184 %tmp.188;
-        bf %tmp.189 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_591_8_600_8_for_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_591_8_600_8_for_begin:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_591_54_600_8_start:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 592 12 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_591_54_600_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_591_54_600_8_stop" ]
-        %y1.22 = local;
-        symbol [ y1 %y1.22 592 16 18 ];
-        %tmp.190 = lgetv %graphBottom.3;
-        symbol [ graphBottom %tmp.190 592 21 32 ];
-        symbol [ graphHistory %tmp.192 592 37 49 ];
-        %tmp.192 = getv ? :graphHistory;
-        %tmp.193 = lgetv %i.21;
-        symbol [ i %tmp.193 592 50 51 ];
-        %tmp.194 = 1;
-        %tmp.195 = sub %tmp.193 %tmp.194;
-        %tmp.196 = agetv %tmp.192 %tmp.195;
-        %tmp.197 = lgetv %minHistoryValue.8;
-        symbol [ minHistoryValue %tmp.197 592 57 72 ];
-        %tmp.198 = sub %tmp.196 %tmp.197;
-        %tmp.199 = lgetv %valueRange.11;
-        symbol [ valueRange %tmp.199 592 76 86 ];
-        %tmp.200 = div %tmp.198 %tmp.199;
-        %tmp.201 = lgetv %graphHeight.2;
-        symbol [ graphHeight %tmp.201 592 89 100 ];
-        %tmp.202 = mul %tmp.200 %tmp.201;
-        %tmp.203 = sub %tmp.190 %tmp.202;
-        lputv %y1.22 %tmp.203;
-        symbol [ y1 %y1.22 592 16 18 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 593 12 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_591_54_600_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_591_54_600_8_stop" ]
-        %y2.23 = local;
-        symbol [ y2 %y2.23 593 16 18 ];
-        %tmp.204 = lgetv %graphBottom.3;
-        symbol [ graphBottom %tmp.204 593 21 32 ];
-        symbol [ graphHistory %tmp.206 593 37 49 ];
-        %tmp.206 = getv ? :graphHistory;
-        %tmp.207 = lgetv %i.21;
-        symbol [ i %tmp.207 593 50 51 ];
-        %tmp.208 = agetv %tmp.206 %tmp.207;
-        %tmp.209 = lgetv %minHistoryValue.8;
-        symbol [ minHistoryValue %tmp.209 593 55 70 ];
-        %tmp.210 = sub %tmp.208 %tmp.209;
-        %tmp.211 = lgetv %valueRange.11;
-        symbol [ valueRange %tmp.211 593 74 84 ];
-        %tmp.212 = div %tmp.210 %tmp.211;
-        %tmp.213 = lgetv %graphHeight.2;
-        symbol [ graphHeight %tmp.213 593 87 98 ];
-        %tmp.214 = mul %tmp.212 %tmp.213;
-        %tmp.215 = sub %tmp.204 %tmp.214;
-        lputv %y2.23 %tmp.215;
-        symbol [ y2 %y2.23 593 16 18 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 596 12 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_591_54_600_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_591_54_600_8_stop" ]
-        %x1.24 = local;
-        symbol [ x1 %x1.24 596 16 18 ];
-        %tmp.216 = lgetv %graphX_Start.6;
-        symbol [ graphX_Start %tmp.216 596 21 33 ];
-        %tmp.217 = lgetv %i.21;
-        symbol [ i %tmp.217 596 38 39 ];
-        %tmp.218 = 1;
-        %tmp.219 = sub %tmp.217 %tmp.218;
-        %tmp.220 = lgetv %stepX.12;
-        symbol [ stepX %tmp.220 596 47 52 ];
-        %tmp.221 = mul %tmp.219 %tmp.220;
-        %tmp.222 = add %tmp.216 %tmp.221;
-        lputv %x1.24 %tmp.222;
-        symbol [ x1 %x1.24 596 16 18 ];
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_571_54_579_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_571_54_579_8_stop" ]
+        %x.14 = local;
+        symbol [ x %x.14 573 16 17 ];
+        %tmp.101 = lgetv %graphX_Start.5;
+        symbol [ graphX_Start %tmp.101 573 20 32 ];
+        %tmp.102 = lgetv %i.13;
+        symbol [ i %tmp.102 573 36 37 ];
+        %tmp.103 = lgetv %stepX.11;
+        symbol [ stepX %tmp.103 573 40 45 ];
+        %tmp.104 = mul %tmp.102 %tmp.103;
+        symbol [ toNumber %tmp.105 573 47 55 ];
+        %tmp.105 = getv function %tmp.104 :toNumber;
+        %tmp.106 = invoke %tmp.104 %tmp.105();
+        %tmp.107 = add %tmp.101 %tmp.106;
+        lputv %x.14 %tmp.107;
+        symbol [ x %x.14 573 16 17 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 574 12 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_571_54_579_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_571_54_579_8_stop" ]
+        %yScaled.15 = local;
+        symbol [ yScaled %yScaled.15 574 16 23 ];
+        %tmp.108 = lgetv %graphBottom.3;
+        symbol [ graphBottom %tmp.108 574 26 37 ];
+        symbol [ graphHistory %tmp.110 574 42 54 ];
+        %tmp.110 = getv ? :graphHistory;
+        %tmp.111 = lgetv %i.13;
+        symbol [ i %tmp.111 574 55 56 ];
+        %tmp.112 = agetv %tmp.110 %tmp.111;
+        %tmp.113 = lgetv %minHistoryValue.7;
+        symbol [ minHistoryValue %tmp.113 574 60 75 ];
+        %tmp.114 = sub %tmp.112 %tmp.113;
+        %tmp.115 = lgetv %valueRange.10;
+        symbol [ valueRange %tmp.115 574 79 89 ];
+        %tmp.116 = div %tmp.114 %tmp.115;
+        %tmp.117 = lgetv %graphHeight.2;
+        symbol [ graphHeight %tmp.117 574 92 103 ];
+        %tmp.118 = mul %tmp.116 %tmp.117;
+        %tmp.119 = sub %tmp.108 %tmp.118;
+        lputv %yScaled.15 %tmp.119;
+        symbol [ yScaled %yScaled.15 574 16 23 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 575 12 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_571_54_579_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_571_54_579_8_stop" ]
+        %barHeight.16 = local;
+        symbol [ barHeight %barHeight.16 575 16 25 ];
+        %tmp.120 = lgetv %graphBottom.3;
+        symbol [ graphBottom %tmp.120 575 28 39 ];
+        %tmp.121 = lgetv %yScaled.15;
+        symbol [ yScaled %tmp.121 575 42 49 ];
+        %tmp.122 = sub %tmp.120 %tmp.121;
+        lputv %barHeight.16 %tmp.122;
+        symbol [ barHeight %barHeight.16 575 16 25 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 576 12 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_576_12_576_48_if_stmt:
+        %tmp.123 = lgetv %barHeight.16;
+        symbol [ barHeight %tmp.123 576 16 25 ];
+        %tmp.124 = 0;
+        %tmp.125 = lt %tmp.123 %tmp.124;
+        bf %tmp.125 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_576_12_576_48_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_576_12_576_48_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_576_31_576_48_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 576 33 ]
+        %tmp.126 = 0;
+        lputv %barHeight.16 %tmp.126;
+        symbol [ barHeight %barHeight.16 576 33 42 ];
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_576_31_576_48_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_576_12_576_48_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_576_12_576_48_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 578 12 ]
+        %tmp.127 = lgetv %dc;
+        symbol [ dc %tmp.127 578 12 14 ];
+        symbol [ fillRectangle %tmp.128 578 15 28 ];
+        %tmp.128 = getv function %tmp.127 :fillRectangle;
+        %tmp.129 = lgetv %x.14;
+        symbol [ x %tmp.129 578 29 30 ];
+        %tmp.130 = lgetv %yScaled.15;
+        symbol [ yScaled %tmp.130 578 32 39 ];
+        %tmp.131 = lgetv %barWidth.12;
+        symbol [ barWidth %tmp.131 578 41 49 ];
+        %tmp.132 = lgetv %barHeight.16;
+        symbol [ barHeight %tmp.132 578 51 60 ];
+        invoke %tmp.127 %tmp.128(%tmp.129, %tmp.130, %tmp.131, %tmp.132);
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_571_54_579_8_stop:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_571_8_579_8_for_incr:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 571 ]
+        %tmp.135 = lgetv %i.13;
+        symbol [ i %tmp.135 571 49 50 ];
+        %tmp.136 = add %tmp.135 1;
+        lputv %i.13 %tmp.136;
+        symbol [ i %i.13 571 49 50 ];
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_571_8_579_8_for_test;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_571_8_579_8_for_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 582 8 ]
+        %tmp.137 = lgetv %dc;
+        symbol [ dc %tmp.137 582 8 10 ];
+        symbol [ setColor %tmp.138 582 11 19 ];
+        %tmp.138 = getv function %tmp.137 :setColor;
+        symbol [ Graphics %tmp.139 582 20 28 ];
+        %tmp.139 = getm $.Toybox.Graphics;
+        symbol [ COLOR_DK_GRAY %tmp.140 582 29 42 ];
+        %tmp.140 = getv %tmp.139 :COLOR_DK_GRAY;
+        symbol [ Graphics %tmp.141 582 44 52 ];
+        %tmp.141 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.142 582 53 70 ];
+        %tmp.142 = getv %tmp.141 :COLOR_TRANSPARENT;
+        invoke %tmp.137 %tmp.138(%tmp.140, %tmp.142);
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 583 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_523_49_629_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_523_49_629_4_stop" ]
+        %numScaleLines.17 = local;
+        symbol [ numScaleLines %numScaleLines.17 583 12 25 ];
+        %tmp.143 = 3;
+        lputv %numScaleLines.17 %tmp.143;
+        symbol [ numScaleLines %numScaleLines.17 583 12 25 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 585 8 ]
+        for @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_585_8_590_8_for_test @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_585_8_590_8_for_incr @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_585_8_590_8_for_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_585_8_590_8_for_init:
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_585_8_590_8_for_begin" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_585_8_590_8_for_end" ]
+        %i.18 = local;
+        symbol [ i %i.18 585 17 18 ];
+        %tmp.144 = 0;
+        lputv %i.18 %tmp.144;
+        symbol [ i %i.18 585 17 18 ];
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_585_8_590_8_for_test:
+        %tmp.145 = lgetv %i.18;
+        symbol [ i %tmp.145 585 24 25 ];
+        %tmp.146 = lgetv %numScaleLines.17;
+        symbol [ numScaleLines %tmp.146 585 28 41 ];
+        %tmp.147 = lt %tmp.145 %tmp.146;
+        bf %tmp.147 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_585_8_590_8_for_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_585_8_590_8_for_begin:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_585_48_590_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 586 12 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_585_48_590_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_585_48_590_8_stop" ]
+        %y.19 = local;
+        symbol [ y %y.19 586 16 17 ];
+        %tmp.148 = lgetv %graphBottom.3;
+        symbol [ graphBottom %tmp.148 586 21 32 ];
+        %tmp.149 = lgetv %i.18;
+        symbol [ i %tmp.149 586 36 37 ];
+        symbol [ toFloat %tmp.150 586 38 45 ];
+        %tmp.150 = getv function %tmp.149 :toFloat;
+        %tmp.151 = invoke %tmp.149 %tmp.150();
+        %tmp.152 = lgetv %numScaleLines.17;
+        symbol [ numScaleLines %tmp.152 586 51 64 ];
+        %tmp.153 = 1;
+        %tmp.154 = sub %tmp.152 %tmp.153;
+        %tmp.155 = div %tmp.151 %tmp.154;
+        %tmp.156 = lgetv %graphHeight.2;
+        symbol [ graphHeight %tmp.156 586 72 83 ];
+        %tmp.157 = mul %tmp.155 %tmp.156;
+        %tmp.158 = sub %tmp.148 %tmp.157;
+        symbol [ toNumber %tmp.159 586 86 94 ];
+        %tmp.159 = getv function %tmp.158 :toNumber;
+        %tmp.160 = invoke %tmp.158 %tmp.159();
+        lputv %y.19 %tmp.160;
+        symbol [ y %y.19 586 16 17 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 589 12 ]
+        %tmp.161 = lgetv %dc;
+        symbol [ dc %tmp.161 589 12 14 ];
+        symbol [ drawLine %tmp.162 589 15 23 ];
+        %tmp.162 = getv function %tmp.161 :drawLine;
+        %tmp.163 = lgetv %graphX_Start.5;
+        symbol [ graphX_Start %tmp.163 589 24 36 ];
+        %tmp.164 = lgetv %y.19;
+        symbol [ y %tmp.164 589 38 39 ];
+        %tmp.165 = lgetv %totalWidth.1;
+        symbol [ totalWidth %tmp.165 589 41 51 ];
+        %tmp.166 = lgetv %y.19;
+        symbol [ y %tmp.166 589 53 54 ];
+        invoke %tmp.161 %tmp.162(%tmp.163, %tmp.164, %tmp.165, %tmp.166);
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_585_48_590_8_stop:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_585_8_590_8_for_incr:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 585 ]
+        %tmp.169 = lgetv %i.18;
+        symbol [ i %tmp.169 585 43 44 ];
+        %tmp.170 = add %tmp.169 1;
+        lputv %i.18 %tmp.170;
+        symbol [ i %i.18 585 43 44 ];
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_585_8_590_8_for_test;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_585_8_590_8_for_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 593 8 ]
+        %tmp.171 = lgetv %dc;
+        symbol [ dc %tmp.171 593 8 10 ];
+        symbol [ setColor %tmp.172 593 11 19 ];
+        %tmp.172 = getv function %tmp.171 :setColor;
+        symbol [ Graphics %tmp.173 593 20 28 ];
+        %tmp.173 = getm $.Toybox.Graphics;
+        symbol [ COLOR_WHITE %tmp.174 593 29 40 ];
+        %tmp.174 = getv %tmp.173 :COLOR_WHITE;
+        symbol [ Graphics %tmp.175 593 42 50 ];
+        %tmp.175 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.176 593 51 68 ];
+        %tmp.176 = getv %tmp.175 :COLOR_TRANSPARENT;
+        invoke %tmp.171 %tmp.172(%tmp.174, %tmp.176);
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 594 8 ]
+        %tmp.177 = lgetv %dc;
+        symbol [ dc %tmp.177 594 8 10 ];
+        symbol [ setPenWidth %tmp.178 594 11 22 ];
+        %tmp.178 = getv function %tmp.177 :setPenWidth;
+        %tmp.179 = 2;
+        invoke %tmp.177 %tmp.178(%tmp.179);
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 596 8 ]
+        for @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_596_8_605_8_for_test @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_596_8_605_8_for_incr @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_596_8_605_8_for_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_596_8_605_8_for_init:
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_596_8_605_8_for_begin" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_596_8_605_8_for_end" ]
+        %i.20 = local;
+        symbol [ i %i.20 596 17 18 ];
+        %tmp.180 = 1;
+        lputv %i.20 %tmp.180;
+        symbol [ i %i.20 596 17 18 ];
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_596_8_605_8_for_test:
+        %tmp.181 = lgetv %i.20;
+        symbol [ i %tmp.181 596 24 25 ];
+        symbol [ graphHistory %tmp.183 596 28 40 ];
+        %tmp.183 = getv ? :graphHistory;
+        symbol [ size %tmp.184 596 41 45 ];
+        %tmp.184 = getv function %tmp.183 :size;
+        %tmp.185 = invoke %tmp.183 %tmp.184();
+        %tmp.186 = lt %tmp.181 %tmp.185;
+        bf %tmp.186 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_596_8_605_8_for_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_596_8_605_8_for_begin:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_596_54_605_8_start:
 [ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 597 12 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_591_54_600_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_591_54_600_8_stop" ]
-        %x2.25 = local;
-        symbol [ x2 %x2.25 597 16 18 ];
-        %tmp.223 = lgetv %graphX_Start.6;
-        symbol [ graphX_Start %tmp.223 597 21 33 ];
-        %tmp.224 = lgetv %i.21;
-        symbol [ i %tmp.224 597 37 38 ];
-        %tmp.225 = lgetv %stepX.12;
-        symbol [ stepX %tmp.225 597 41 46 ];
-        %tmp.226 = mul %tmp.224 %tmp.225;
-        %tmp.227 = add %tmp.223 %tmp.226;
-        lputv %x2.25 %tmp.227;
-        symbol [ x2 %x2.25 597 16 18 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 599 12 ]
-        %tmp.228 = lgetv %dc;
-        symbol [ dc %tmp.228 599 12 14 ];
-        symbol [ drawLine %tmp.229 599 15 23 ];
-        %tmp.229 = getv function %tmp.228 :drawLine;
-        %tmp.230 = lgetv %x1.24;
-        symbol [ x1 %tmp.230 599 24 26 ];
-        %tmp.231 = lgetv %y1.22;
-        symbol [ y1 %tmp.231 599 28 30 ];
-        %tmp.232 = lgetv %x2.25;
-        symbol [ x2 %tmp.232 599 32 34 ];
-        %tmp.233 = lgetv %y2.23;
-        symbol [ y2 %tmp.233 599 36 38 ];
-        invoke %tmp.228 %tmp.229(%tmp.230, %tmp.231, %tmp.232, %tmp.233);
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_591_54_600_8_stop:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_591_8_600_8_for_incr:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 591 ]
-        %tmp.236 = lgetv %i.21;
-        symbol [ i %tmp.236 591 49 50 ];
-        %tmp.237 = add %tmp.236 1;
-        lputv %i.21 %tmp.237;
-        symbol [ i %i.21 591 49 50 ];
-        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_591_8_600_8_for_test;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_591_8_600_8_for_end:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 601 8 ]
-        %tmp.238 = lgetv %dc;
-        symbol [ dc %tmp.238 601 8 10 ];
-        symbol [ setPenWidth %tmp.239 601 11 22 ];
-        %tmp.239 = getv function %tmp.238 :setPenWidth;
-        %tmp.240 = 1;
-        invoke %tmp.238 %tmp.239(%tmp.240);
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 604 8 ]
-        for @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_604_8_623_8_for_test @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_604_8_623_8_for_incr @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_604_8_623_8_for_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_604_8_623_8_for_init:
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_604_8_623_8_for_begin" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_604_8_623_8_for_end" ]
-        %i.26 = local;
-        symbol [ i %i.26 604 17 18 ];
-        %tmp.241 = 0;
-        lputv %i.26 %tmp.241;
-        symbol [ i %i.26 604 17 18 ];
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_604_8_623_8_for_test:
-        %tmp.242 = lgetv %i.26;
-        symbol [ i %tmp.242 604 24 25 ];
-        %tmp.243 = lgetv %numScaleLines.18;
-        symbol [ numScaleLines %tmp.243 604 28 41 ];
-        %tmp.244 = lt %tmp.242 %tmp.243;
-        bf %tmp.244 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_604_8_623_8_for_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_604_8_623_8_for_begin:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_604_48_623_8_start:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 605 12 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_604_48_623_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_604_48_623_8_stop" ]
-        %y.27 = local;
-        symbol [ y %y.27 605 16 17 ];
-        %tmp.245 = lgetv %graphBottom.3;
-        symbol [ graphBottom %tmp.245 605 20 31 ];
-        %tmp.246 = lgetv %i.26;
-        symbol [ i %tmp.246 605 35 36 ];
-        symbol [ toFloat %tmp.247 605 37 44 ];
-        %tmp.247 = getv function %tmp.246 :toFloat;
-        %tmp.248 = invoke %tmp.246 %tmp.247();
-        %tmp.249 = lgetv %numScaleLines.18;
-        symbol [ numScaleLines %tmp.249 605 50 63 ];
-        %tmp.250 = 1;
-        %tmp.251 = sub %tmp.249 %tmp.250;
-        %tmp.252 = div %tmp.248 %tmp.251;
-        %tmp.253 = lgetv %graphHeight.2;
-        symbol [ graphHeight %tmp.253 605 71 82 ];
-        %tmp.254 = mul %tmp.252 %tmp.253;
-        %tmp.255 = sub %tmp.245 %tmp.254;
-        lputv %y.27 %tmp.255;
-        symbol [ y %y.27 605 16 17 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 606 12 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_604_48_623_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_604_48_623_8_stop" ]
-        %labelValue.28 = local;
-        symbol [ labelValue %labelValue.28 606 16 26 ];
-        %tmp.256 = lgetv %minHistoryValue.8;
-        symbol [ minHistoryValue %tmp.256 606 29 44 ];
-        %tmp.257 = lgetv %valueRange.11;
-        symbol [ valueRange %tmp.257 606 48 58 ];
-        %tmp.258 = lgetv %i.26;
-        symbol [ i %tmp.258 606 61 62 ];
-        %tmp.259 = mul %tmp.257 %tmp.258;
-        %tmp.260 = lgetv %numScaleLines.18;
-        symbol [ numScaleLines %tmp.260 606 66 79 ];
-        %tmp.261 = 1;
-        %tmp.262 = sub %tmp.260 %tmp.261;
-        %tmp.263 = div %tmp.259 %tmp.262;
-        %tmp.264 = add %tmp.256 %tmp.263;
-        lputv %labelValue.28 %tmp.264;
-        symbol [ labelValue %labelValue.28 606 16 26 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 609 12 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_604_48_623_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_604_48_623_8_stop" ]
-        %textX_Position.29 = local;
-        symbol [ textX_Position %textX_Position.29 609 16 30 ];
-        %tmp.265 = lgetv %scaleWidth.5;
-        symbol [ scaleWidth %tmp.265 609 33 43 ];
-        %tmp.266 = 5;
-        %tmp.267 = sub %tmp.265 %tmp.266;
-        lputv %textX_Position.29 %tmp.267;
-        symbol [ textX_Position %textX_Position.29 609 16 30 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 612 12 ]
-        %tmp.268 = lgetv %dc;
-        symbol [ dc %tmp.268 612 12 14 ];
-        symbol [ setColor %tmp.269 612 15 23 ];
-        %tmp.269 = getv function %tmp.268 :setColor;
-        symbol [ Graphics %tmp.270 612 24 32 ];
-        %tmp.270 = getm $.Toybox.Graphics;
-        symbol [ COLOR_BLACK %tmp.271 612 33 44 ];
-        %tmp.271 = getv %tmp.270 :COLOR_BLACK;
-        symbol [ Graphics %tmp.272 612 46 54 ];
-        %tmp.272 = getm $.Toybox.Graphics;
-        symbol [ COLOR_BLACK %tmp.273 612 55 66 ];
-        %tmp.273 = getv %tmp.272 :COLOR_BLACK;
-        invoke %tmp.268 %tmp.269(%tmp.271, %tmp.273);
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 613 12 ]
-        %tmp.274 = lgetv %dc;
-        symbol [ dc %tmp.274 613 12 14 ];
-        symbol [ fillRectangle %tmp.275 613 15 28 ];
-        %tmp.275 = getv function %tmp.274 :fillRectangle;
-        %tmp.276 = 0;
-        %tmp.277 = lgetv %y.27;
-        symbol [ y %tmp.277 613 32 33 ];
-        %tmp.278 = 8;
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_596_54_605_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_596_54_605_8_stop" ]
+        %y1.21 = local;
+        symbol [ y1 %y1.21 597 16 18 ];
+        %tmp.187 = lgetv %graphBottom.3;
+        symbol [ graphBottom %tmp.187 597 21 32 ];
+        symbol [ graphHistory %tmp.189 597 37 49 ];
+        %tmp.189 = getv ? :graphHistory;
+        %tmp.190 = lgetv %i.20;
+        symbol [ i %tmp.190 597 50 51 ];
+        %tmp.191 = 1;
+        %tmp.192 = sub %tmp.190 %tmp.191;
+        %tmp.193 = agetv %tmp.189 %tmp.192;
+        %tmp.194 = lgetv %minHistoryValue.7;
+        symbol [ minHistoryValue %tmp.194 597 57 72 ];
+        %tmp.195 = sub %tmp.193 %tmp.194;
+        %tmp.196 = lgetv %valueRange.10;
+        symbol [ valueRange %tmp.196 597 76 86 ];
+        %tmp.197 = div %tmp.195 %tmp.196;
+        %tmp.198 = lgetv %graphHeight.2;
+        symbol [ graphHeight %tmp.198 597 89 100 ];
+        %tmp.199 = mul %tmp.197 %tmp.198;
+        %tmp.200 = sub %tmp.187 %tmp.199;
+        lputv %y1.21 %tmp.200;
+        symbol [ y1 %y1.21 597 16 18 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 598 12 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_596_54_605_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_596_54_605_8_stop" ]
+        %y2.22 = local;
+        symbol [ y2 %y2.22 598 16 18 ];
+        %tmp.201 = lgetv %graphBottom.3;
+        symbol [ graphBottom %tmp.201 598 21 32 ];
+        symbol [ graphHistory %tmp.203 598 37 49 ];
+        %tmp.203 = getv ? :graphHistory;
+        %tmp.204 = lgetv %i.20;
+        symbol [ i %tmp.204 598 50 51 ];
+        %tmp.205 = agetv %tmp.203 %tmp.204;
+        %tmp.206 = lgetv %minHistoryValue.7;
+        symbol [ minHistoryValue %tmp.206 598 55 70 ];
+        %tmp.207 = sub %tmp.205 %tmp.206;
+        %tmp.208 = lgetv %valueRange.10;
+        symbol [ valueRange %tmp.208 598 74 84 ];
+        %tmp.209 = div %tmp.207 %tmp.208;
+        %tmp.210 = lgetv %graphHeight.2;
+        symbol [ graphHeight %tmp.210 598 87 98 ];
+        %tmp.211 = mul %tmp.209 %tmp.210;
+        %tmp.212 = sub %tmp.201 %tmp.211;
+        lputv %y2.22 %tmp.212;
+        symbol [ y2 %y2.22 598 16 18 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 601 12 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_596_54_605_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_596_54_605_8_stop" ]
+        %x1.23 = local;
+        symbol [ x1 %x1.23 601 16 18 ];
+        %tmp.213 = lgetv %graphX_Start.5;
+        symbol [ graphX_Start %tmp.213 601 21 33 ];
+        %tmp.214 = lgetv %i.20;
+        symbol [ i %tmp.214 601 38 39 ];
+        %tmp.215 = 1;
+        %tmp.216 = sub %tmp.214 %tmp.215;
+        %tmp.217 = lgetv %stepX.11;
+        symbol [ stepX %tmp.217 601 47 52 ];
+        %tmp.218 = mul %tmp.216 %tmp.217;
+        %tmp.219 = add %tmp.213 %tmp.218;
+        lputv %x1.23 %tmp.219;
+        symbol [ x1 %x1.23 601 16 18 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 602 12 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_596_54_605_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_596_54_605_8_stop" ]
+        %x2.24 = local;
+        symbol [ x2 %x2.24 602 16 18 ];
+        %tmp.220 = lgetv %graphX_Start.5;
+        symbol [ graphX_Start %tmp.220 602 21 33 ];
+        %tmp.221 = lgetv %i.20;
+        symbol [ i %tmp.221 602 37 38 ];
+        %tmp.222 = lgetv %stepX.11;
+        symbol [ stepX %tmp.222 602 41 46 ];
+        %tmp.223 = mul %tmp.221 %tmp.222;
+        %tmp.224 = add %tmp.220 %tmp.223;
+        lputv %x2.24 %tmp.224;
+        symbol [ x2 %x2.24 602 16 18 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 604 12 ]
+        %tmp.225 = lgetv %dc;
+        symbol [ dc %tmp.225 604 12 14 ];
+        symbol [ drawLine %tmp.226 604 15 23 ];
+        %tmp.226 = getv function %tmp.225 :drawLine;
+        %tmp.227 = lgetv %x1.23;
+        symbol [ x1 %tmp.227 604 24 26 ];
+        %tmp.228 = lgetv %y1.21;
+        symbol [ y1 %tmp.228 604 28 30 ];
+        %tmp.229 = lgetv %x2.24;
+        symbol [ x2 %tmp.229 604 32 34 ];
+        %tmp.230 = lgetv %y2.22;
+        symbol [ y2 %tmp.230 604 36 38 ];
+        invoke %tmp.225 %tmp.226(%tmp.227, %tmp.228, %tmp.229, %tmp.230);
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_596_54_605_8_stop:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_596_8_605_8_for_incr:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 596 ]
+        %tmp.233 = lgetv %i.20;
+        symbol [ i %tmp.233 596 49 50 ];
+        %tmp.234 = add %tmp.233 1;
+        lputv %i.20 %tmp.234;
+        symbol [ i %i.20 596 49 50 ];
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_596_8_605_8_for_test;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_596_8_605_8_for_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 606 8 ]
+        %tmp.235 = lgetv %dc;
+        symbol [ dc %tmp.235 606 8 10 ];
+        symbol [ setPenWidth %tmp.236 606 11 22 ];
+        %tmp.236 = getv function %tmp.235 :setPenWidth;
+        %tmp.237 = 1;
+        invoke %tmp.235 %tmp.236(%tmp.237);
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 609 8 ]
+        for @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_609_8_628_8_for_test @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_609_8_628_8_for_incr @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_609_8_628_8_for_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_609_8_628_8_for_init:
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_609_8_628_8_for_begin" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_609_8_628_8_for_end" ]
+        %i.25 = local;
+        symbol [ i %i.25 609 17 18 ];
+        %tmp.238 = 0;
+        lputv %i.25 %tmp.238;
+        symbol [ i %i.25 609 17 18 ];
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_609_8_628_8_for_test:
+        %tmp.239 = lgetv %i.25;
+        symbol [ i %tmp.239 609 24 25 ];
+        %tmp.240 = lgetv %numScaleLines.17;
+        symbol [ numScaleLines %tmp.240 609 28 41 ];
+        %tmp.241 = lt %tmp.239 %tmp.240;
+        bf %tmp.241 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_609_8_628_8_for_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_609_8_628_8_for_begin:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_609_48_628_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 610 12 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_609_48_628_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_609_48_628_8_stop" ]
+        %y.26 = local;
+        symbol [ y %y.26 610 16 17 ];
+        %tmp.242 = lgetv %graphBottom.3;
+        symbol [ graphBottom %tmp.242 610 20 31 ];
+        %tmp.243 = lgetv %i.25;
+        symbol [ i %tmp.243 610 35 36 ];
+        symbol [ toFloat %tmp.244 610 37 44 ];
+        %tmp.244 = getv function %tmp.243 :toFloat;
+        %tmp.245 = invoke %tmp.243 %tmp.244();
+        %tmp.246 = lgetv %numScaleLines.17;
+        symbol [ numScaleLines %tmp.246 610 50 63 ];
+        %tmp.247 = 1;
+        %tmp.248 = sub %tmp.246 %tmp.247;
+        %tmp.249 = div %tmp.245 %tmp.248;
+        %tmp.250 = lgetv %graphHeight.2;
+        symbol [ graphHeight %tmp.250 610 71 82 ];
+        %tmp.251 = mul %tmp.249 %tmp.250;
+        %tmp.252 = sub %tmp.242 %tmp.251;
+        lputv %y.26 %tmp.252;
+        symbol [ y %y.26 610 16 17 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 611 12 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_609_48_628_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_609_48_628_8_stop" ]
+        %labelValue.27 = local;
+        symbol [ labelValue %labelValue.27 611 16 26 ];
+        %tmp.253 = lgetv %minHistoryValue.7;
+        symbol [ minHistoryValue %tmp.253 611 29 44 ];
+        %tmp.254 = lgetv %valueRange.10;
+        symbol [ valueRange %tmp.254 611 48 58 ];
+        %tmp.255 = lgetv %i.25;
+        symbol [ i %tmp.255 611 61 62 ];
+        %tmp.256 = mul %tmp.254 %tmp.255;
+        %tmp.257 = lgetv %numScaleLines.17;
+        symbol [ numScaleLines %tmp.257 611 66 79 ];
+        %tmp.258 = 1;
+        %tmp.259 = sub %tmp.257 %tmp.258;
+        %tmp.260 = div %tmp.256 %tmp.259;
+        %tmp.261 = add %tmp.253 %tmp.260;
+        lputv %labelValue.27 %tmp.261;
+        symbol [ labelValue %labelValue.27 611 16 26 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 614 12 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_609_48_628_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_609_48_628_8_stop" ]
+        %textX_Position.28 = local;
+        symbol [ textX_Position %textX_Position.28 614 16 30 ];
+        %tmp.262 = lgetv %scaleWidth.4;
+        symbol [ scaleWidth %tmp.262 614 33 43 ];
+        %tmp.263 = 5;
+        %tmp.264 = sub %tmp.262 %tmp.263;
+        lputv %textX_Position.28 %tmp.264;
+        symbol [ textX_Position %textX_Position.28 614 16 30 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 617 12 ]
+        %tmp.265 = lgetv %dc;
+        symbol [ dc %tmp.265 617 12 14 ];
+        symbol [ setColor %tmp.266 617 15 23 ];
+        %tmp.266 = getv function %tmp.265 :setColor;
+        symbol [ Graphics %tmp.267 617 24 32 ];
+        %tmp.267 = getm $.Toybox.Graphics;
+        symbol [ COLOR_BLACK %tmp.268 617 33 44 ];
+        %tmp.268 = getv %tmp.267 :COLOR_BLACK;
+        symbol [ Graphics %tmp.269 617 46 54 ];
+        %tmp.269 = getm $.Toybox.Graphics;
+        symbol [ COLOR_BLACK %tmp.270 617 55 66 ];
+        %tmp.270 = getv %tmp.269 :COLOR_BLACK;
+        invoke %tmp.265 %tmp.266(%tmp.268, %tmp.270);
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 618 12 ]
+        %tmp.271 = lgetv %dc;
+        symbol [ dc %tmp.271 618 12 14 ];
+        symbol [ fillRectangle %tmp.272 618 15 28 ];
+        %tmp.272 = getv function %tmp.271 :fillRectangle;
+        %tmp.273 = 0;
+        %tmp.274 = lgetv %y.26;
+        symbol [ y %tmp.274 618 32 33 ];
+        %tmp.275 = 8;
+        %tmp.276 = sub %tmp.274 %tmp.275;
+        %tmp.277 = lgetv %scaleWidth.4;
+        symbol [ scaleWidth %tmp.277 618 39 49 ];
+        %tmp.278 = 2;
         %tmp.279 = sub %tmp.277 %tmp.278;
-        %tmp.280 = lgetv %scaleWidth.5;
-        symbol [ scaleWidth %tmp.280 613 39 49 ];
-        %tmp.281 = 2;
-        %tmp.282 = sub %tmp.280 %tmp.281;
-        %tmp.283 = 16;
-        invoke %tmp.274 %tmp.275(%tmp.276, %tmp.279, %tmp.282, %tmp.283);
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 615 12 ]
-        %tmp.284 = lgetv %dc;
-        symbol [ dc %tmp.284 615 12 14 ];
-        symbol [ setColor %tmp.285 615 15 23 ];
-        %tmp.285 = getv function %tmp.284 :setColor;
-        symbol [ Graphics %tmp.286 615 24 32 ];
-        %tmp.286 = getm $.Toybox.Graphics;
-        symbol [ COLOR_WHITE %tmp.287 615 33 44 ];
-        %tmp.287 = getv %tmp.286 :COLOR_WHITE;
-        symbol [ Graphics %tmp.288 615 46 54 ];
-        %tmp.288 = getm $.Toybox.Graphics;
-        symbol [ COLOR_TRANSPARENT %tmp.289 615 55 72 ];
-        %tmp.289 = getv %tmp.288 :COLOR_TRANSPARENT;
-        invoke %tmp.284 %tmp.285(%tmp.287, %tmp.289);
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 616 12 ]
-        %tmp.290 = lgetv %dc;
-        symbol [ dc %tmp.290 616 12 14 ];
-        symbol [ drawText %tmp.291 616 15 23 ];
-        %tmp.291 = getv function %tmp.290 :drawText;
-        %tmp.292 = lgetv %textX_Position.29;
-        symbol [ textX_Position %tmp.292 617 16 30 ];
-        %tmp.293 = lgetv %y.27;
-        symbol [ y %tmp.293 617 32 33 ];
-        symbol [ Graphics %tmp.294 618 16 24 ];
-        %tmp.294 = getm $.Toybox.Graphics;
-        symbol [ FONT_XTINY %tmp.295 618 25 35 ];
-        %tmp.295 = getv %tmp.294 :FONT_XTINY;
-        %tmp.296 = lgetv %labelValue.28;
-        symbol [ labelValue %tmp.296 619 16 26 ];
-        symbol [ toFloat %tmp.297 619 27 34 ];
-        %tmp.297 = getv function %tmp.296 :toFloat;
-        %tmp.298 = invoke %tmp.296 %tmp.297();
-        symbol [ format %tmp.299 619 37 43 ];
-        %tmp.299 = getv function %tmp.298 :format;
-        %tmp.300 = "%.2f";
-        %tmp.301 = invoke %tmp.298 %tmp.299(%tmp.300);
-        symbol [ toString %tmp.302 619 52 60 ];
-        %tmp.302 = getv function %tmp.301 :toString;
-        %tmp.303 = invoke %tmp.301 %tmp.302();
-        symbol [ Graphics %tmp.304 621 16 24 ];
-        %tmp.304 = getm $.Toybox.Graphics;
-        symbol [ TEXT_JUSTIFY_RIGHT %tmp.305 621 25 43 ];
-        %tmp.305 = getv %tmp.304 :TEXT_JUSTIFY_RIGHT;
-        symbol [ Graphics %tmp.306 621 46 54 ];
-        %tmp.306 = getm $.Toybox.Graphics;
-        symbol [ TEXT_JUSTIFY_VCENTER %tmp.307 621 55 75 ];
-        %tmp.307 = getv %tmp.306 :TEXT_JUSTIFY_VCENTER;
-        %tmp.308 = bitor %tmp.305 %tmp.307;
-        invoke %tmp.290 %tmp.291(%tmp.292, %tmp.293, %tmp.295, %tmp.303, %tmp.308);
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_604_48_623_8_stop:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_604_8_623_8_for_incr:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 604 ]
-        %tmp.311 = lgetv %i.26;
-        symbol [ i %tmp.311 604 43 44 ];
-        %tmp.312 = add %tmp.311 1;
-        lputv %i.26 %tmp.312;
-        symbol [ i %i.26 604 43 44 ];
-        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_604_8_623_8_for_test;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_604_8_623_8_for_end:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_518_49_624_4_stop:
+        %tmp.280 = 16;
+        invoke %tmp.271 %tmp.272(%tmp.273, %tmp.276, %tmp.279, %tmp.280);
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 620 12 ]
+        %tmp.281 = lgetv %dc;
+        symbol [ dc %tmp.281 620 12 14 ];
+        symbol [ setColor %tmp.282 620 15 23 ];
+        %tmp.282 = getv function %tmp.281 :setColor;
+        symbol [ Graphics %tmp.283 620 24 32 ];
+        %tmp.283 = getm $.Toybox.Graphics;
+        symbol [ COLOR_WHITE %tmp.284 620 33 44 ];
+        %tmp.284 = getv %tmp.283 :COLOR_WHITE;
+        symbol [ Graphics %tmp.285 620 46 54 ];
+        %tmp.285 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.286 620 55 72 ];
+        %tmp.286 = getv %tmp.285 :COLOR_TRANSPARENT;
+        invoke %tmp.281 %tmp.282(%tmp.284, %tmp.286);
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 621 12 ]
+        %tmp.287 = lgetv %dc;
+        symbol [ dc %tmp.287 621 12 14 ];
+        symbol [ drawText %tmp.288 621 15 23 ];
+        %tmp.288 = getv function %tmp.287 :drawText;
+        %tmp.289 = lgetv %textX_Position.28;
+        symbol [ textX_Position %tmp.289 622 16 30 ];
+        %tmp.290 = lgetv %y.26;
+        symbol [ y %tmp.290 622 32 33 ];
+        symbol [ Graphics %tmp.291 623 16 24 ];
+        %tmp.291 = getm $.Toybox.Graphics;
+        symbol [ FONT_XTINY %tmp.292 623 25 35 ];
+        %tmp.292 = getv %tmp.291 :FONT_XTINY;
+        %tmp.293 = lgetv %labelValue.27;
+        symbol [ labelValue %tmp.293 624 16 26 ];
+        symbol [ toFloat %tmp.294 624 27 34 ];
+        %tmp.294 = getv function %tmp.293 :toFloat;
+        %tmp.295 = invoke %tmp.293 %tmp.294();
+        symbol [ format %tmp.296 624 37 43 ];
+        %tmp.296 = getv function %tmp.295 :format;
+        %tmp.297 = "%.2f";
+        %tmp.298 = invoke %tmp.295 %tmp.296(%tmp.297);
+        symbol [ toString %tmp.299 624 52 60 ];
+        %tmp.299 = getv function %tmp.298 :toString;
+        %tmp.300 = invoke %tmp.298 %tmp.299();
+        symbol [ Graphics %tmp.301 626 16 24 ];
+        %tmp.301 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_RIGHT %tmp.302 626 25 43 ];
+        %tmp.302 = getv %tmp.301 :TEXT_JUSTIFY_RIGHT;
+        symbol [ Graphics %tmp.303 626 46 54 ];
+        %tmp.303 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_VCENTER %tmp.304 626 55 75 ];
+        %tmp.304 = getv %tmp.303 :TEXT_JUSTIFY_VCENTER;
+        %tmp.305 = bitor %tmp.302 %tmp.304;
+        invoke %tmp.287 %tmp.288(%tmp.289, %tmp.290, %tmp.292, %tmp.300, %tmp.305);
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_609_48_628_8_stop:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_609_8_628_8_for_incr:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" 609 ]
+        %tmp.308 = lgetv %i.25;
+        symbol [ i %tmp.308 609 43 44 ];
+        %tmp.309 = add %tmp.308 1;
+        lputv %i.25 %tmp.309;
+        symbol [ i %i.25 609 43 44 ];
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_609_8_628_8_for_test;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_609_8_628_8_for_end:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_Edge_Data_Field_V1View_mc_523_49_629_4_stop:
     }
 }
 [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc"; @line = 1; ]

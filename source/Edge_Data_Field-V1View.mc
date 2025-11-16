@@ -372,10 +372,10 @@ class MyDataField extends WatchUi.DataField {
         //    (Diese Werte sind gute Startpunkte, passe sie bei Bedarf an)
         
         // z.B. 1er-Feld (breit und hoch)
-        var isLargeLayout = (widthRatio > 0.49) && (heightRatio > 0.49); 
+        var isLargeLayout = (widthRatio > 0.51) && (heightRatio > 0.35); 
         
         // z.B. 2er-Feld (breit, aber nicht hoch)
-        var isMediumLayout = (widthRatio > 0.49) && (heightRatio <= 0.49); 
+        var isMediumLayout = (widthRatio > 0.51) && (heightRatio <= 0.35); 
         
         // Alles andere (z.B. 4er, 6er, 8er-Feld)
         // var isSmallLayout = (widthRatio <= 0.49); // Wird durch 'else' abgedeckt
@@ -413,11 +413,11 @@ class MyDataField extends WatchUi.DataField {
                     driftColor = Graphics.COLOR_GREEN; 
                 }
             }
-            else if (self.elapsedTime >= BASELINE_START_TIME && self.elapsedTime <= BASELINE_END_TIME) { // [cite: 104]
+            else if (self.elapsedTime >= BASELINE_START_TIME && self.elapsedTime <= BASELINE_END_TIME) { 
                 driftString = "Base..."; 
                 driftLabel = "Baseline"; 
             }
-            else if (self.elapsedTime > BASELINE_END_TIME && baselineSamples == 0) { // [cite: 105]
+            else if (self.elapsedTime > BASELINE_END_TIME && baselineSamples == 0) { 
                 driftString = "N/A"; 
                 driftLabel = "No Base"; 
             }
@@ -504,13 +504,18 @@ class MyDataField extends WatchUi.DataField {
             var ratioString = currentRatio.format("%.2f"); 
             var xPos = currentWidth / 2;
             
-            // Y-Position leicht nach oben verschoben, um Platz für Label zu machen
+            // Y-Position leicht nach oben verschoben, um Platz für Label zu machen (für Edge_1040)
             var yPos = (currentHeight / 2) - 20; 
+            var yPos_WHR = yPos + 35;
+            if(currentHeight > 90) {
+                // Sehr kleiner Platz, Label darunter zeichnen
+                yPos_WHR = yPos_WHR + 10; 
+            }
             
             dc.drawText(xPos, yPos, Graphics.FONT_NUMBER_MEDIUM, ratioString, Graphics.TEXT_JUSTIFY_CENTER);
             
             // Angepasstes Label für kleinen Platz
-            dc.drawText(xPos, yPos + 35, Graphics.FONT_XTINY, "W/HR", Graphics.TEXT_JUSTIFY_CENTER);
+            dc.drawText(xPos, yPos_WHR, Graphics.FONT_XTINY, "Watt / HR (15s)", Graphics.TEXT_JUSTIFY_CENTER);
         }
     }
 
@@ -524,7 +529,7 @@ class MyDataField extends WatchUi.DataField {
         var totalWidth = dc.getWidth();
         var graphHeight = 40; // Höhe des Graphen in Pixeln
         var graphBottom = dc.getHeight() - 15; // Y-Position des Graphenbodens
-        var graphTop = graphBottom - graphHeight; // Y-Position des Graphen-Tops
+        // var graphTop = graphBottom - graphHeight; // Y-Position des Graphen-Tops
 
         // NEU: Definiere einen Rand für die Skala
         var scaleWidth = 30; // 30px Platz für die Y-Achsen-Beschriftung
