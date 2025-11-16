@@ -1,0 +1,547 @@
+import Toybox.Activity;
+import Toybox.Graphics;
+import Toybox.Lang;
+import Toybox.WatchUi;
+import Toybox.Math;
+import Toybox.FitContributor;
+
+class MyDataField extends WatchUi.DataField {
+
+    // // --- Versteckte Variablen für Layout und Anzeigeoptionen ---
+    // hidden var width;
+    // hidden var height;
+    // hidden var graphSpace as Lang.Boolean = true;
+    // hidden var averageSpace as Lang.Boolean = true;
+    // hidden var currentRatioPositionX;
+    // hidden var currentRatioPositionY;
+    // hidden var currentRatioTextOrientation;
+
+    // --- Variablen für den gleitenden 15-Sekunden-Durchschnitt ---
+    private var hrHistory as Array<Number> = [];
+    private var powerHistory as Array<Number> = [];
+    private var currentRatio as Float = 0.0f;
+
+    // --- Variablen für den Gesamtdurchschnitt ---
+    private var totalRatioSum as Float = 0.0f;
+    private var sampleCount as Number = 0;
+    private var overallAverageRatio as Float = 0.0f;
+
+    // --- Variablen für Kardiovaskulären Drift ---
+    hidden var baselineRatio as Float = 0.0f;
+    hidden var baselineSamples as Number = 0;
+    hidden var smoothedDriftPercentage as Float = 0.0f; 
+    private var driftHistory as Array<Float> = [];     
+    hidden var elapsedTime as Number = 0; // Wird für compute() und onUpdate() benötigt
+
+    // --- Konstanten für Drift-Baseline ---
+    private const BASELINE_START_TIME = 300; // Start nach 5 Min (300s)
+    private const BASELINE_END_TIME = 900;   // Ende nach 15 Min (900s)
+    private const BASELINE_MIN_POWER = 120;  // Mindest-Watt für Baseline-Messung
+    private const DRIFT_SMOOTHING_WINDOW = 60; // 60 Sekunden Glättungsfenster
+
+    // --- Variablen für HF/Watt-Latenz ---
+    private var isLagDetectionActive as Boolean = false; // Ist eine Messung aktiv?
+    private var lagDetectionStartTime as Number = 0;     // Wann hat der Leistungs-Event begonnen?
+    private var lagDetectionStartHr as Number = 0;       // Was war die HF zu Beginn?
+    private var powerHistoryForLag as Array<Float> = [];  // Verlauf für Leistungs-Erkennung
+    
+    private var detectedLagTimes as Array<Number> = [];  // Array mit allen gemessenen Latenzen
+    private var averageLagTime as Float = 0.0f;          // Der Gesamtdurchschnitt
+
+    // --- FIT-Feld für die Latenz ---
+    hidden var fitLagField as FitContributor.Field? = null;
+
+    // --- Konstanten für die Latenz ---
+    private const LAG_POWER_WINDOW = 30; // 30s-Fenster für Durchschnittsleistung
+    private const LAG_POWER_THRESHOLD = 50; // 50W über Schnitt
+    private const LAG_HR_RESPONSE_THRESHOLD = 5; // 5 Schläge Anstieg
+    private const LAG_COOLDOWN = 60; // 60s Cooldown nach einer Messung
+
+    // --- Variablen für den Graphen ---
+    private var graphHistory as Array<Float> = [];
+    private var maxGraphValue as Float = 0.0f; // Um den Graphen zu skalieren
+
+    // --- Variablen für FitContributor ---
+    hidden var fitGraphField as FitContributor.Field? = null;
+    hidden var fitAverageField as FitContributor.Field? = null;
+    hidden var fitDriftField as FitContributor.Field? = null;
+
+    // --- Konstanten für FIT-Felder ---
+    private const FIELD_ID_GRAPH = 0;
+    private const FIELD_ID_AVERAGE = 1;
+    private const FIELD_ID_DRIFT = 2;
+    private const FIELD_ID_LAG = 3;
+
+
+    // --- Ende der Variablen ---
+
+    // onLayout wird aufgerufen, wenn das Layout des Datafields bestimmt wird
+    function onLayout(dc as Dc) as Void {
+        // Die Layout-Berechnungen finden in onUpdate statt.
+        // Da wir ansonsten State Bugs bekommen bei mehreren Objekten des selben Datenfeldes,
+        // Wir können die Member-Variablen für die Breite und Höhe trotzdem initial setzen,
+        // um den allerersten Frame-Aufbau zu unterstützen.
+        //width = dc.getWidth();
+        //height = dc.getHeight();
+    }    
+
+    // Der Konstruktor wird beim Start des Datafields aufgerufen
+    public function initialize() {
+        DataField.initialize();
+
+        // --- FIT-Felder erstellen ---
+
+        // 1. Das Graph-Feld (wird jede Sekunde geschrieben)
+        //    Wir verwenden deinen 15s-Schnitt `currentRatio` dafür.
+        fitGraphField = createField(
+            "watt_hr_graph", // Entwickler-Name
+            FIELD_ID_GRAPH,  // Unsere ID
+            FitContributor.DATA_TYPE_FLOAT, // Datentyp
+            { 
+                :mesgType => FitContributor.MESG_TYPE_RECORD, 
+                :units => "W/HR" 
+            }
+        );
+
+        // 2. Das Zusammenfassungs-Feld (wird einmal am Ende geschrieben)
+        //    Wir verwenden deinen `overallAverageRatio` dafür.
+        fitAverageField = createField(
+            "watt_hr_avg", // Entwickler-Name
+            FIELD_ID_AVERAGE, // Unsere ID
+            FitContributor.DATA_TYPE_FLOAT, // Datentyp
+            { 
+                :mesgType => FitContributor.MESG_TYPE_SESSION, 
+                :units => "W/HR" 
+            }
+        );
+
+        // 3. Das Drift-Feld (Zusammenfassung) ---
+        fitDriftField = createField(
+            "hr_pwr_drift", // Entwickler-Name
+            FIELD_ID_DRIFT, // Unsere ID
+            FitContributor.DATA_TYPE_FLOAT, // Datentyp
+            { 
+                :mesgType => FitContributor.MESG_TYPE_SESSION, 
+                :units => "%" 
+            }
+        );
+
+        // 4. Das Latenz-Feld (Zusammenfassung) ---
+        fitLagField = createField(
+            "hr_pwr_lag", // Entwickler-Name
+            FIELD_ID_LAG, // Unsere ID
+            FitContributor.DATA_TYPE_FLOAT, // Datentyp
+            { 
+                :mesgType => FitContributor.MESG_TYPE_SESSION, 
+                :units => "s" // Einheiten in Sekunden
+            }
+        );
+    }
+
+    // Diese Funktion wird bei jedem Datenupdate vom Gerät aufgerufen (ca. jede Sekunde)
+    public function compute(info as Activity.Info) as Void {
+        var currentHeartRate = info.currentHeartRate;
+        var currentPower = info.currentPower;
+
+        self.elapsedTime = info.timerTime != null ? info.timerTime / 1000 : 0;
+
+        // Nur berechnen, wenn valide Daten vorliegen
+        if (currentHeartRate != null && currentPower != null && currentHeartRate > 0) {
+            // 1. Daten für den gleitenden Durchschnitt sammeln
+            hrHistory.add(currentHeartRate);
+            powerHistory.add(currentPower);
+
+            // Daten entfernen, die älter als 15 Sekunden sind
+            if (hrHistory.size() > 15) {
+                hrHistory = hrHistory.slice(1, null);
+                powerHistory = powerHistory.slice(1, null);
+            }
+
+            // 2. Gleitenden Durchschnitt der letzten 15s berechnen
+            var sumHr = 0;
+            var sumPower = 0;
+            for (var i = 0; i < hrHistory.size(); i++) {
+                sumHr += hrHistory[i];
+                sumPower += powerHistory[i];
+            }
+
+            if (sumHr > 0) {
+                var avgHr = sumHr.toFloat() / hrHistory.size();
+                var avgPower = sumPower.toFloat() / powerHistory.size();
+                currentRatio = avgPower / avgHr; // Das ist unser Watt/HR-Verhältnis
+            }
+
+            // 3. Gesamtdurchschnitt berechnen
+            totalRatioSum += currentRatio;
+            sampleCount++;
+            if (sampleCount > 0) {
+                overallAverageRatio = totalRatioSum / sampleCount;
+            }
+            
+            // 4. BERECHNETE DATEN IN FIT-DATEI SCHREIBEN
+            // Stelle sicher, dass die Felder erstellt wurden, bevor du darauf zugreifst
+            if (fitGraphField != null) {
+                // Schreibe den 15s-Schnitt in den Graphen
+                fitGraphField.setData(currentRatio);
+            }
+            if (fitAverageField != null) {
+                // Schreibe den Gesamtschnitt in die Zusammenfassung
+                fitAverageField.setData(overallAverageRatio);
+            }
+
+            // 5. KARDIOVASKULÄREN DRIFT BERECHNEN ---
+            // A: Baseline sammeln (z.B. zwischen Minute 5 und 15)
+            if (self.elapsedTime >= BASELINE_START_TIME && self.elapsedTime <= BASELINE_END_TIME) {
+                
+                // Sammle nur, wenn Ratio > 0 UND Leistung über der Schwelle liegt
+                if (currentRatio > 0.1 && currentPower >= BASELINE_MIN_POWER) { 
+                    baselineRatio = (baselineRatio * baselineSamples + currentRatio) / (baselineSamples + 1);
+                    baselineSamples++;
+                }
+            } 
+            // B: Drift berechnen (nachdem Baseline-Phase vorbei ist)
+            else if (self.elapsedTime > BASELINE_END_TIME && baselineSamples > 0) {
+                
+                // a) Berechne den *rohen* Drift-Wert (basierend auf 15s-Schnitt)
+                var rawDriftPercentage = ((currentRatio / baselineRatio) - 1.0) * 100.0;
+
+                // b) Füge rohen Wert zur Glättungs-History hinzu
+                driftHistory.add(rawDriftPercentage);
+
+                // c) Trimme die History auf die Fenstergröße
+                if (driftHistory.size() > DRIFT_SMOOTHING_WINDOW) {
+                    driftHistory = driftHistory.slice(1, null);
+                }
+
+                // d) Berechne den Durchschnitt (geglätteten Wert)
+                var sumDrift = 0;
+                for (var i = 0; i < driftHistory.size(); i++) {
+                    sumDrift += driftHistory[i];
+                }
+                
+                if (driftHistory.size() > 0) {
+                    self.smoothedDriftPercentage = sumDrift / driftHistory.size();
+                } else {
+                    self.smoothedDriftPercentage = rawDriftPercentage; // Fallback für die ersten Werte
+                }
+                
+                // e) Schreibe den geglätteten Wert in die FIT-Datei (Session)
+                if (fitDriftField != null) {
+                    fitDriftField.setData(self.smoothedDriftPercentage);
+                }
+            }        
+
+            // 6. HF/WATT-LATENZ BERECHNEN (Event-basiert) ---
+
+            // A: Leistungsdaten für den Schnitt sammeln
+            powerHistoryForLag.add(currentPower.toFloat());
+            if (powerHistoryForLag.size() > LAG_POWER_WINDOW) {
+                powerHistoryForLag = powerHistoryForLag.slice(1, null);
+            }
+
+            // Wir brauchen genügend Daten, um zu starten
+            if (powerHistoryForLag.size() >= LAG_POWER_WINDOW) {
+                // Berechne den 30s-Schnitt
+                var sumPowerLag = 0;
+                for (var i = 0; i < powerHistoryForLag.size(); i++) {
+                    sumPowerLag += powerHistoryForLag[i];
+                }
+                var avgPowerLag = sumPowerLag / powerHistoryForLag.size();
+
+                // B: Event-Logik (State Machine)
+                if (isLagDetectionActive == false) {
+                    // --- ZUSTAND 1: WARTEN AUF EVENT ---
+                    // Bedingung: Aktuelle Leistung ist deutlich höher als der Schnitt
+                    // UND wir sind nicht im Cooldown
+                    if (currentPower > (avgPowerLag + LAG_POWER_THRESHOLD) && 
+                        (lagDetectionStartTime == 0 || (self.elapsedTime - lagDetectionStartTime) > LAG_COOLDOWN)) 
+                    {
+                        // Event erkannt! Starte die Messung
+                        isLagDetectionActive = true;
+                        lagDetectionStartTime = self.elapsedTime;
+                        lagDetectionStartHr = currentHeartRate;
+                    }
+
+                } else {
+                    // --- ZUSTAND 2: WARTEN AUF HF-REAKTION ---
+                    // Bedingung: HF ist um den Schwellenwert gestiegen
+                    if (currentHeartRate >= (lagDetectionStartHr + LAG_HR_RESPONSE_THRESHOLD)) {
+                        
+                        // HF-Reaktion erkannt!
+                        var detectedLag = self.elapsedTime - lagDetectionStartTime;
+                        
+                        // Nur plausible Werte speichern (z.B. 1s - 60s)
+                        if (detectedLag > 1 && detectedLag < 60) {
+                            detectedLagTimes.add(detectedLag);
+                        
+                            // Gesamtdurchschnitt neu berechnen
+                            var sumLag = 0;
+                            for (var i = 0; i < detectedLagTimes.size(); i++) {
+                                sumLag += detectedLagTimes[i];
+                            }
+                            self.averageLagTime = sumLag.toFloat() / detectedLagTimes.size();
+                        }
+                        
+                        // Messung beenden und Cooldown starten
+                        isLagDetectionActive = false;
+                        // lagDetectionStartTime bleibt gesetzt für den Cooldown-Check
+                    }
+
+                    // Abbruchbedingung: Wenn Event zu lange dauert (z.B. 90s)
+                    if (self.elapsedTime - lagDetectionStartTime > 90) {
+                        isLagDetectionActive = false; 
+                    }
+                }
+            }
+            
+            // C: Berechneten Durchschnittswert in FIT-Datei schreiben
+            if (fitLagField != null && self.averageLagTime > 0) {
+                fitLagField.setData(self.averageLagTime);
+            }
+
+            // 7. Daten für den Graphen speichern
+            if (currentRatio != null) { // Stelle sicher, dass du einen validen Wert hast
+                graphHistory.add(currentRatio);
+                // Wir begrenzen die Anzahl der Datenpunkte, damit der Speicher nicht überläuft
+                if (graphHistory.size() > 90) { // Speichert die letzten ~1.5 Minuten
+                    graphHistory = graphHistory.slice(1, null);
+                }
+                // Maximalwert für die Skalierung des Graphen finden
+                if (currentRatio > maxGraphValue) {
+                    maxGraphValue = currentRatio;
+                }
+            }
+
+
+            // NEUE DEBUG-AUSGABE:
+            //System.println("Compute: graphSpace=" + graphSpace + ", historySize=" + graphHistory.size());
+            //System.println("Compute: width=" + width + ", height=" + height);
+
+        } else {
+            // Wenn keine Daten da sind, Ratio auf 0 setzen
+            currentRatio = 0.0f;
+            // HINWEIS: Wir schreiben hier absichtlich KEINE 0.0 in die FIT-Datei,
+            // um Lücken zu erzeugen, wenn die Daten ungültig sind (z.B. Pedal nicht verbunden).
+            // Wenn du stattdessen 0.0 aufzeichnen willst, setze hier auch fitGraphField.setData(0.0f);
+        }
+    }
+    
+
+    // onUpdate wird aufgerufen, um die Ansicht auf dem Bildschirm zu aktualisieren
+    public function onUpdate(dc as Dc) as Void {
+        // === ANFANG DER SPACE BESTIMMUNG ===
+        
+        // 1. Hole die wahren Dimensionen für den *aktuellen* Slot
+        var currentWidth = dc.getWidth();
+        var currentHeight = dc.getHeight();
+
+        // 2. Ermittle die Fähigkeiten für den *aktuellen* Slot (als lokale Variablen)
+        var hasGraphSpace = (currentWidth >= 125 && currentHeight >= 101);
+        var hasAverageSpace = (currentWidth >= 150);
+
+        // 3. Berechne die Positionen für den *aktuellen* Slot (als lokale Variablen)
+        var localRatioPosX;
+        var localRatioPosY = 5;
+        var localRatioAlign;
+
+        if (hasAverageSpace) {
+            localRatioPosX = 5;
+            localRatioAlign = Graphics.TEXT_JUSTIFY_LEFT;
+        } else {
+            localRatioPosX = currentWidth / 2;
+            localRatioAlign = Graphics.TEXT_JUSTIFY_CENTER;
+        }
+        // === ENDE DER SPACE BESTIMMUNG ===
+
+        // Bildschirm-Setup
+        dc.setColor(Graphics.COLOR_TRANSPARENT, Graphics.COLOR_BLACK);
+        dc.clear();
+        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+
+        // --- Haupt-Anzeige: Aktuelles 15s-Verhältnis ---
+        var ratioString = currentRatio.format("%.2f");
+        dc.drawText(localRatioPosX, localRatioPosY, Graphics.FONT_NUMBER_MEDIUM, ratioString, localRatioAlign);
+        dc.drawText(localRatioPosX, 45, Graphics.FONT_XTINY, "Watt / HR (15s)", localRatioAlign);
+
+        // --- Neben-Anzeige: Durchschnitt & Drift (Seite-an-Seite, klein) ---
+        if (hasAverageSpace) {
+            
+            // --- 1. Drift-Logik (unverändert) ---
+            var driftString = "---";
+            var driftLabel = "Drift";
+            var driftColor = Graphics.COLOR_WHITE;
+
+            // Zustand 1: Drift wird angezeigt
+            if (baselineSamples > 0 && self.elapsedTime > BASELINE_END_TIME) {
+                // HIER ANPASSEN:
+                driftString = self.smoothedDriftPercentage.format("%.1f") + "%";
+                
+                // HIER ANPASSEN:
+                if (self.smoothedDriftPercentage < -5.0) {
+                    driftColor = Graphics.COLOR_RED;
+                // HIER ANPASSEN:
+                } else if (self.smoothedDriftPercentage > 5.0) {
+                    driftColor = Graphics.COLOR_GREEN;
+                }
+            }
+
+            // Zustand 2: Baseline wird gemessen
+            else if (self.elapsedTime >= BASELINE_START_TIME && self.elapsedTime <= BASELINE_END_TIME) {
+                driftString = "Base...";
+                driftLabel = "Baseline";
+            }
+            // Zustand 3: Keine Baseline-Daten
+            else if (self.elapsedTime > BASELINE_END_TIME && baselineSamples == 0) {
+                driftString = "N/A";
+                driftLabel = "No Base";
+            }
+            
+            // --- 2. Durchschnitts-String (unverändert) ---
+            var avgString = Lang.format("Ø $1$", [overallAverageRatio.format("%.2f")]);
+
+            // --- 3. Layout-Positionen definieren ---
+            // Wir teilen den rechten Bereich in zwei Spalten
+            
+            // Spalte 1: Durchschnitt (linksbündig in diesem Bereich)
+            var xAvg = currentWidth / 2 + 10;
+            
+            // Spalte 2: Drift (rechtsbündig am Bildschirmrand)
+            var xDrift = currentWidth - 5; 
+
+            // Y-Positionen (kompakt oben)
+            var yValues = 10;  // Höhe für die Zahlenwerte
+            var yLabels = 30; // Höhe für die Labels darunter
+
+            // --- 4. Alles zeichnen ---
+
+            // A) Durchschnitt (Wert + Label)
+            dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(xAvg, yValues, Graphics.FONT_MEDIUM, avgString, Graphics.TEXT_JUSTIFY_LEFT);
+            dc.drawText(xAvg, yLabels, Graphics.FONT_XTINY, "Avg W/HR", Graphics.TEXT_JUSTIFY_LEFT);
+
+            // B) Drift (Wert + Label)
+            dc.setColor(driftColor, Graphics.COLOR_TRANSPARENT); // Farbe für den Drift-Wert
+            dc.drawText(xDrift, yValues, Graphics.FONT_MEDIUM, driftString, Graphics.TEXT_JUSTIFY_RIGHT);
+            dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT); // Farbe zurücksetzen
+            dc.drawText(xDrift, yLabels, Graphics.FONT_XTINY, driftLabel, Graphics.TEXT_JUSTIFY_RIGHT);
+        }
+        
+        // --- Graph zeichnen ---
+        if (hasGraphSpace) {
+            // Stelle sicher, dass genügend Daten vorhanden sind, bevor du zeichnest
+            if (graphHistory.size() >= 2) {
+                drawGraph(dc);
+            }
+        }
+    }
+
+
+    // Hilfsfunktion zum Zeichnen des Graphen 
+    private function drawGraph(dc as Dc) as Void {
+        if (graphHistory.size() < 2) {
+            return; // Nichts zu zeichnen
+        }
+
+        // --- 1. Layout-Definitionen ---
+        var totalWidth = dc.getWidth();
+        var graphHeight = 40; // Höhe des Graphen in Pixeln
+        var graphBottom = dc.getHeight() - 15; // Y-Position des Graphenbodens
+        var graphTop = graphBottom - graphHeight; // Y-Position des Graphen-Tops
+
+        // NEU: Definiere einen Rand für die Skala
+        var scaleWidth = 30; // 30px Platz für die Y-Achsen-Beschriftung
+        
+        // NEU: Der Graph startet erst NACH dem Skala-Rand
+        var graphX_Start = scaleWidth; 
+        // NEU: Die Breite des Graphen ist die Gesamtbreite minus dem Rand
+        var graphWidth = totalWidth - scaleWidth; 
+
+        if (graphWidth <= 0) { return; } // Nichts zu zeichnen, wenn kein Platz
+
+        // --- 2. Min/Max Logik (unverändert) ---
+        var minHistoryValue = graphHistory[0];
+        var maxHistoryValue = graphHistory[0];
+        for (var i = 1; i < graphHistory.size(); i++) {
+            if (graphHistory[i] > maxHistoryValue) {
+                maxHistoryValue = graphHistory[i];
+            }
+            if (graphHistory[i] < minHistoryValue) {
+                minHistoryValue = graphHistory[i];
+            }
+        }
+        var valueRange = maxHistoryValue - minHistoryValue;
+        if (valueRange <= 0) {
+            valueRange = 1.0f; // Division durch Null vermeiden
+        }
+        // --- Ende Min/Max ---
+
+        
+        // Horizontaler Abstand (basierend auf der *neuen* Graph-Breite)
+        var stepX = graphWidth.toFloat() / (graphHistory.size() - 1);
+        var barWidth = Math.ceil(stepX).toNumber() + 1; // Breite für Füll-Rechtecke
+
+
+        // === ZEICHENREIHENFOLGE (Angepasst für neue Bereiche) ===
+
+        // --- 1. Graph-Fläche füllen (Nur im Graph-Bereich) ---
+        dc.setColor(Graphics.COLOR_DK_BLUE, Graphics.COLOR_TRANSPARENT);
+        for (var i = 0; i < graphHistory.size(); i++) {
+            // X-Position wird berechnet UND um den Rand verschoben
+            var x = graphX_Start + (i * stepX).toNumber();
+            var yScaled = graphBottom - ((graphHistory[i] - minHistoryValue) / valueRange * graphHeight);
+            var barHeight = graphBottom - yScaled;
+            if (barHeight < 0) { barHeight = 0; } 
+
+            dc.fillRectangle(x, yScaled, barWidth, barHeight);
+        }
+
+        // --- 2. Gitterlinien zeichnen (Nur im Graph-Bereich) ---
+        dc.setColor(Graphics.COLOR_DK_GRAY, Graphics.COLOR_TRANSPARENT);
+        var numScaleLines = 3; // Oben, Mitte, Unten
+
+        for (var i = 0; i < numScaleLines; i++) {
+            var y = (graphBottom - (i.toFloat() / (numScaleLines - 1) * graphHeight)).toNumber();
+            
+            // Linie startet erst bei graphX_Start
+            dc.drawLine(graphX_Start, y, totalWidth, y); 
+        }
+
+        // --- 3. Graph-Linie zeichnen (Nur im Graph-Bereich) ---
+        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT); 
+        dc.setPenWidth(2); 
+
+        for (var i = 1; i < graphHistory.size(); i++) {
+            var y1 = graphBottom - ((graphHistory[i-1] - minHistoryValue) / valueRange * graphHeight);
+            var y2 = graphBottom - ((graphHistory[i] - minHistoryValue) / valueRange * graphHeight);
+            
+            // X-Positionen werden berechnet UND um den Rand verschoben
+            var x1 = graphX_Start + ((i - 1) * stepX);
+            var x2 = graphX_Start + (i * stepX);
+
+            dc.drawLine(x1, y1, x2, y2);
+        }
+        dc.setPenWidth(1); // Pen-Breite zurücksetzen
+
+        // --- 4. Skala-Text zeichnen (Nur im Skala-Bereich) ---
+        for (var i = 0; i < numScaleLines; i++) {
+            var y = graphBottom - (i.toFloat() / (numScaleLines - 1) * graphHeight);
+            var labelValue = minHistoryValue + (valueRange * i / (numScaleLines - 1));
+            
+            // X-Position ist jetzt rechtsbündig im Skala-Rand
+            var textX_Position = scaleWidth - 5; // 5px Puffer zum Rand
+
+            // Hintergrundkasten (nur im Skala-Rand)
+            dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
+            dc.fillRectangle(0, y - 8, scaleWidth - 2, 16); // Startet bei 0, Breite = Rand
+            
+            dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(
+                textX_Position, y, // Position
+                Graphics.FONT_XTINY, 
+                labelValue.toFloat().format("%.2f").toString(), 
+                // Rechtsbündig ausrichten
+                Graphics.TEXT_JUSTIFY_RIGHT | Graphics.TEXT_JUSTIFY_VCENTER 
+            );
+        }
+    }
+}
