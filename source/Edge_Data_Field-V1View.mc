@@ -4,6 +4,7 @@ import Toybox.Lang;
 import Toybox.WatchUi;
 import Toybox.Math;
 import Toybox.FitContributor;
+import Toybox.Position;
 
 class MyDataField extends WatchUi.DataField {
 
@@ -30,6 +31,9 @@ class MyDataField extends WatchUi.DataField {
     private var sampleCount as Number = 0;
     private var overallAverageRatio as Float = 0.0f;
 
+    // --- Konstanten für Bewegungs-Erkennung ---
+    private const MIN_SPEED_THRESHOLD = 1.0; //3.6 km/h entspricht 1.0 m/s. Alles darunter wird als "Stehen/Rollen" gewertet.
+
     // --- Variablen für Kardiovaskulären Drift ---
     hidden var baselineRatio as Float = 0.0f;
     hidden var baselineSamples as Number = 0;
@@ -52,9 +56,6 @@ class MyDataField extends WatchUi.DataField {
     private var detectedLagTimes as Array<Number> = [];  // Array mit allen gemessenen Latenzen
     private var averageLagTime as Float = 0.0f;          // Der Gesamtdurchschnitt
 
-    // --- FIT-Feld für die Latenz ---
-    hidden var fitLagField as FitContributor.Field? = null;
-
     // --- Konstanten für die Latenz ---
     private const LAG_POWER_WINDOW = 30; // 30s-Fenster für Durchschnittsleistung
     private const LAG_POWER_THRESHOLD = 50; // 50W über Schnitt
@@ -69,6 +70,7 @@ class MyDataField extends WatchUi.DataField {
     hidden var fitGraphField as FitContributor.Field? = null;
     hidden var fitAverageField as FitContributor.Field? = null;
     hidden var fitDriftField as FitContributor.Field? = null;
+    hidden var fitLagField as FitContributor.Field? = null;
 
     // --- Konstanten für FIT-Felder ---
     private const FIELD_ID_GRAPH = 0;
@@ -153,11 +155,38 @@ class MyDataField extends WatchUi.DataField {
     public function compute(info as Activity.Info) as Void {
         var currentHeartRate = info.currentHeartRate;
         var currentPower = info.currentPower;
+        // NEU: Geschwindigkeit holen für den Outdoor-Filter
+        var currentSpeed = info.currentSpeed; 
 
         self.elapsedTime = info.timerTime != null ? info.timerTime / 1000 : 0;
 
-        // Nur berechnen, wenn valide Daten vorliegen
-        if (currentHeartRate != null && currentPower != null && currentHeartRate > 0) {
+        // --- NEUE LOGIK: Indoor vs. Outdoor Filter ---
+        var isValidDataPoint = false;
+
+        // 1. GPS Status prüfen (Indoor Erkennung)
+        // Wenn GPS-Qualität "NOT_AVAILABLE" ist, ist GPS aus = Indoor Profil
+        var gpsInfo = Position.getInfo();
+        var isIndoor = (gpsInfo.accuracy == Position.QUALITY_NOT_AVAILABLE);
+
+        // 2. Entscheidung
+        if (isIndoor) {
+            // Indoor: Wir nehmen alles (auch 0 km/h, da man auf der Rolle steht)
+            isValidDataPoint = true; 
+        } else {
+            // Outdoor: Wir prüfen die Geschwindigkeit
+            // Wir nehmen 0.0 an, falls currentSpeed null ist
+            var speedVal = (currentSpeed != null) ? currentSpeed : 0.0;
+            
+            // Nur validieren, wenn wir schneller als die Schwelle (1.0 m/s) rollen
+            if (speedVal > MIN_SPEED_THRESHOLD) {
+                isValidDataPoint = true;
+            }
+        }
+        // ----------------------------------------------
+
+        // Wir ergänzen die Bedingung um "&& isValidDataPoint"
+        if (currentHeartRate != null && currentPower != null && currentHeartRate > 0 && isValidDataPoint) {
+            
             // 1. Daten für den gleitenden Durchschnitt sammeln
             hrHistory.add(currentHeartRate);
             powerHistory.add(currentPower);
@@ -179,10 +208,12 @@ class MyDataField extends WatchUi.DataField {
             if (sumHr > 0) {
                 var avgHr = sumHr.toFloat() / hrHistory.size();
                 var avgPower = sumPower.toFloat() / powerHistory.size();
-                currentRatio = avgPower / avgHr; // Das ist unser Watt/HR-Verhältnis
+                currentRatio = avgPower / avgHr;
+                // Das ist unser Watt/HR-Verhältnis
             }
 
             // 3. Gesamtdurchschnitt berechnen
+            // Hier gehen jetzt keine Ampelstopps mehr ein!
             totalRatioSum += currentRatio;
             sampleCount++;
             if (sampleCount > 0) {
@@ -203,27 +234,22 @@ class MyDataField extends WatchUi.DataField {
             // 5. KARDIOVASKULÄREN DRIFT BERECHNEN ---
             // A: Baseline sammeln (z.B. zwischen Minute 5 und 15)
             if (self.elapsedTime >= BASELINE_START_TIME && self.elapsedTime <= BASELINE_END_TIME) {
-                
                 // Sammle nur, wenn Ratio > 0 UND Leistung über der Schwelle liegt
                 if (currentRatio > 0.1 && currentPower >= BASELINE_MIN_POWER) { 
                     baselineRatio = (baselineRatio * baselineSamples + currentRatio) / (baselineSamples + 1);
                     baselineSamples++;
                 }
-            } 
-            // B: Drift berechnen (nachdem Baseline-Phase vorbei ist)
+            }
+            // B: Drift berechnen (nachdem Baseline-Phase vorbei ist) 
             else if (self.elapsedTime > BASELINE_END_TIME && baselineSamples > 0) {
-                
                 // a) Berechne den *rohen* Drift-Wert (basierend auf 15s-Schnitt)
                 var rawDriftPercentage = ((currentRatio / baselineRatio) - 1.0) * 100.0;
-
                 // b) Füge rohen Wert zur Glättungs-History hinzu
                 driftHistory.add(rawDriftPercentage);
-
                 // c) Trimme die History auf die Fenstergröße
                 if (driftHistory.size() > DRIFT_SMOOTHING_WINDOW) {
                     driftHistory = driftHistory.slice(1, null);
                 }
-
                 // d) Berechne den Durchschnitt (geglätteten Wert)
                 var sumDrift = 0;
                 for (var i = 0; i < driftHistory.size(); i++) {
@@ -235,15 +261,13 @@ class MyDataField extends WatchUi.DataField {
                 } else {
                     self.smoothedDriftPercentage = rawDriftPercentage; // Fallback für die ersten Werte
                 }
-                
                 // e) Schreibe den geglätteten Wert in die FIT-Datei (Session)
                 if (fitDriftField != null) {
-                    fitDriftField.setData(self.smoothedDriftPercentage);
+                   fitDriftField.setData(self.smoothedDriftPercentage);
                 }
             }        
 
-            // 6. HF/WATT-LATENZ BERECHNEN (Event-basiert) ---
-
+            // 6. HF/WATT-LATENZ BERECHNEN ---
             // A: Leistungsdaten für den Schnitt sammeln
             powerHistoryForLag.add(currentPower.toFloat());
             if (powerHistoryForLag.size() > LAG_POWER_WINDOW) {
@@ -258,10 +282,10 @@ class MyDataField extends WatchUi.DataField {
                     sumPowerLag += powerHistoryForLag[i];
                 }
                 var avgPowerLag = sumPowerLag / powerHistoryForLag.size();
-
                 // B: Event-Logik (State Machine)
                 if (isLagDetectionActive == false) {
-                    // --- ZUSTAND 1: WARTEN AUF EVENT ---
+
+                     // --- ZUSTAND 1: WARTEN AUF EVENT ---
                     // Bedingung: Aktuelle Leistung ist deutlich höher als der Schnitt
                     // UND wir sind nicht im Cooldown
                     if (currentPower > (avgPowerLag + LAG_POWER_THRESHOLD) && 
@@ -272,46 +296,40 @@ class MyDataField extends WatchUi.DataField {
                         lagDetectionStartTime = self.elapsedTime;
                         lagDetectionStartHr = currentHeartRate;
                     }
-
                 } else {
                     // --- ZUSTAND 2: WARTEN AUF HF-REAKTION ---
                     // Bedingung: HF ist um den Schwellenwert gestiegen
                     if (currentHeartRate >= (lagDetectionStartHr + LAG_HR_RESPONSE_THRESHOLD)) {
-                        
                         // HF-Reaktion erkannt!
                         var detectedLag = self.elapsedTime - lagDetectionStartTime;
-                        
-                        // Nur plausible Werte speichern (z.B. 1s - 60s)
+                         // Nur plausible Werte speichern (z.B. 1s - 60s)
                         if (detectedLag > 1 && detectedLag < 60) {
                             detectedLagTimes.add(detectedLag);
-                        
                             // Gesamtdurchschnitt neu berechnen
                             var sumLag = 0;
                             for (var i = 0; i < detectedLagTimes.size(); i++) {
                                 sumLag += detectedLagTimes[i];
                             }
                             self.averageLagTime = sumLag.toFloat() / detectedLagTimes.size();
+                            // Messung beenden und Cooldown starten
                         }
-                        
-                        // Messung beenden und Cooldown starten
                         isLagDetectionActive = false;
                         // lagDetectionStartTime bleibt gesetzt für den Cooldown-Check
                     }
-
                     // Abbruchbedingung: Wenn Event zu lange dauert (z.B. 90s)
                     if (self.elapsedTime - lagDetectionStartTime > 90) {
-                        isLagDetectionActive = false; 
+                         isLagDetectionActive = false; 
                     }
                 }
             }
-            
             // C: Berechneten Durchschnittswert in FIT-Datei schreiben
             if (fitLagField != null && self.averageLagTime > 0) {
-                fitLagField.setData(self.averageLagTime);
+                 fitLagField.setData(self.averageLagTime);
             }
 
             // 7. Daten für den Graphen speichern
-            if (currentRatio != null) { // Stelle sicher, dass du einen validen Wert hast
+            // Auch der Graph wird sauberer, da keine Nullen mehr vom Rollen reinkommen
+            if (currentRatio != null) { 
                 graphHistory.add(currentRatio);
                 // Wir begrenzen die Anzahl der Datenpunkte, damit der Speicher nicht überläuft
                 if (graphHistory.size() > 90) { // Speichert die letzten ~1.5 Minuten
@@ -323,14 +341,14 @@ class MyDataField extends WatchUi.DataField {
                 }
             }
 
-
-            // NEUE DEBUG-AUSGABE:
-            //System.println("Compute: graphSpace=" + graphSpace + ", historySize=" + graphHistory.size());
-            //System.println("Compute: width=" + width + ", height=" + height);
-
         } else {
-            // Wenn keine Daten da sind, Ratio auf 0 setzen
+            // Wenn keine validen Daten (z.B. Outdoor Ampelstopp):
+            // Ratio auf 0 setzen für die Anzeige im Datenfeld
             currentRatio = 0.0f;
+            
+            // WICHTIG: Wir fügen hier NICHTS zur History hinzu und erhöhen NICHT sampleCount.
+            // Dadurch bleibt der Durchschnittswert (overallAverageRatio) unberührt und sinkt nicht ab.
+
             // HINWEIS: Wir schreiben hier absichtlich KEINE 0.0 in die FIT-Datei,
             // um Lücken zu erzeugen, wenn die Daten ungültig sind (z.B. Pedal nicht verbunden).
             // Wenn du stattdessen 0.0 aufzeichnen willst, setze hier auch fitGraphField.setData(0.0f);
