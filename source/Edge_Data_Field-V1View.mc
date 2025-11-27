@@ -380,11 +380,29 @@ class MyDataField extends WatchUi.DataField {
         // Alles andere (z.B. 4er, 6er, 8er-Feld)
         // var isSmallLayout = (widthRatio <= 0.49); // Wird durch 'else' abgedeckt
 
+
+        // === Dynamische Farben ===
+        var bgColor = getBackgroundColor(); // Holt die Farbe vom Edge (Schwarz oder Weiß)
+        var fgColor = Graphics.COLOR_WHITE; // Standard Schriftfarbe
+
+        // Wenn der Hintergrund Weiß ist (Tag-Modus), machen wir die Schrift Schwarz
+        if (bgColor == Graphics.COLOR_WHITE) {
+            fgColor = Graphics.COLOR_BLACK;
+        } else {
+            // Fallback: Sicherstellen, dass bgColor Schwarz ist, wenn nicht Weiß
+            bgColor = Graphics.COLOR_BLACK;
+            fgColor = Graphics.COLOR_WHITE;
+        }
+
+        // Bildschirm löschen mit der System-Hintergrundfarbe
+        dc.setColor(Graphics.COLOR_TRANSPARENT, bgColor);
+        dc.clear();
         
-        // --- Bildschirm-Setup ---
-        dc.setColor(Graphics.COLOR_TRANSPARENT, Graphics.COLOR_BLACK); 
-        dc.clear(); 
-        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT); 
+        // Schriftfarbe für den Text setzen
+        dc.setColor(fgColor, Graphics.COLOR_TRANSPARENT);
+        // === Dynamische Farben ===        
+
+
 
         // --- PRÜFE VON GROSS NACH KLEIN ---
 
@@ -403,14 +421,19 @@ class MyDataField extends WatchUi.DataField {
             // Drift-Logik
             var driftString = "---"; 
             var driftLabel = "Drift"; 
-            var driftColor = Graphics.COLOR_WHITE; 
+            // Standardfarbe ist dynamisch
+            var driftColor = fgColor;
 
             if (baselineSamples > 0 && self.elapsedTime > BASELINE_END_TIME) { 
                 driftString = self.smoothedDriftPercentage.format("%.1f") + "%"; 
                 if (self.smoothedDriftPercentage < -5.0) { 
                     driftColor = Graphics.COLOR_RED; 
-                } else if (self.smoothedDriftPercentage > 5.0) { 
-                    driftColor = Graphics.COLOR_GREEN; 
+                } else if (self.smoothedDriftPercentage > 5.0) {
+                    if (bgColor == Graphics.COLOR_WHITE) {
+                        driftColor = Graphics.COLOR_DK_GREEN;
+                    } else {
+                        driftColor = Graphics.COLOR_GREEN;
+                    }
                 }
             }
             else if (self.elapsedTime >= BASELINE_START_TIME && self.elapsedTime <= BASELINE_END_TIME) { 
@@ -432,14 +455,14 @@ class MyDataField extends WatchUi.DataField {
             var yLabels = 30; 
 
             // Zeichnen (Durchschnitt)
-            dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT); 
+            dc.setColor(fgColor, Graphics.COLOR_TRANSPARENT); // Nutze dynamische Farbe
             dc.drawText(xAvg, yValues, Graphics.FONT_MEDIUM, avgString, Graphics.TEXT_JUSTIFY_LEFT); 
             dc.drawText(xAvg, yLabels, Graphics.FONT_XTINY, "Avg W/HR", Graphics.TEXT_JUSTIFY_LEFT); 
             
             // Zeichnen (Drift)
-            dc.setColor(driftColor, Graphics.COLOR_TRANSPARENT); 
+            dc.setColor(driftColor, Graphics.COLOR_TRANSPARENT);
             dc.drawText(xDrift, yValues, Graphics.FONT_MEDIUM, driftString, Graphics.TEXT_JUSTIFY_RIGHT); 
-            dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT); 
+            dc.setColor(fgColor, Graphics.COLOR_TRANSPARENT); // Nutze dynamische Farbe
             dc.drawText(xDrift, yLabels, Graphics.FONT_XTINY, driftLabel, Graphics.TEXT_JUSTIFY_RIGHT); 
 
             // --- 3. Graph zeichnen ---
@@ -461,14 +484,18 @@ class MyDataField extends WatchUi.DataField {
             
             var driftString = "---"; 
             var driftLabel = "Drift"; 
-            var driftColor = Graphics.COLOR_WHITE; 
+            var driftColor = fgColor;
 
             if (baselineSamples > 0 && self.elapsedTime > BASELINE_END_TIME) { 
                 driftString = self.smoothedDriftPercentage.format("%.1f") + "%";
                 if (self.smoothedDriftPercentage < -5.0) { 
                     driftColor = Graphics.COLOR_RED; 
                 } else if (self.smoothedDriftPercentage > 5.0) { 
-                    driftColor = Graphics.COLOR_GREEN; 
+                    if (bgColor == Graphics.COLOR_WHITE) {
+                        driftColor = Graphics.COLOR_DK_GREEN;
+                    } else {
+                        driftColor = Graphics.COLOR_GREEN;
+                    }
                 }
             }
             else if (self.elapsedTime >= BASELINE_START_TIME && self.elapsedTime <= BASELINE_END_TIME) {
@@ -487,13 +514,15 @@ class MyDataField extends WatchUi.DataField {
             var yValues = 10; 
             var yLabels = 30; 
 
-            dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT); 
+            // Zeichnen (Durchschnitt)
+            dc.setColor(fgColor, Graphics.COLOR_TRANSPARENT); // Nutze dynamische Farbe
             dc.drawText(xAvg, yValues, Graphics.FONT_MEDIUM, avgString, Graphics.TEXT_JUSTIFY_LEFT); 
             dc.drawText(xAvg, yLabels, Graphics.FONT_XTINY, "Avg W/HR", Graphics.TEXT_JUSTIFY_LEFT); 
             
-            dc.setColor(driftColor, Graphics.COLOR_TRANSPARENT); 
+            // Zeichnen (Drift)
+            dc.setColor(driftColor, Graphics.COLOR_TRANSPARENT);
             dc.drawText(xDrift, yValues, Graphics.FONT_MEDIUM, driftString, Graphics.TEXT_JUSTIFY_RIGHT); 
-            dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT); 
+            dc.setColor(fgColor, Graphics.COLOR_TRANSPARENT); // Nutze dynamische Farbe
             dc.drawText(xDrift, yLabels, Graphics.FONT_XTINY, driftLabel, Graphics.TEXT_JUSTIFY_RIGHT); 
 
             // KEIN Graph in diesem Layout
@@ -523,6 +552,21 @@ class MyDataField extends WatchUi.DataField {
     private function drawGraph(dc as Dc) as Void {
         if (graphHistory.size() < 2) {
             return; // Nichts zu zeichnen
+        }
+
+        // === FARBEN BESTIMMEN ===
+        var bgColor = getBackgroundColor();
+        var fgColor = Graphics.COLOR_WHITE;
+        var gridColor = Graphics.COLOR_DK_GRAY;
+        var fillColor = Graphics.COLOR_DK_BLUE;
+
+        if (bgColor == Graphics.COLOR_WHITE) {
+            fgColor = Graphics.COLOR_BLACK;
+            gridColor = Graphics.COLOR_LT_GRAY; // Hellgraues Gitter auf weißem Grund
+            // Optional: Helleres Blau für den Graphen im Tag-Modus?
+            // fillColor = Graphics.COLOR_BLUE; 
+        } else {
+            bgColor = Graphics.COLOR_BLACK; // Fallback
         }
 
         // --- 1. Layout-Definitionen ---
@@ -566,63 +610,52 @@ class MyDataField extends WatchUi.DataField {
 
         // === ZEICHENREIHENFOLGE (Angepasst für neue Bereiche) ===
 
-        // --- 1. Graph-Fläche füllen (Nur im Graph-Bereich) ---
-        dc.setColor(Graphics.COLOR_DK_BLUE, Graphics.COLOR_TRANSPARENT);
+        // --- 1. Graph-Fläche füllen ---
+        dc.setColor(fillColor, Graphics.COLOR_TRANSPARENT); // Variable nutzen
         for (var i = 0; i < graphHistory.size(); i++) {
-            // X-Position wird berechnet UND um den Rand verschoben
-            var x = graphX_Start + (i * stepX).toNumber();
-            var yScaled = graphBottom - ((graphHistory[i] - minHistoryValue) / valueRange * graphHeight);
-            var barHeight = graphBottom - yScaled;
-            if (barHeight < 0) { barHeight = 0; } 
-
-            dc.fillRectangle(x, yScaled, barWidth, barHeight);
+             var x = graphX_Start + (i * stepX).toNumber();
+             var yScaled = graphBottom - ((graphHistory[i] - minHistoryValue) / valueRange * graphHeight);
+             var barHeight = graphBottom - yScaled;
+             if (barHeight < 0) { barHeight = 0; } 
+             dc.fillRectangle(x, yScaled, barWidth, barHeight);
         }
 
-        // --- 2. Gitterlinien zeichnen (Nur im Graph-Bereich) ---
-        dc.setColor(Graphics.COLOR_DK_GRAY, Graphics.COLOR_TRANSPARENT);
-        var numScaleLines = 3; // Oben, Mitte, Unten
-
+        // --- 2. Gitterlinien zeichnen ---
+        dc.setColor(gridColor, Graphics.COLOR_TRANSPARENT); // Variable nutzen
+        var numScaleLines = 3;
         for (var i = 0; i < numScaleLines; i++) {
             var y = (graphBottom - (i.toFloat() / (numScaleLines - 1) * graphHeight)).toNumber();
-            
-            // Linie startet erst bei graphX_Start
-            dc.drawLine(graphX_Start, y, totalWidth, y); 
+            dc.drawLine(graphX_Start, y, totalWidth, y);
         }
 
-        // --- 3. Graph-Linie zeichnen (Nur im Graph-Bereich) ---
-        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT); 
+        // --- 3. Graph-Linie zeichnen ---
+        dc.setColor(fgColor, Graphics.COLOR_TRANSPARENT); // Variable nutzen (Weiß oder Schwarz)
         dc.setPenWidth(2); 
-
         for (var i = 1; i < graphHistory.size(); i++) {
             var y1 = graphBottom - ((graphHistory[i-1] - minHistoryValue) / valueRange * graphHeight);
             var y2 = graphBottom - ((graphHistory[i] - minHistoryValue) / valueRange * graphHeight);
-            
-            // X-Positionen werden berechnet UND um den Rand verschoben
             var x1 = graphX_Start + ((i - 1) * stepX);
             var x2 = graphX_Start + (i * stepX);
-
             dc.drawLine(x1, y1, x2, y2);
         }
-        dc.setPenWidth(1); // Pen-Breite zurücksetzen
+        dc.setPenWidth(1);
 
-        // --- 4. Skala-Text zeichnen (Nur im Skala-Bereich) ---
+        // --- 4. Skala-Text zeichnen ---
         for (var i = 0; i < numScaleLines; i++) {
             var y = graphBottom - (i.toFloat() / (numScaleLines - 1) * graphHeight);
             var labelValue = minHistoryValue + (valueRange * i / (numScaleLines - 1));
-            
-            // X-Position ist jetzt rechtsbündig im Skala-Rand
-            var textX_Position = scaleWidth - 5; // 5px Puffer zum Rand
+            var textX_Position = scaleWidth - 5;
 
-            // Hintergrundkasten (nur im Skala-Rand)
-            dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
-            dc.fillRectangle(0, y - 8, scaleWidth - 2, 16); // Startet bei 0, Breite = Rand
+            // Hintergrundkasten 
+            dc.setColor(bgColor, bgColor); 
+            dc.fillRectangle(0, y - 8, scaleWidth - 2, 16); 
             
-            dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+            // Textfarbe
+            dc.setColor(fgColor, Graphics.COLOR_TRANSPARENT);
             dc.drawText(
-                textX_Position, y, // Position
+                textX_Position, y, 
                 Graphics.FONT_XTINY, 
                 labelValue.toFloat().format("%.2f").toString(), 
-                // Rechtsbündig ausrichten
                 Graphics.TEXT_JUSTIFY_RIGHT | Graphics.TEXT_JUSTIFY_VCENTER 
             );
         }

@@ -1,0 +1,604 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<debugInfo>
+    <manifest filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/manifest.xml"/>
+    <pcToLineNum>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="1" lineNum="8" parent="globals/MyDataField" pc="268435460" symbol="&lt;init&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="1" lineNum="24" parent="globals/MyDataField" pc="268435471" symbol="&lt;init&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="1" lineNum="25" parent="globals/MyDataField" pc="268435480" symbol="&lt;init&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="1" lineNum="37" parent="globals/MyDataField" pc="268435489" symbol="&lt;init&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="1" lineNum="50" parent="globals/MyDataField" pc="268435498" symbol="&lt;init&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="1" lineNum="52" parent="globals/MyDataField" pc="268435507" symbol="&lt;init&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="1" lineNum="65" parent="globals/MyDataField" pc="268435516" symbol="&lt;init&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1App.mc" id="2" lineNum="5" parent="globals/Edge_Data_Field_V1App" pc="268435526" symbol="&lt;init&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1App.mc" id="3" lineNum="26" parent="globals" pc="268435538" symbol="getApp"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1App.mc" id="3" lineNum="27" parent="globals" pc="268435548" symbol="getApp"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1Background.mc" id="4" lineNum="5" parent="globals/Background" pc="268435559" symbol="&lt;init&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/gen/006-B4061-00/source/Rez.mcgen" id="5" lineNum="7" parent="globals/Rez" pc="268435571" symbol="&lt;init&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="6" lineNum="552" parent="globals/MyDataField" pc="268435591" symbol="&lt;globals/MyDataField/&lt;&gt;drawGraph&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="6" lineNum="553" parent="globals/MyDataField" pc="268435594" symbol="&lt;globals/MyDataField/&lt;&gt;drawGraph&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="6" lineNum="554" parent="globals/MyDataField" pc="268435611" symbol="&lt;globals/MyDataField/&lt;&gt;drawGraph&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="6" lineNum="558" parent="globals/MyDataField" pc="268435615" symbol="&lt;globals/MyDataField/&lt;&gt;drawGraph&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="6" lineNum="559" parent="globals/MyDataField" pc="268435623" symbol="&lt;globals/MyDataField/&lt;&gt;drawGraph&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="6" lineNum="560" parent="globals/MyDataField" pc="268435630" symbol="&lt;globals/MyDataField/&lt;&gt;drawGraph&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="6" lineNum="561" parent="globals/MyDataField" pc="268435636" symbol="&lt;globals/MyDataField/&lt;&gt;drawGraph&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="6" lineNum="563" parent="globals/MyDataField" pc="268435641" symbol="&lt;globals/MyDataField/&lt;&gt;drawGraph&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="6" lineNum="564" parent="globals/MyDataField" pc="268435652" symbol="&lt;globals/MyDataField/&lt;&gt;drawGraph&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="6" lineNum="565" parent="globals/MyDataField" pc="268435655" symbol="&lt;globals/MyDataField/&lt;&gt;drawGraph&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="6" lineNum="569" parent="globals/MyDataField" pc="268435665" symbol="&lt;globals/MyDataField/&lt;&gt;drawGraph&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="6" lineNum="573" parent="globals/MyDataField" pc="268435668" symbol="&lt;globals/MyDataField/&lt;&gt;drawGraph&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="6" lineNum="574" parent="globals/MyDataField" pc="268435677" symbol="&lt;globals/MyDataField/&lt;&gt;drawGraph&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="6" lineNum="575" parent="globals/MyDataField" pc="268435681" symbol="&lt;globals/MyDataField/&lt;&gt;drawGraph&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="6" lineNum="579" parent="globals/MyDataField" pc="268435693" symbol="&lt;globals/MyDataField/&lt;&gt;drawGraph&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="6" lineNum="582" parent="globals/MyDataField" pc="268435697" symbol="&lt;globals/MyDataField/&lt;&gt;drawGraph&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="6" lineNum="584" parent="globals/MyDataField" pc="268435701" symbol="&lt;globals/MyDataField/&lt;&gt;drawGraph&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="6" lineNum="586" parent="globals/MyDataField" pc="268435708" symbol="&lt;globals/MyDataField/&lt;&gt;drawGraph&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="6" lineNum="586" parent="globals/MyDataField" pc="268435715" symbol="&lt;globals/MyDataField/&lt;&gt;drawGraph&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="6" lineNum="589" parent="globals/MyDataField" pc="268435719" symbol="&lt;globals/MyDataField/&lt;&gt;drawGraph&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="6" lineNum="590" parent="globals/MyDataField" pc="268435728" symbol="&lt;globals/MyDataField/&lt;&gt;drawGraph&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="6" lineNum="591" parent="globals/MyDataField" pc="268435737" symbol="&lt;globals/MyDataField/&lt;&gt;drawGraph&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="6" lineNum="592" parent="globals/MyDataField" pc="268435758" symbol="&lt;globals/MyDataField/&lt;&gt;drawGraph&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="6" lineNum="593" parent="globals/MyDataField" pc="268435772" symbol="&lt;globals/MyDataField/&lt;&gt;drawGraph&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="6" lineNum="595" parent="globals/MyDataField" pc="268435785" symbol="&lt;globals/MyDataField/&lt;&gt;drawGraph&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="6" lineNum="596" parent="globals/MyDataField" pc="268435799" symbol="&lt;globals/MyDataField/&lt;&gt;drawGraph&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="6" lineNum="599" parent="globals/MyDataField" pc="268435822" symbol="&lt;globals/MyDataField/&lt;&gt;drawGraph&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="6" lineNum="600" parent="globals/MyDataField" pc="268435829" symbol="&lt;globals/MyDataField/&lt;&gt;drawGraph&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="6" lineNum="601" parent="globals/MyDataField" pc="268435836" symbol="&lt;globals/MyDataField/&lt;&gt;drawGraph&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="6" lineNum="607" parent="globals/MyDataField" pc="268435846" symbol="&lt;globals/MyDataField/&lt;&gt;drawGraph&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="6" lineNum="608" parent="globals/MyDataField" pc="268435870" symbol="&lt;globals/MyDataField/&lt;&gt;drawGraph&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="6" lineNum="614" parent="globals/MyDataField" pc="268435895" symbol="&lt;globals/MyDataField/&lt;&gt;drawGraph&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="6" lineNum="615" parent="globals/MyDataField" pc="268435909" symbol="&lt;globals/MyDataField/&lt;&gt;drawGraph&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="6" lineNum="616" parent="globals/MyDataField" pc="268435929" symbol="&lt;globals/MyDataField/&lt;&gt;drawGraph&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="6" lineNum="617" parent="globals/MyDataField" pc="268435945" symbol="&lt;globals/MyDataField/&lt;&gt;drawGraph&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="6" lineNum="618" parent="globals/MyDataField" pc="268435967" symbol="&lt;globals/MyDataField/&lt;&gt;drawGraph&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="6" lineNum="619" parent="globals/MyDataField" pc="268435974" symbol="&lt;globals/MyDataField/&lt;&gt;drawGraph&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="6" lineNum="619" parent="globals/MyDataField" pc="268435981" symbol="&lt;globals/MyDataField/&lt;&gt;drawGraph&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="6" lineNum="620" parent="globals/MyDataField" pc="268435987" symbol="&lt;globals/MyDataField/&lt;&gt;drawGraph&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="6" lineNum="624" parent="globals/MyDataField" pc="268436015" symbol="&lt;globals/MyDataField/&lt;&gt;drawGraph&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="6" lineNum="625" parent="globals/MyDataField" pc="268436029" symbol="&lt;globals/MyDataField/&lt;&gt;drawGraph&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="6" lineNum="626" parent="globals/MyDataField" pc="268436033" symbol="&lt;globals/MyDataField/&lt;&gt;drawGraph&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="6" lineNum="627" parent="globals/MyDataField" pc="268436044" symbol="&lt;globals/MyDataField/&lt;&gt;drawGraph&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="6" lineNum="628" parent="globals/MyDataField" pc="268436071" symbol="&lt;globals/MyDataField/&lt;&gt;drawGraph&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="6" lineNum="632" parent="globals/MyDataField" pc="268436099" symbol="&lt;globals/MyDataField/&lt;&gt;drawGraph&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="6" lineNum="633" parent="globals/MyDataField" pc="268436113" symbol="&lt;globals/MyDataField/&lt;&gt;drawGraph&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="6" lineNum="634" parent="globals/MyDataField" pc="268436125" symbol="&lt;globals/MyDataField/&lt;&gt;drawGraph&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="6" lineNum="635" parent="globals/MyDataField" pc="268436146" symbol="&lt;globals/MyDataField/&lt;&gt;drawGraph&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="6" lineNum="636" parent="globals/MyDataField" pc="268436171" symbol="&lt;globals/MyDataField/&lt;&gt;drawGraph&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="6" lineNum="637" parent="globals/MyDataField" pc="268436193" symbol="&lt;globals/MyDataField/&lt;&gt;drawGraph&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="6" lineNum="638" parent="globals/MyDataField" pc="268436206" symbol="&lt;globals/MyDataField/&lt;&gt;drawGraph&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="6" lineNum="639" parent="globals/MyDataField" pc="268436216" symbol="&lt;globals/MyDataField/&lt;&gt;drawGraph&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="6" lineNum="641" parent="globals/MyDataField" pc="268436244" symbol="&lt;globals/MyDataField/&lt;&gt;drawGraph&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="6" lineNum="644" parent="globals/MyDataField" pc="268436256" symbol="&lt;globals/MyDataField/&lt;&gt;drawGraph&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="6" lineNum="645" parent="globals/MyDataField" pc="268436267" symbol="&lt;globals/MyDataField/&lt;&gt;drawGraph&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="6" lineNum="646" parent="globals/MyDataField" pc="268436288" symbol="&lt;globals/MyDataField/&lt;&gt;drawGraph&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="6" lineNum="647" parent="globals/MyDataField" pc="268436304" symbol="&lt;globals/MyDataField/&lt;&gt;drawGraph&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="6" lineNum="650" parent="globals/MyDataField" pc="268436311" symbol="&lt;globals/MyDataField/&lt;&gt;drawGraph&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="6" lineNum="651" parent="globals/MyDataField" pc="268436325" symbol="&lt;globals/MyDataField/&lt;&gt;drawGraph&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="6" lineNum="654" parent="globals/MyDataField" pc="268436348" symbol="&lt;globals/MyDataField/&lt;&gt;drawGraph&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="6" lineNum="655" parent="globals/MyDataField" pc="268436362" symbol="&lt;globals/MyDataField/&lt;&gt;drawGraph&gt;"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="153" parent="globals/MyDataField" pc="268436416" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="154" parent="globals/MyDataField" pc="268436419" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="155" parent="globals/MyDataField" pc="268436427" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="157" parent="globals/MyDataField" pc="268436435" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="160" parent="globals/MyDataField" pc="268436466" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="162" parent="globals/MyDataField" pc="268436485" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="163" parent="globals/MyDataField" pc="268436501" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="166" parent="globals/MyDataField" pc="268436517" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="167" parent="globals/MyDataField" pc="268436534" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="168" parent="globals/MyDataField" pc="268436557" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="172" parent="globals/MyDataField" pc="268436583" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="173" parent="globals/MyDataField" pc="268436586" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="174" parent="globals/MyDataField" pc="268436589" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="175" parent="globals/MyDataField" pc="268436609" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="176" parent="globals/MyDataField" pc="268436622" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="179" parent="globals/MyDataField" pc="268436645" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="180" parent="globals/MyDataField" pc="268436652" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="181" parent="globals/MyDataField" pc="268436673" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="182" parent="globals/MyDataField" pc="268436694" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="186" parent="globals/MyDataField" pc="268436709" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="187" parent="globals/MyDataField" pc="268436727" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="188" parent="globals/MyDataField" pc="268436742" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="189" parent="globals/MyDataField" pc="268436752" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="194" parent="globals/MyDataField" pc="268436773" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="196" parent="globals/MyDataField" pc="268436782" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="198" parent="globals/MyDataField" pc="268436804" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="200" parent="globals/MyDataField" pc="268436813" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="205" parent="globals/MyDataField" pc="268436835" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="208" parent="globals/MyDataField" pc="268436859" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="209" parent="globals/MyDataField" pc="268436881" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="210" parent="globals/MyDataField" pc="268436914" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="214" parent="globals/MyDataField" pc="268436935" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="217" parent="globals/MyDataField" pc="268436957" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="220" parent="globals/MyDataField" pc="268436982" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="223" parent="globals/MyDataField" pc="268436998" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="224" parent="globals/MyDataField" pc="268437015" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="228" parent="globals/MyDataField" pc="268437041" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="229" parent="globals/MyDataField" pc="268437044" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="230" parent="globals/MyDataField" pc="268437064" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="233" parent="globals/MyDataField" pc="268437087" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="234" parent="globals/MyDataField" pc="268437103" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="236" parent="globals/MyDataField" pc="268437127" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="240" parent="globals/MyDataField" pc="268437136" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="241" parent="globals/MyDataField" pc="268437145" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="248" parent="globals/MyDataField" pc="268437170" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="249" parent="globals/MyDataField" pc="268437192" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="250" parent="globals/MyDataField" pc="268437209" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="254" parent="globals/MyDataField" pc="268437235" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="256" parent="globals/MyDataField" pc="268437252" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="257" parent="globals/MyDataField" pc="268437255" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="258" parent="globals/MyDataField" pc="268437275" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="260" parent="globals/MyDataField" pc="268437298" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="263" parent="globals/MyDataField" pc="268437314" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="267" parent="globals/MyDataField" pc="268437324" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="271" parent="globals/MyDataField" pc="268437362" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="272" parent="globals/MyDataField" pc="268437370" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="273" parent="globals/MyDataField" pc="268437382" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="279" parent="globals/MyDataField" pc="268437397" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="282" parent="globals/MyDataField" pc="268437411" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="285" parent="globals/MyDataField" pc="268437424" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="286" parent="globals/MyDataField" pc="268437440" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="289" parent="globals/MyDataField" pc="268437456" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="290" parent="globals/MyDataField" pc="268437459" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="291" parent="globals/MyDataField" pc="268437479" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="293" parent="globals/MyDataField" pc="268437502" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="297" parent="globals/MyDataField" pc="268437531" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="302" parent="globals/MyDataField" pc="268437542" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="303" parent="globals/MyDataField" pc="268437559" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="309" parent="globals/MyDataField" pc="268437573" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="310" parent="globals/MyDataField" pc="268437592" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="314" parent="globals/MyDataField" pc="268437614" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="315" parent="globals/MyDataField" pc="268437623" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="317" parent="globals/MyDataField" pc="268437642" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="318" parent="globals/MyDataField" pc="268437659" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="321" parent="globals/MyDataField" pc="268437685" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="322" parent="globals/MyDataField" pc="268437699" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="7" lineNum="333" parent="globals/MyDataField" pc="268437720" symbol="compute"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="8" lineNum="83" parent="globals/MyDataField" pc="268437729" symbol="onLayout"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="8" lineNum="92" parent="globals/MyDataField" pc="268437732" symbol="onLayout"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="8" lineNum="93" parent="globals/MyDataField" pc="268437744" symbol="onLayout"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="8" lineNum="94" parent="globals/MyDataField" pc="268437750" symbol="onLayout"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="8" lineNum="95" parent="globals/MyDataField" pc="268437764" symbol="onLayout"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="9" lineNum="100" parent="globals/MyDataField" pc="268437782" symbol="initialize"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="9" lineNum="101" parent="globals/MyDataField" pc="268437784" symbol="initialize"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="9" lineNum="107" parent="globals/MyDataField" pc="268437796" symbol="initialize"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="9" lineNum="119" parent="globals/MyDataField" pc="268437843" symbol="initialize"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="9" lineNum="130" parent="globals/MyDataField" pc="268437891" symbol="initialize"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="9" lineNum="141" parent="globals/MyDataField" pc="268437939" symbol="initialize"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="342" parent="globals/MyDataField" pc="268437988" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="346" parent="globals/MyDataField" pc="268437991" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="347" parent="globals/MyDataField" pc="268438000" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="351" parent="globals/MyDataField" pc="268438009" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="352" parent="globals/MyDataField" pc="268438019" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="353" parent="globals/MyDataField" pc="268438031" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="354" parent="globals/MyDataField" pc="268438037" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="355" parent="globals/MyDataField" pc="268438051" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="361" parent="globals/MyDataField" pc="268438071" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="362" parent="globals/MyDataField" pc="268438074" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="364" parent="globals/MyDataField" pc="268438077" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="365" parent="globals/MyDataField" pc="268438087" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="367" parent="globals/MyDataField" pc="268438111" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="368" parent="globals/MyDataField" pc="268438121" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="375" parent="globals/MyDataField" pc="268438145" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="378" parent="globals/MyDataField" pc="268438169" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="385" parent="globals/MyDataField" pc="268438193" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="386" parent="globals/MyDataField" pc="268438201" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="389" parent="globals/MyDataField" pc="268438208" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="390" parent="globals/MyDataField" pc="268438219" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="393" parent="globals/MyDataField" pc="268438225" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="394" parent="globals/MyDataField" pc="268438228" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="398" parent="globals/MyDataField" pc="268438235" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="399" parent="globals/MyDataField" pc="268438249" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="402" parent="globals/MyDataField" pc="268438257" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="409" parent="globals/MyDataField" pc="268438271" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="413" parent="globals/MyDataField" pc="268438276" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="415" parent="globals/MyDataField" pc="268438296" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="416" parent="globals/MyDataField" pc="268438316" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="422" parent="globals/MyDataField" pc="268438338" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="423" parent="globals/MyDataField" pc="268438345" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="425" parent="globals/MyDataField" pc="268438352" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="427" parent="globals/MyDataField" pc="268438356" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="428" parent="globals/MyDataField" pc="268438378" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="429" parent="globals/MyDataField" pc="268438404" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="430" parent="globals/MyDataField" pc="268438418" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="431" parent="globals/MyDataField" pc="268438428" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="432" parent="globals/MyDataField" pc="268438442" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="433" parent="globals/MyDataField" pc="268438453" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="435" parent="globals/MyDataField" pc="268438462" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="439" parent="globals/MyDataField" pc="268438474" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="440" parent="globals/MyDataField" pc="268438498" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="441" parent="globals/MyDataField" pc="268438505" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="443" parent="globals/MyDataField" pc="268438515" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="444" parent="globals/MyDataField" pc="268438537" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="445" parent="globals/MyDataField" pc="268438544" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="449" parent="globals/MyDataField" pc="268438554" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="452" parent="globals/MyDataField" pc="268438598" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="453" parent="globals/MyDataField" pc="268438608" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="454" parent="globals/MyDataField" pc="268438615" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="455" parent="globals/MyDataField" pc="268438619" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="458" parent="globals/MyDataField" pc="268438623" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="459" parent="globals/MyDataField" pc="268438637" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="460" parent="globals/MyDataField" pc="268438657" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="463" parent="globals/MyDataField" pc="268438679" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="464" parent="globals/MyDataField" pc="268438693" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="465" parent="globals/MyDataField" pc="268438712" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="466" parent="globals/MyDataField" pc="268438726" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="469" parent="globals/MyDataField" pc="268438744" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="470" parent="globals/MyDataField" pc="268438761" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="473" parent="globals/MyDataField" pc="268438778" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="477" parent="globals/MyDataField" pc="268438783" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="479" parent="globals/MyDataField" pc="268438803" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="480" parent="globals/MyDataField" pc="268438823" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="485" parent="globals/MyDataField" pc="268438845" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="486" parent="globals/MyDataField" pc="268438852" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="487" parent="globals/MyDataField" pc="268438859" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="489" parent="globals/MyDataField" pc="268438863" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="490" parent="globals/MyDataField" pc="268438885" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="491" parent="globals/MyDataField" pc="268438911" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="492" parent="globals/MyDataField" pc="268438925" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="493" parent="globals/MyDataField" pc="268438935" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="494" parent="globals/MyDataField" pc="268438949" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="495" parent="globals/MyDataField" pc="268438960" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="497" parent="globals/MyDataField" pc="268438969" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="501" parent="globals/MyDataField" pc="268438981" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="502" parent="globals/MyDataField" pc="268439005" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="503" parent="globals/MyDataField" pc="268439012" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="505" parent="globals/MyDataField" pc="268439022" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="506" parent="globals/MyDataField" pc="268439044" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="507" parent="globals/MyDataField" pc="268439051" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="510" parent="globals/MyDataField" pc="268439061" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="512" parent="globals/MyDataField" pc="268439105" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="513" parent="globals/MyDataField" pc="268439115" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="514" parent="globals/MyDataField" pc="268439122" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="515" parent="globals/MyDataField" pc="268439126" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="518" parent="globals/MyDataField" pc="268439130" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="519" parent="globals/MyDataField" pc="268439144" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="520" parent="globals/MyDataField" pc="268439164" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="523" parent="globals/MyDataField" pc="268439186" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="524" parent="globals/MyDataField" pc="268439200" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="525" parent="globals/MyDataField" pc="268439219" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="526" parent="globals/MyDataField" pc="268439233" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="533" parent="globals/MyDataField" pc="268439254" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="534" parent="globals/MyDataField" pc="268439274" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="537" parent="globals/MyDataField" pc="268439281" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="538" parent="globals/MyDataField" pc="268439291" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="539" parent="globals/MyDataField" pc="268439298" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="541" parent="globals/MyDataField" pc="268439306" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="544" parent="globals/MyDataField" pc="268439316" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1View.mc" id="10" lineNum="547" parent="globals/MyDataField" pc="268439336" symbol="onUpdate"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1App.mc" id="11" lineNum="12" parent="globals/Edge_Data_Field_V1App" pc="268439359" symbol="onStart"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1App.mc" id="12" lineNum="20" parent="globals/Edge_Data_Field_V1App" pc="268439362" symbol="getInitialView"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1App.mc" id="12" lineNum="21" parent="globals/Edge_Data_Field_V1App" pc="268439364" symbol="getInitialView"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1App.mc" id="13" lineNum="7" parent="globals/Edge_Data_Field_V1App" pc="268439390" symbol="initialize"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1App.mc" id="13" lineNum="8" parent="globals/Edge_Data_Field_V1App" pc="268439392" symbol="initialize"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1App.mc" id="14" lineNum="16" parent="globals/Edge_Data_Field_V1App" pc="268439405" symbol="onStop"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1Background.mc" id="15" lineNum="19" parent="globals/Background" pc="268439408" symbol="setColor"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1Background.mc" id="15" lineNum="20" parent="globals/Background" pc="268439410" symbol="setColor"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1Background.mc" id="16" lineNum="9" parent="globals/Background" pc="268439420" symbol="initialize"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1Background.mc" id="16" lineNum="10" parent="globals/Background" pc="268439423" symbol="initialize"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1Background.mc" id="16" lineNum="14" parent="globals/Background" pc="268439441" symbol="initialize"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1Background.mc" id="16" lineNum="16" parent="globals/Background" pc="268439457" symbol="initialize"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1Background.mc" id="17" lineNum="23" parent="globals/Background" pc="268439470" symbol="draw"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1Background.mc" id="17" lineNum="24" parent="globals/Background" pc="268439472" symbol="draw"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/Edge_Data_Field-V1Background.mc" id="17" lineNum="25" parent="globals/Background" pc="268439489" symbol="draw"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/gen/006-B4061-00/source/Rez.mcgen" id="18" lineNum="57" parent="globals/Rez/Layouts" pc="268439498" symbol="BottomRightLayout"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/gen/006-B4061-00/source/Rez.mcgen" id="18" lineNum="58" parent="globals/Rez/Layouts" pc="268439509" symbol="BottomRightLayout"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/gen/006-B4061-00/source/Rez.mcgen" id="18" lineNum="60" parent="globals/Rez/Layouts" pc="268439533" symbol="BottomRightLayout"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/gen/006-B4061-00/source/Rez.mcgen" id="18" lineNum="62" parent="globals/Rez/Layouts" pc="268439616" symbol="BottomRightLayout"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/gen/006-B4061-00/source/Rez.mcgen" id="18" lineNum="64" parent="globals/Rez/Layouts" pc="268439699" symbol="BottomRightLayout"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/gen/006-B4061-00/source/Rez.mcgen" id="19" lineNum="37" parent="globals/Rez/Layouts" pc="268439719" symbol="TopRightLayout"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/gen/006-B4061-00/source/Rez.mcgen" id="19" lineNum="38" parent="globals/Rez/Layouts" pc="268439730" symbol="TopRightLayout"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/gen/006-B4061-00/source/Rez.mcgen" id="19" lineNum="40" parent="globals/Rez/Layouts" pc="268439754" symbol="TopRightLayout"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/gen/006-B4061-00/source/Rez.mcgen" id="19" lineNum="42" parent="globals/Rez/Layouts" pc="268439837" symbol="TopRightLayout"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/gen/006-B4061-00/source/Rez.mcgen" id="19" lineNum="44" parent="globals/Rez/Layouts" pc="268439920" symbol="TopRightLayout"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/gen/006-B4061-00/source/Rez.mcgen" id="20" lineNum="47" parent="globals/Rez/Layouts" pc="268439940" symbol="BottomLeftLayout"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/gen/006-B4061-00/source/Rez.mcgen" id="20" lineNum="48" parent="globals/Rez/Layouts" pc="268439951" symbol="BottomLeftLayout"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/gen/006-B4061-00/source/Rez.mcgen" id="20" lineNum="50" parent="globals/Rez/Layouts" pc="268439975" symbol="BottomLeftLayout"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/gen/006-B4061-00/source/Rez.mcgen" id="20" lineNum="52" parent="globals/Rez/Layouts" pc="268440057" symbol="BottomLeftLayout"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/gen/006-B4061-00/source/Rez.mcgen" id="20" lineNum="54" parent="globals/Rez/Layouts" pc="268440139" symbol="BottomLeftLayout"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/gen/006-B4061-00/source/Rez.mcgen" id="21" lineNum="27" parent="globals/Rez/Layouts" pc="268440159" symbol="TopLeftLayout"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/gen/006-B4061-00/source/Rez.mcgen" id="21" lineNum="28" parent="globals/Rez/Layouts" pc="268440170" symbol="TopLeftLayout"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/gen/006-B4061-00/source/Rez.mcgen" id="21" lineNum="30" parent="globals/Rez/Layouts" pc="268440194" symbol="TopLeftLayout"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/gen/006-B4061-00/source/Rez.mcgen" id="21" lineNum="32" parent="globals/Rez/Layouts" pc="268440276" symbol="TopLeftLayout"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/gen/006-B4061-00/source/Rez.mcgen" id="21" lineNum="34" parent="globals/Rez/Layouts" pc="268440358" symbol="TopLeftLayout"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/gen/006-B4061-00/source/Rez.mcgen" id="22" lineNum="13" parent="globals/Rez/Layouts" pc="268440378" symbol="MainLayout"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/gen/006-B4061-00/source/Rez.mcgen" id="22" lineNum="14" parent="globals/Rez/Layouts" pc="268440389" symbol="MainLayout"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/gen/006-B4061-00/source/Rez.mcgen" id="22" lineNum="16" parent="globals/Rez/Layouts" pc="268440398" symbol="MainLayout"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/gen/006-B4061-00/source/Rez.mcgen" id="22" lineNum="18" parent="globals/Rez/Layouts" pc="268440407" symbol="MainLayout"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/gen/006-B4061-00/source/Rez.mcgen" id="22" lineNum="20" parent="globals/Rez/Layouts" pc="268440431" symbol="MainLayout"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/gen/006-B4061-00/source/Rez.mcgen" id="22" lineNum="22" parent="globals/Rez/Layouts" pc="268440538" symbol="MainLayout"/>
+        <entry filename="/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/gen/006-B4061-00/source/Rez.mcgen" id="22" lineNum="24" parent="globals/Rez/Layouts" pc="268440645" symbol="MainLayout"/>
+    </pcToLineNum>
+    <symbolTable>
+        <entry id="8388639" module="true" symbol="Graphics"/>
+        <entry id="8388632" method="true" symbol="&lt;init&gt;"/>
+        <entry field="true" id="27" symbol="&lt;globals/MyDataField/&lt;&gt;powerHistoryForLag&gt;"/>
+        <entry id="8389849" symbol="units"/>
+        <entry id="13" method="true" symbol="&lt;globals/MyDataField/&lt;&gt;drawGraph&gt;"/>
+        <entry id="37" method="true" symbol="MainLayout"/>
+        <entry field="true" id="30" symbol="&lt;globals/MyDataField/&lt;&gt;totalRatioSum&gt;"/>
+        <entry field="true" id="20" symbol="&lt;globals/MyDataField/&lt;&gt;hrHistory&gt;"/>
+        <entry field="true" id="16" symbol="fitDriftField"/>
+        <entry field="true" id="8" symbol="&lt;globals/MyDataField/&lt;&gt;averageLagTime&gt;"/>
+        <entry field="true" id="17" symbol="fitGraphField"/>
+        <entry field="true" id="8388611" module="true" symbol="Toybox"/>
+        <entry field="true" id="40" symbol="AppName"/>
+        <entry id="5" module="true" symbol="globals/Rez/Strings"/>
+        <entry id="8388631" module="true" symbol="Activity"/>
+        <entry field="true" id="18" symbol="fitLagField"/>
+        <entry id="8388648" module="true" symbol="WatchUi"/>
+        <entry field="true" id="14" symbol="&lt;globals/MyDataField/&lt;&gt;driftHistory&gt;"/>
+        <entry field="true" id="8389138" symbol="label"/>
+        <entry field="true" id="26" symbol="&lt;globals/MyDataField/&lt;&gt;powerHistory&gt;"/>
+        <entry field="true" id="19" symbol="&lt;globals/MyDataField/&lt;&gt;graphHistory&gt;"/>
+        <entry id="2" module="true" symbol="globals/Rez"/>
+        <entry id="8389124" method="true" symbol="onUpdate"/>
+        <entry field="true" id="8389065" symbol="locY"/>
+        <entry field="true" id="8389064" symbol="locX"/>
+        <entry id="8388771" module="true" object="true" symbol="Drawables"/>
+        <entry id="8389348" symbol="font"/>
+        <entry id="8389275" method="true" symbol="getApp"/>
+        <entry id="4" module="true" symbol="globals/Rez/Layouts"/>
+        <entry id="8389122" method="true" symbol="onLayout"/>
+        <entry id="6" object="true" symbol="Edge_Data_Field_V1App"/>
+        <entry field="true" id="8389063" symbol="identifier"/>
+        <entry id="8389349" symbol="justification"/>
+        <entry id="8389137" method="true" symbol="compute"/>
+        <entry field="true" id="15" symbol="fitAverageField"/>
+        <entry field="true" id="31" symbol="totalScreenHeight"/>
+        <entry field="true" id="11" symbol="&lt;globals/MyDataField/&lt;&gt;currentRatio&gt;"/>
+        <entry id="8389131" method="true" symbol="setColor"/>
+        <entry field="true" id="9" symbol="baselineRatio"/>
+        <entry id="7" object="true" symbol="MyDataField"/>
+        <entry id="3" module="true" symbol="globals/Rez/Drawables"/>
+        <entry field="true" id="32" symbol="totalScreenWidth"/>
+        <entry id="38" method="true" symbol="TopLeftLayout"/>
+        <entry field="true" id="10" symbol="baselineSamples"/>
+        <entry field="true" id="22" symbol="&lt;globals/MyDataField/&lt;&gt;lagDetectionStartHr&gt;"/>
+        <entry id="8388769" module="true" object="true" symbol="Rez"/>
+        <entry id="35" method="true" symbol="BottomLeftLayout"/>
+        <entry id="36" method="true" symbol="BottomRightLayout"/>
+        <entry id="8388640" module="true" symbol="Lang"/>
+        <entry field="true" id="29" symbol="smoothedDriftPercentage"/>
+        <entry field="true" id="8389130" symbol="mColor"/>
+        <entry id="8389068" method="true" symbol="draw"/>
+        <entry field="true" id="34" symbol="LauncherIcon"/>
+        <entry id="8388610" symbol="statics"/>
+        <entry field="true" id="23" symbol="&lt;globals/MyDataField/&lt;&gt;lagDetectionStartTime&gt;"/>
+        <entry field="true" id="25" symbol="&lt;globals/MyDataField/&lt;&gt;overallAverageRatio&gt;"/>
+        <entry id="8389350" module="true" symbol="globals"/>
+        <entry id="8388770" module="true" object="true" symbol="Strings"/>
+        <entry id="8390146" module="true" object="true" symbol="Background"/>
+        <entry id="8388702" method="true" symbol="initialize"/>
+        <entry id="8389279" method="true" symbol="onStart"/>
+        <entry field="true" id="21" symbol="&lt;globals/MyDataField/&lt;&gt;isLagDetectionActive&gt;"/>
+        <entry id="8389780" module="true" symbol="FitContributor"/>
+        <entry id="8388641" module="true" symbol="Math"/>
+        <entry field="true" id="12" symbol="&lt;globals/MyDataField/&lt;&gt;detectedLagTimes&gt;"/>
+        <entry field="true" id="24" symbol="&lt;globals/MyDataField/&lt;&gt;maxGraphValue&gt;"/>
+        <entry id="8389280" method="true" symbol="getInitialView"/>
+        <entry id="8389281" method="true" symbol="onStop"/>
+        <entry id="8389847" symbol="mesgType"/>
+        <entry field="true" id="8389347" symbol="color"/>
+        <entry field="true" id="8388732" symbol="elapsedTime"/>
+        <entry id="33" module="true" symbol="Layouts"/>
+        <entry field="true" id="28" symbol="&lt;globals/MyDataField/&lt;&gt;sampleCount&gt;"/>
+        <entry id="8388635" module="true" symbol="Application"/>
+        <entry id="39" method="true" symbol="TopRightLayout"/>
+    </symbolTable>
+    <localVars>
+        <entry arg="true" endPc="268436415" name="dc" stackId="1" startPc="268435591"/>
+        <entry endPc="268436414" name="bgColor" stackId="2" startPc="268435594"/>
+        <entry endPc="268436414" name="fgColor" stackId="3" startPc="268435594"/>
+        <entry endPc="268436414" name="gridColor" stackId="4" startPc="268435594"/>
+        <entry endPc="268436414" name="fillColor" stackId="5" startPc="268435594"/>
+        <entry endPc="268436414" name="totalWidth" stackId="6" startPc="268435594"/>
+        <entry endPc="268436414" name="graphHeight" stackId="7" startPc="268435594"/>
+        <entry endPc="268436414" name="graphBottom" stackId="8" startPc="268435594"/>
+        <entry endPc="268436414" name="scaleWidth" stackId="9" startPc="268435594"/>
+        <entry endPc="268436414" name="graphX_Start" stackId="10" startPc="268435594"/>
+        <entry endPc="268436414" name="graphWidth" stackId="11" startPc="268435594"/>
+        <entry endPc="268436414" name="minHistoryValue" stackId="12" startPc="268435594"/>
+        <entry endPc="268436414" name="maxHistoryValue" stackId="13" startPc="268435594"/>
+        <entry endPc="268435821" name="i" stackId="14" startPc="268435758"/>
+        <entry endPc="268436414" name="valueRange" stackId="15" startPc="268435594"/>
+        <entry endPc="268436414" name="stepX" stackId="16" startPc="268435594"/>
+        <entry endPc="268436414" name="barWidth" stackId="17" startPc="268435594"/>
+        <entry endPc="268436014" name="i" stackId="18" startPc="268435929"/>
+        <entry endPc="268436004" name="x" stackId="19" startPc="268435929"/>
+        <entry endPc="268436004" name="yScaled" stackId="20" startPc="268435929"/>
+        <entry endPc="268436004" name="barHeight" stackId="21" startPc="268435929"/>
+        <entry endPc="268436414" name="numScaleLines" stackId="22" startPc="268435594"/>
+        <entry endPc="268436098" name="i" stackId="23" startPc="268436044"/>
+        <entry endPc="268436088" name="y" stackId="24" startPc="268436044"/>
+        <entry endPc="268436243" name="i" stackId="25" startPc="268436146"/>
+        <entry endPc="268436233" name="y1" stackId="26" startPc="268436146"/>
+        <entry endPc="268436233" name="y2" stackId="27" startPc="268436146"/>
+        <entry endPc="268436233" name="x1" stackId="28" startPc="268436146"/>
+        <entry endPc="268436233" name="x2" stackId="29" startPc="268436146"/>
+        <entry endPc="268436414" name="i" stackId="30" startPc="268436267"/>
+        <entry endPc="268436404" name="y" stackId="31" startPc="268436267"/>
+        <entry endPc="268436404" name="labelValue" stackId="32" startPc="268436267"/>
+        <entry endPc="268436404" name="textX_Position" stackId="33" startPc="268436267"/>
+        <entry arg="true" endPc="268437728" name="info" stackId="1" startPc="268436416"/>
+        <entry endPc="268437727" name="currentHeartRate" stackId="2" startPc="268436419"/>
+        <entry endPc="268437727" name="currentPower" stackId="3" startPc="268436419"/>
+        <entry endPc="268437716" name="sumHr" stackId="4" startPc="268436485"/>
+        <entry endPc="268437716" name="sumPower" stackId="5" startPc="268436485"/>
+        <entry endPc="268436644" name="i" stackId="6" startPc="268436609"/>
+        <entry endPc="268436705" name="avgHr" stackId="7" startPc="268436652"/>
+        <entry endPc="268436705" name="avgPower" stackId="8" startPc="268436652"/>
+        <entry endPc="268437166" name="rawDriftPercentage" stackId="9" startPc="268436957"/>
+        <entry endPc="268437166" name="sumDrift" stackId="10" startPc="268436957"/>
+        <entry endPc="268437086" name="i" stackId="11" startPc="268437064"/>
+        <entry endPc="268437569" name="sumPowerLag" stackId="12" startPc="268437252"/>
+        <entry endPc="268437297" name="i" stackId="13" startPc="268437275"/>
+        <entry endPc="268437569" name="avgPowerLag" stackId="14" startPc="268437252"/>
+        <entry endPc="268437538" name="detectedLag" stackId="15" startPc="268437411"/>
+        <entry endPc="268437527" name="sumLag" stackId="16" startPc="268437440"/>
+        <entry endPc="268437501" name="i" stackId="17" startPc="268437479"/>
+        <entry arg="true" endPc="268437781" name="dc" stackId="1" startPc="268437729"/>
+        <entry endPc="268437780" name="settings" stackId="2" startPc="268437732"/>
+        <entry arg="true" endPc="268439358" name="dc" stackId="1" startPc="268437988"/>
+        <entry endPc="268439357" name="currentWidth" stackId="2" startPc="268437991"/>
+        <entry endPc="268439357" name="currentHeight" stackId="3" startPc="268437991"/>
+        <entry endPc="268438067" name="settings" stackId="4" startPc="268438019"/>
+        <entry endPc="268439357" name="widthRatio" stackId="5" startPc="268437991"/>
+        <entry endPc="268439357" name="heightRatio" stackId="6" startPc="268437991"/>
+        <entry endPc="268439357" name="isLargeLayout" stackId="7" startPc="268437991"/>
+        <entry endPc="268439357" name="isMediumLayout" stackId="8" startPc="268437991"/>
+        <entry endPc="268439357" name="bgColor" stackId="9" startPc="268437991"/>
+        <entry endPc="268439357" name="fgColor" stackId="10" startPc="268437991"/>
+        <entry endPc="268438774" name="ratioString" stackId="11" startPc="268438276"/>
+        <entry endPc="268438774" name="driftString" stackId="12" startPc="268438276"/>
+        <entry endPc="268438774" name="driftLabel" stackId="13" startPc="268438276"/>
+        <entry endPc="268438774" name="driftColor" stackId="14" startPc="268438276"/>
+        <entry endPc="268438774" name="avgString" stackId="15" startPc="268438276"/>
+        <entry endPc="268438774" name="xAvg" stackId="16" startPc="268438276"/>
+        <entry endPc="268438774" name="xDrift" stackId="17" startPc="268438276"/>
+        <entry endPc="268438774" name="yValues" stackId="18" startPc="268438276"/>
+        <entry endPc="268438774" name="yLabels" stackId="19" startPc="268438276"/>
+        <entry endPc="268439250" name="ratioString" stackId="20" startPc="268438783"/>
+        <entry endPc="268439250" name="driftString" stackId="21" startPc="268438783"/>
+        <entry endPc="268439250" name="driftLabel" stackId="22" startPc="268438783"/>
+        <entry endPc="268439250" name="driftColor" stackId="23" startPc="268438783"/>
+        <entry endPc="268439250" name="avgString" stackId="24" startPc="268438783"/>
+        <entry endPc="268439250" name="xAvg" stackId="25" startPc="268438783"/>
+        <entry endPc="268439250" name="xDrift" stackId="26" startPc="268438783"/>
+        <entry endPc="268439250" name="yValues" stackId="27" startPc="268438783"/>
+        <entry endPc="268439250" name="yLabels" stackId="28" startPc="268438783"/>
+        <entry endPc="268439357" name="ratioString" stackId="29" startPc="268439254"/>
+        <entry endPc="268439357" name="xPos" stackId="30" startPc="268439254"/>
+        <entry endPc="268439357" name="yPos" stackId="31" startPc="268439254"/>
+        <entry endPc="268439357" name="yPos_WHR" stackId="32" startPc="268439254"/>
+        <entry arg="true" endPc="268439419" name="color" stackId="1" startPc="268439408"/>
+        <entry endPc="268439468" name="dictionary" stackId="1" startPc="268439423"/>
+        <entry arg="true" endPc="268439497" name="dc" stackId="1" startPc="268439470"/>
+        <entry arg="true" endPc="268439718" name="dc" stackId="1" startPc="268439498"/>
+        <entry endPc="268439718" name="rez_cmp_local_custom_drawable_16187860511068497434" stackId="2" startPc="268439509"/>
+        <entry endPc="268439718" name="rez_cmp_local_text_label" stackId="3" startPc="268439509"/>
+        <entry endPc="268439718" name="rez_cmp_local_text_value" stackId="4" startPc="268439509"/>
+        <entry arg="true" endPc="268439939" name="dc" stackId="1" startPc="268439719"/>
+        <entry endPc="268439939" name="rez_cmp_local_custom_drawable_11824933295158922413" stackId="2" startPc="268439730"/>
+        <entry endPc="268439939" name="rez_cmp_local_text_label" stackId="3" startPc="268439730"/>
+        <entry endPc="268439939" name="rez_cmp_local_text_value" stackId="4" startPc="268439730"/>
+        <entry arg="true" endPc="268440158" name="dc" stackId="1" startPc="268439940"/>
+        <entry endPc="268440158" name="rez_cmp_local_custom_drawable_16380678501279751870" stackId="2" startPc="268439951"/>
+        <entry endPc="268440158" name="rez_cmp_local_text_label" stackId="3" startPc="268439951"/>
+        <entry endPc="268440158" name="rez_cmp_local_text_value" stackId="4" startPc="268439951"/>
+        <entry arg="true" endPc="268440377" name="dc" stackId="1" startPc="268440159"/>
+        <entry endPc="268440377" name="rez_cmp_local_custom_drawable_83741574912206153191" stackId="2" startPc="268440170"/>
+        <entry endPc="268440377" name="rez_cmp_local_text_label" stackId="3" startPc="268440170"/>
+        <entry endPc="268440377" name="rez_cmp_local_text_value" stackId="4" startPc="268440170"/>
+        <entry arg="true" endPc="268440664" name="dc" stackId="1" startPc="268440378"/>
+        <entry endPc="268440664" name="rez_cmp_local_var_dc_getHeight" stackId="2" startPc="268440389"/>
+        <entry endPc="268440664" name="rez_cmp_local_var_dc_getWidth" stackId="3" startPc="268440389"/>
+        <entry endPc="268440664" name="rez_cmp_local_custom_drawable_11939594661139614796" stackId="4" startPc="268440389"/>
+        <entry endPc="268440664" name="rez_cmp_local_text_label" stackId="5" startPc="268440389"/>
+        <entry endPc="268440664" name="rez_cmp_local_text_value" stackId="6" startPc="268440389"/>
+    </localVars>
+    <deviceInfo deviceVersion="5c7ae9cf907f88c116a91dc4ffd75be9b5b7d2e9" partNumber="006-B4061-00"/>
+    <annotations>
+        <annotationEntry annotation="initialized" class="Drawables" module="globals/Rez" symbol="LauncherIcon"/>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="AppName"/>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="label"/>
+    </annotations>
+    <dataEntryOffsetMappings>
+        <dataEntry label="globals" offset="58" parentId="" symbolId="globals" type="module"/>
+        <dataEntry label="globals/MyDataField" offset="134" parentId="globals" symbolId="MyDataField" type="class"/>
+        <dataEntry label="globals/Edge_Data_Field_V1App" offset="439" parentId="globals" symbolId="Edge_Data_Field_V1App" type="class"/>
+        <dataEntry label="globals/Background" offset="510" parentId="globals" symbolId="Background" type="class"/>
+        <dataEntry label="globals/Rez" offset="581" parentId="globals" symbolId="Rez" type="module"/>
+        <dataEntry label="globals/Rez/Drawables" offset="634" parentId="Rez" symbolId="Drawables" type="module"/>
+        <dataEntry label="globals/Rez/Layouts" offset="669" parentId="Rez" symbolId="Layouts" type="module"/>
+        <dataEntry label="globals/Rez/Strings" offset="740" parentId="Rez" symbolId="Strings" type="module"/>
+    </dataEntryOffsetMappings>
+    <functions>
+        <functionEntry accessMode="public" endPc="268435525" name="&lt;init&gt;" parent="MyDataField" startPc="268435460">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435537" name="&lt;init&gt;" parent="Edge_Data_Field_V1App" startPc="268435526">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435558" name="getApp" startPc="268435538">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435570" name="&lt;init&gt;" parent="Background" startPc="268435559">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435590" name="&lt;init&gt;" parent="Rez" startPc="268435571">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="private" endPc="268436415" name="&lt;globals/MyDataField/&lt;&gt;drawGraph&gt;" parent="MyDataField" startPc="268435591">
+            <param id="dc"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268437728" name="compute" parent="MyDataField" startPc="268436416">
+            <param id="info"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268437781" name="onLayout" parent="MyDataField" startPc="268437729">
+            <param id="dc"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268437987" name="initialize" parent="MyDataField" startPc="268437782">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268439358" name="onUpdate" parent="MyDataField" startPc="268437988">
+            <param id="dc"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268439361" name="onStart" parent="Edge_Data_Field_V1App" startPc="268439359">
+            <param id="state"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268439389" name="getInitialView" parent="Edge_Data_Field_V1App" startPc="268439362">
+            <documentation><![CDATA[<div class="description"> Return the initial view of your application here<br/></div>]]></documentation>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268439404" name="initialize" parent="Edge_Data_Field_V1App" startPc="268439390">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268439407" name="onStop" parent="Edge_Data_Field_V1App" startPc="268439405">
+            <param id="state"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268439419" name="setColor" parent="Background" startPc="268439408">
+            <param id="color"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268439469" name="initialize" parent="Background" startPc="268439420">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268439497" name="draw" parent="Background" startPc="268439470">
+            <param id="dc"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" name="&lt;init&gt;" parent="Drawables">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" name="&lt;init&gt;" parent="Layouts">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" name="&lt;init&gt;" parent="Strings">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268439718" name="BottomRightLayout" parent="Layouts" startPc="268439498">
+            <param id="dc"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268439939" name="TopRightLayout" parent="Layouts" startPc="268439719">
+            <param id="dc"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268440158" name="BottomLeftLayout" parent="Layouts" startPc="268439940">
+            <param id="dc"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268440377" name="TopLeftLayout" parent="Layouts" startPc="268440159">
+            <param id="dc"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268440664" name="MainLayout" parent="Layouts" startPc="268440378">
+            <param id="dc"/>
+            <documentation/>
+        </functionEntry>
+    </functions>
+</debugInfo>
