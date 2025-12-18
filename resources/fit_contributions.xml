@@ -1,0 +1,21 @@
+<resources>
+    <fitContributions>
+        <fitField id="0" displayInChart="true" sortOrder="0" precision="2"
+            chartTitle="@Strings.graph_title" 
+            dataLabel="@Strings.graph_label"
+            unitLabel="@Strings.units_whr" 
+            fillColor="#0000FF"/>
+
+        <fitField id="1" displayInActivitySummary="true" sortOrder="1" precision="2"
+            dataLabel="@Strings.avg_label" 
+            unitLabel="@Strings.units_whr"/>
+
+        <fitField id="2" displayInActivitySummary="true" sortOrder="2" precision="1"
+            dataLabel="@Strings.drift_label" 
+            unitLabel="@Strings.units_percent"/>
+
+        <fitField id="3" displayInActivitySummary="true" sortOrder="3" precision="1"
+            dataLabel="@Strings.lag_label" 
+            unitLabel="@Strings.units_seconds"/>
+    </fitContributions>
+</resources>

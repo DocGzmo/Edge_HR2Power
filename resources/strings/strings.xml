@@ -2,4 +2,16 @@
     <string id="AppName">Edge_Data_Field-V1</string>
 
     <string id="label">My Value</string>
+
+    <string id="graph_title">Watt/HR Verhältnis</string>
+    <string id="graph_label">W/HR Ratio</string>
+    <string id="units_whr">W/HR</string>
+
+    <string id="avg_label">Ø W/HR</string>
+
+    <string id="drift_label">Cardio Drift</string>
+    <string id="units_percent">%</string>
+
+    <string id="lag_label">HR Lag</string>
+    <string id="units_seconds">s</string>
 </strings>

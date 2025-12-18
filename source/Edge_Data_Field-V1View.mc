@@ -27,7 +27,9 @@ class MyDataField extends WatchUi.DataField {
     private var currentRatio as Float = 0.0f;
 
     // --- Variablen für den Gesamtdurchschnitt ---
-    private var totalRatioSum as Float = 0.0f;
+    private var totalPowerSum as Float = 0.0f;
+    private var totalHrSum as Number = 0;
+
     private var sampleCount as Number = 0;
     private var overallAverageRatio as Float = 0.0f;
 
@@ -213,11 +215,20 @@ class MyDataField extends WatchUi.DataField {
             }
 
             // 3. Gesamtdurchschnitt berechnen
-            // Hier gehen jetzt keine Ampelstopps mehr ein!
-            totalRatioSum += currentRatio;
+            // Wir summieren die rohen Werte, anstatt die Verhältnisse zu mitteln.
+            // Das entspricht: (Avg Power / Avg HR) der gesamten Fahrt.
+            totalPowerSum += currentPower;
+            totalHrSum += currentHeartRate;
             sampleCount++;
-            if (sampleCount > 0) {
-                overallAverageRatio = totalRatioSum / sampleCount;
+
+            if (totalHrSum > 0) {
+                // Hier berechnen wir den Schnitt neu: Gesamt-Watt / Gesamt-HF
+                var avgPwrSoFar = totalPowerSum / sampleCount;
+                var avgHrSoFar = totalHrSum.toFloat() / sampleCount;
+                
+                if (avgHrSoFar > 0) {
+                    overallAverageRatio = avgPwrSoFar / avgHrSoFar;
+                }
             }
             
             // 4. BERECHNETE DATEN IN FIT-DATEI SCHREIBEN
@@ -603,9 +614,11 @@ class MyDataField extends WatchUi.DataField {
 
         if (graphWidth <= 0) { return; } // Nichts zu zeichnen, wenn kein Platz
 
-        // --- 2. Min/Max Logik (unverändert) ---
+        // --- 2. Min/Max Logik (HYBRIDE LÖSUNG) ---
         var minHistoryValue = graphHistory[0];
         var maxHistoryValue = graphHistory[0];
+        
+        // Min/Max im aktuellen Fenster finden
         for (var i = 1; i < graphHistory.size(); i++) {
             if (graphHistory[i] > maxHistoryValue) {
                 maxHistoryValue = graphHistory[i];
@@ -614,11 +627,39 @@ class MyDataField extends WatchUi.DataField {
                 minHistoryValue = graphHistory[i];
             }
         }
-        var valueRange = maxHistoryValue - minHistoryValue;
-        if (valueRange <= 0) {
-            valueRange = 1.0f; // Division durch Null vermeiden
+
+        // HYBRIDE ANPASSUNG:
+        // Wir definieren eine "Mindest-Höhe" für den Graphen (z.B. 1.0 Einheiten).
+        // Das verhindert, dass kleine Schwankungen (1.41 vs 1.42) wie riesige Berge aussehen.
+        var minRange = 1.5; 
+        
+        // Berechne die echte Range
+        var currentRange = maxHistoryValue - minHistoryValue;
+        
+        // Padding oben und unten hinzufügen (jeweils 10% der Range), sieht schöner aus
+        var padding = currentRange * 0.1;
+        if (padding == 0) { padding = 0.1; } // Fallback falls Linie flach
+
+        var displayMax = maxHistoryValue + padding;
+        var displayMin = minHistoryValue - padding;
+
+        // Prüfen, ob die Range zu klein ist (Steady State Problem)
+        if ((displayMax - displayMin) < minRange) {
+            // Wir zentrieren die kleine Schwankung in der festen Mindest-Range
+            var center = (displayMax + displayMin) / 2.0;
+            displayMax = center + (minRange / 2.0);
+            displayMin = center - (minRange / 2.0);
         }
-        // --- Ende Min/Max ---
+
+        // Sicherstellen, dass wir nicht unter 0 rutschen (physikalisch unmöglich bei W/HR)
+        if (displayMin < 0) {
+            displayMin = 0.0f;
+            // Wenn wir unten anstoßen, schieben wir Max nach oben, um Range zu halten
+            if (displayMax < minRange) { displayMax = minRange; }
+        }
+
+        var valueRange = displayMax - displayMin;
+        // ---------------------------------------------
 
         
         // Horizontaler Abstand (basierend auf der *neuen* Graph-Breite)
@@ -632,7 +673,7 @@ class MyDataField extends WatchUi.DataField {
         dc.setColor(fillColor, Graphics.COLOR_TRANSPARENT); // Variable nutzen
         for (var i = 0; i < graphHistory.size(); i++) {
              var x = graphX_Start + (i * stepX).toNumber();
-             var yScaled = graphBottom - ((graphHistory[i] - minHistoryValue) / valueRange * graphHeight);
+             var yScaled = graphBottom - ((graphHistory[i] - displayMin) / valueRange * graphHeight);
              var barHeight = graphBottom - yScaled;
              if (barHeight < 0) { barHeight = 0; } 
              dc.fillRectangle(x, yScaled, barWidth, barHeight);
@@ -650,8 +691,8 @@ class MyDataField extends WatchUi.DataField {
         dc.setColor(fgColor, Graphics.COLOR_TRANSPARENT); // Variable nutzen (Weiß oder Schwarz)
         dc.setPenWidth(2); 
         for (var i = 1; i < graphHistory.size(); i++) {
-            var y1 = graphBottom - ((graphHistory[i-1] - minHistoryValue) / valueRange * graphHeight);
-            var y2 = graphBottom - ((graphHistory[i] - minHistoryValue) / valueRange * graphHeight);
+            var y1 = graphBottom - ((graphHistory[i-1] - displayMin) / valueRange * graphHeight);
+            var y2 = graphBottom - ((graphHistory[i] - displayMin) / valueRange * graphHeight);
             var x1 = graphX_Start + ((i - 1) * stepX);
             var x2 = graphX_Start + (i * stepX);
             dc.drawLine(x1, y1, x2, y2);
@@ -661,7 +702,7 @@ class MyDataField extends WatchUi.DataField {
         // --- 4. Skala-Text zeichnen ---
         for (var i = 0; i < numScaleLines; i++) {
             var y = graphBottom - (i.toFloat() / (numScaleLines - 1) * graphHeight);
-            var labelValue = minHistoryValue + (valueRange * i / (numScaleLines - 1));
+            var labelValue = displayMin + (valueRange * i / (numScaleLines - 1));
             var textX_Position = scaleWidth - 5;
 
             // Hintergrundkasten 

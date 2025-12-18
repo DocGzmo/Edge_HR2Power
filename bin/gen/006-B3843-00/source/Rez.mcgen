@@ -66,7 +66,15 @@ module Rez {
     } // Layouts
 
     module Strings {
+        (:initialized) var avg_label as ResourceId;
+        (:initialized) var units_percent as ResourceId;
+        (:initialized) var graph_title as ResourceId;
+        (:initialized) var lag_label as ResourceId;
+        (:initialized) var units_seconds as ResourceId;
         (:initialized) var label as ResourceId;
+        (:initialized) var units_whr as ResourceId;
+        (:initialized) var drift_label as ResourceId;
+        (:initialized) var graph_label as ResourceId;
         (:initialized) var AppName as ResourceId;
     } // Strings
 

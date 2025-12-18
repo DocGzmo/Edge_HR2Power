@@ -1,0 +1,59 @@
+{
+  "datafields" : [ {
+    "id" : 0,
+    "chart-visible" : true,
+    "activity-visible" : false,
+    "lap-visible" : false,
+    "chart-title-key" : "graph_title",
+    "label-key" : "graph_label",
+    "unit-label-key" : "units_whr",
+    "sort-order" : 0,
+    "precision" : 2,
+    "fill-color" : "rgba(0, 0, 255, 1.0)"
+  }, {
+    "id" : 1,
+    "chart-visible" : false,
+    "activity-visible" : true,
+    "lap-visible" : false,
+    "chart-title-key" : null,
+    "label-key" : "avg_label",
+    "unit-label-key" : "units_whr",
+    "sort-order" : 1,
+    "precision" : 2,
+    "fill-color" : null
+  }, {
+    "id" : 2,
+    "chart-visible" : false,
+    "activity-visible" : true,
+    "lap-visible" : false,
+    "chart-title-key" : null,
+    "label-key" : "drift_label",
+    "unit-label-key" : "units_percent",
+    "sort-order" : 2,
+    "precision" : 1,
+    "fill-color" : null
+  }, {
+    "id" : 3,
+    "chart-visible" : false,
+    "activity-visible" : true,
+    "lap-visible" : false,
+    "chart-title-key" : null,
+    "label-key" : "lag_label",
+    "unit-label-key" : "units_seconds",
+    "sort-order" : 3,
+    "precision" : 1,
+    "fill-color" : null
+  } ],
+  "strings" : {
+    "default" : {
+      "graph_title" : "Watt/HR Verhältnis",
+      "graph_label" : "W/HR Ratio",
+      "units_whr" : "W/HR",
+      "avg_label" : "Ø W/HR",
+      "drift_label" : "Cardio Drift",
+      "units_percent" : "%",
+      "lag_label" : "HR Lag",
+      "units_seconds" : "s"
+    }
+  }
+}
