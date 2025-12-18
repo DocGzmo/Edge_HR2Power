@@ -6,16 +6,12 @@ import Toybox.Math;
 import Toybox.FitContributor;
 import Toybox.Position;
 
+// Neue Imports für User-Profil und Mathe
+import Toybox.UserProfile;
+import Toybox.Math;
+
 class MyDataField extends WatchUi.DataField {
 
-    // // --- Versteckte Variablen für Layout und Anzeigeoptionen ---
-    // hidden var width;
-    // hidden var height;
-    // hidden var graphSpace as Lang.Boolean = true;
-    // hidden var averageSpace as Lang.Boolean = true;
-    // hidden var currentRatioPositionX;
-    // hidden var currentRatioPositionY;
-    // hidden var currentRatioTextOrientation;
 
     // --- Variablen für die Geräte-Dimensionen ---
     hidden var totalScreenWidth as Number = 0;
@@ -36,18 +32,44 @@ class MyDataField extends WatchUi.DataField {
     // --- Konstanten für Bewegungs-Erkennung ---
     private const MIN_SPEED_THRESHOLD = 1.0; //3.6 km/h entspricht 1.0 m/s. Alles darunter wird als "Stehen/Rollen" gewertet.
 
-    // --- Variablen für Kardiovaskulären Drift ---
-    hidden var baselineRatio as Float = 0.0f;
-    hidden var baselineSamples as Number = 0;
-    hidden var smoothedDriftPercentage as Float = 0.0f; 
-    private var driftHistory as Array<Float> = [];     
-    hidden var elapsedTime as Number = 0; // Wird für compute() und onUpdate() benötigt
+    // ============================================================
+    //HYBRID DRIFT ALGORITHMUS (Regression + Fallback)
 
-    // --- Konstanten für Drift-Baseline ---
-    private const BASELINE_START_TIME = 300; // Start nach 5 Min (300s)
-    private const BASELINE_END_TIME = 900;   // Ende nach 15 Min (900s)
-    private const BASELINE_MIN_POWER = 120;  // Mindest-Watt für Baseline-Messung
-    private const DRIFT_SMOOTHING_WINDOW = 60; // 60 Sekunden Glättungsfenster
+    // --- User Profil (wird in initialize geladen) ---
+    hidden var userRestingHR as Number = 60;   // Fallback
+    hidden var userFTP as Number = 250;        // Fallback
+
+// --- Konfiguration ---
+    private const CALIB_WARMUP_SEC = 300;      // 5 Min Warmup ignorieren
+    private const CALIB_DURATION_SEC = 1200;   // Bis Minute 20 Daten sammeln
+    private const MIN_CALIB_SAMPLES = 300;     // Mindestens 5 Min echte Daten nötig
+    
+    // --- Regressions-Variablen (Double für Präzision) ---
+    private var sumPower as Double = 0.0d;
+    private var sumHr as Double = 0.0d;
+    private var sumPowerHr as Double = 0.0d;
+    private var sumPowerSq as Double = 0.0d;
+    private var sumHrSq as Double = 0.0d;      // Für Korrelations-Check (r^2)
+    
+    // --- Fallback-Variablen (Netto-Ratio) ---
+    private var sumNetRatio as Double = 0.0d;
+    private var baselineNetRatio as Float = 0.0f; 
+
+    // --- Modell-Ergebnisse ---
+    private var slope_m as Float = 0.0f;       // Steigung (HF pro Watt)
+    private var intercept_c as Float = 0.0f;   // Offset (Tages-Basis-HF)
+    
+    // --- Status ---
+    private var validSamples as Number = 0;
+    private var isCalibrated as Boolean = false;
+    private var activeModel as String = "WAIT"; // "WAIT", "REG" (Regression), "FBK" (Fallback)
+    private var isAnaerobic as Boolean = false; // Status für Anzeige
+    
+    // --- Ergebnisse für Anzeige & FIT ---
+    hidden var currentDriftPercent as Float = 0.0f; // Live-Wert (geglättet)
+    private var sessionDriftSum as Float = 0.0f;    // Für den Gesamtschnitt
+    private var sessionDriftCount as Number = 0;
+    // ============================================================
 
     // --- Variablen für HF/Watt-Latenz ---
     private var isLagDetectionActive as Boolean = false; // Ist eine Messung aktiv?
@@ -79,6 +101,8 @@ class MyDataField extends WatchUi.DataField {
     private const FIELD_ID_AVERAGE = 1;
     private const FIELD_ID_DRIFT = 2;
     private const FIELD_ID_LAG = 3;
+
+    hidden var elapsedTime as Number = 0; // Wird für compute() und onUpdate() benötigt
 
 
     // --- Ende der Variablen ---
@@ -151,18 +175,31 @@ class MyDataField extends WatchUi.DataField {
                 :units => "s" // Einheiten in Sekunden
             }
         );
+
+        // --- User Profil laden ---
+        var profile = UserProfile.getProfile();
+        if (profile != null) {
+            // 1. Ruhepuls holen (Wichtig für Fallback-Modell)
+            if (profile.restingHeartRate != null && profile.restingHeartRate > 30) {
+                userRestingHR = profile.restingHeartRate;
+            }
+            // 2. FTP holen (Wichtig für Anaerob-Filter)
+            if (profile has :functionalThresholdPower && profile.functionalThresholdPower != null) {
+                userFTP = profile.functionalThresholdPower;
+            }
+        }
     }
 
     // Diese Funktion wird bei jedem Datenupdate vom Gerät aufgerufen (ca. jede Sekunde)
     public function compute(info as Activity.Info) as Void {
         var currentHeartRate = info.currentHeartRate;
         var currentPower = info.currentPower;
-        // NEU: Geschwindigkeit holen für den Outdoor-Filter
+        // Geschwindigkeit holen für den Outdoor-Filter
         var currentSpeed = info.currentSpeed; 
 
         self.elapsedTime = info.timerTime != null ? info.timerTime / 1000 : 0;
 
-        // --- NEUE LOGIK: Indoor vs. Outdoor Filter ---
+        // ---  LOGIK: Indoor vs. Outdoor Filter ---
         var isValidDataPoint = false;
 
         // 1. GPS Status prüfen (Indoor Erkennung)
@@ -243,40 +280,90 @@ class MyDataField extends WatchUi.DataField {
             }
 
             // 5. KARDIOVASKULÄREN DRIFT BERECHNEN ---
-            // A: Baseline sammeln (z.B. zwischen Minute 5 und 15)
-            if (self.elapsedTime >= BASELINE_START_TIME && self.elapsedTime <= BASELINE_END_TIME) {
-                // Sammle nur, wenn Ratio > 0 UND Leistung über der Schwelle liegt
-                if (currentRatio > 0.1 && currentPower >= BASELINE_MIN_POWER) { 
-                    baselineRatio = (baselineRatio * baselineSamples + currentRatio) / (baselineSamples + 1);
-                    baselineSamples++;
-                }
-            }
-            // B: Drift berechnen (nachdem Baseline-Phase vorbei ist) 
-            else if (self.elapsedTime > BASELINE_END_TIME && baselineSamples > 0) {
-                // a) Berechne den *rohen* Drift-Wert (basierend auf 15s-Schnitt)
-                var rawDriftPercentage = ((currentRatio / baselineRatio) - 1.0) * 100.0;
-                // b) Füge rohen Wert zur Glättungs-History hinzu
-                driftHistory.add(rawDriftPercentage);
-                // c) Trimme die History auf die Fenstergröße
-                if (driftHistory.size() > DRIFT_SMOOTHING_WINDOW) {
-                    driftHistory = driftHistory.slice(1, null);
-                }
-                // d) Berechne den Durchschnitt (geglätteten Wert)
-                var sumDrift = 0;
-                for (var i = 0; i < driftHistory.size(); i++) {
-                    sumDrift += driftHistory[i];
-                }
-                
-                if (driftHistory.size() > 0) {
-                    self.smoothedDriftPercentage = sumDrift / driftHistory.size();
+            // Sicherstellen, dass wir Zeit und Daten haben
+            if (currentHeartRate != null && currentPower != null && isValidDataPoint) {
+            
+                // --- A: STATUS PRÜFEN (Anaerob?) ---
+                // Wenn wir über 105% der FTP fahren, ist das kein "Aerobic Drift" mehr.
+                if (currentPower > (userFTP * 1.05)) {
+                    isAnaerobic = true;
                 } else {
-                    self.smoothedDriftPercentage = rawDriftPercentage; // Fallback für die ersten Werte
+                    isAnaerobic = false;
                 }
-                // e) Schreibe den geglätteten Wert in die FIT-Datei (Session)
-                if (fitDriftField != null) {
-                   fitDriftField.setData(self.smoothedDriftPercentage);
+
+                // Valid für Algorithmus: Fahrend, Puls da, und NICHT Anaerob
+                var algValid = (currentPower > 0 && currentHeartRate > userRestingHR && !isAnaerobic);
+
+                // --- B: KALIBRIERUNG (Phase 1) ---
+                // Wir sammeln Daten zwischen Minute 5 und 20
+                if (!isCalibrated && algValid) {
+                    if (self.elapsedTime > CALIB_WARMUP_SEC) {
+                        
+                        // 1. Daten für Regression (mx + c)
+                        var p = currentPower.toDouble();
+                        var h = currentHeartRate.toDouble();
+                        
+                        sumPower += p;
+                        sumHr += h;
+                        sumPowerHr += (p * h);
+                        sumPowerSq += (p * p);
+                        sumHrSq += (h * h);
+
+                        // 2. Daten für Fallback (Netto-Ratio)
+                        // Formel: Watt / (HR - Ruhepuls)
+                        var netHr = (h - userRestingHR);
+                        if (netHr < 5) { netHr = 5; } // Schutz vor Division durch 0
+                        sumNetRatio += (p / netHr);
+
+                        validSamples++;
+
+                        // Check: Ist Zeit abgelaufen?
+                        if (self.elapsedTime >= CALIB_DURATION_SEC) {
+                            finalizeCalibration();
+                        }
+                    }
                 }
-            }        
+
+                // --- C: LIVE BERECHNUNG (Phase 2) ---
+                else if (isCalibrated && algValid) {
+                    var expectedHr = 0.0f;
+
+                    if (activeModel.equals("REG")) {
+                        // Modell 1: Regression -> HF = m * Watt + c
+                        expectedHr = (slope_m * currentPower) + intercept_c;
+                    } else {
+                        // Modell 2: Fallback -> HF = (Watt / BaseRatio) + RHR
+                        if (baselineNetRatio > 0) {
+                            expectedHr = (currentPower.toFloat() / baselineNetRatio) + userRestingHR;
+                        }
+                    }
+
+                    // Drift berechnen (Abweichung Ist vs Soll)
+                    if (expectedHr > 10) { // Plausibilitäts-Check
+                        var rawDriftVals = currentHeartRate - expectedHr;
+                        var rawDriftPct = (rawDriftVals / expectedHr) * 100.0;
+
+                        // Glättung für Anzeige (Exponential Moving Average)
+                        // Wenn currentDriftPercent noch 0 ist, direkt setzen
+                        if (currentDriftPercent == 0.0f) { currentDriftPercent = rawDriftPct; }
+                        else { currentDriftPercent = (currentDriftPercent * 0.95) + (rawDriftPct * 0.05); }
+
+                        // --- D: SESSION SCHNITT UPDATE ---
+                        // Wir speichern den Durchschnitt aller validen Drift-Werte
+                        // Nur wenn wir nicht komplett leerlauf rollen (> 50% FTP macht Sinn für Statistik)
+                        if (currentPower > (userFTP * 0.5)) {
+                            sessionDriftSum += rawDriftPct;
+                            sessionDriftCount++;
+                            
+                            // Direkt in das FIT-Summary Feld schreiben (aktualisiert sich laufend)
+                            if (fitDriftField != null) {
+                                var avgDrift = sessionDriftSum / sessionDriftCount;
+                                fitDriftField.setData(avgDrift);
+                            }
+                        }
+                    }
+                }
+            }       
 
             // 6. HF/WATT-LATENZ BERECHNEN ---
             // A: Leistungsdaten für den Schnitt sammeln
@@ -365,6 +452,50 @@ class MyDataField extends WatchUi.DataField {
             // Wenn du stattdessen 0.0 aufzeichnen willst, setze hier auch fitGraphField.setData(0.0f);
         }
     }
+
+    // --- HILFSFUNKTION: MODELL BERECHNEN ---
+    function finalizeCalibration() {
+        if (validSamples < MIN_CALIB_SAMPLES) {
+            // Zu wenig Daten -> Erzwinge Fallback (oder warte länger)
+            activeModel = "FBK";
+            if (validSamples > 0) {
+                 baselineNetRatio = (sumNetRatio / validSamples).toFloat();
+                 isCalibrated = true;
+            }
+            System.println("Drift Calib: Zu wenig Daten (" + validSamples + " Samples). Fallback aktiviert.");
+            return;
+        }
+
+        var n = validSamples.toDouble();
+
+        // Regression berechnen
+        var denominator = (n * sumPowerSq) - (sumPower * sumPower);
+        var numerator = (n * sumPowerHr) - (sumPower * sumHr);
+        
+        // Korrelation (r^2) prüfen
+        var y_denom = (n * sumHrSq) - (sumHr * sumHr);
+        var r_sq = 0.0;
+        if (denominator > 0 && y_denom > 0) {
+             var r = numerator / Math.sqrt(denominator * y_denom);
+             r_sq = r * r;
+        }
+
+        // Entscheidung: Regression oder Fallback?
+        // Wir nehmen Regression nur, wenn wir Varianz haben (denominator hoch) 
+        // und die Korrelation gut ist (> 0.4)
+        if (r_sq > 0.4 && denominator > 5000) {
+            activeModel = "REG";
+            slope_m = (numerator / denominator).toFloat();
+            intercept_c = ((sumHr - (slope_m * sumPower)) / n).toFloat();
+        } else {
+            activeModel = "FBK";
+            baselineNetRatio = (sumNetRatio / n).toFloat();
+        }
+
+        System.println("Drift Calib abgeschlossen. Modell: " + activeModel);
+        
+        isCalibrated = true;
+    }
     
 
 // onUpdate wird aufgerufen, um die Ansicht auf dem Bildschirm zu aktualisieren
@@ -447,31 +578,35 @@ class MyDataField extends WatchUi.DataField {
             // --- 2. Neben-Anzeige: Durchschnitt & Drift ---
             // (Dein Code aus der 'hasAverageSpace' Sektion)
             
-            // Drift-Logik
-            var driftString = "---"; 
-            var driftLabel = "Drift"; 
-            // Standardfarbe ist dynamisch
-            var driftColor = fgColor;
+            // --- Drift String Logik für onUpdate ---
+            var driftString = "---";
+            var driftLabel = "Drift";
+            var driftColor = fgColor; // Standardfarbe
 
-            if (baselineSamples > 0 && self.elapsedTime > BASELINE_END_TIME) { 
-                driftString = self.smoothedDriftPercentage.format("%.1f") + "%"; 
-                if (self.smoothedDriftPercentage < -5.0) { 
-                    driftColor = Graphics.COLOR_RED; 
-                } else if (self.smoothedDriftPercentage > 5.0) {
-                    if (bgColor == Graphics.COLOR_WHITE) {
-                        driftColor = Graphics.COLOR_DK_GREEN;
-                    } else {
-                        driftColor = Graphics.COLOR_GREEN;
-                    }
+            if (isAnaerobic) {
+                // Sonderfall: Zu hohe Leistung
+                driftString = "HI PWR";
+                driftLabel = "> Aerob";
+                driftColor = Graphics.COLOR_ORANGE; 
+            } 
+            else if (isCalibrated) {
+                // Normaler Betrieb
+                driftString = currentDriftPercent.format("%.1f") + "%";
+                
+                // Färbung nach Wert
+                if (currentDriftPercent < -3.0) {
+                     // Negativ = Effizient/Erholung (oder Messfehler)
+                     // Wenn Hintergrund weiß, dunkelgrün, sonst hellgrün
+                     driftColor = (bgColor == Graphics.COLOR_WHITE) ? Graphics.COLOR_DK_GREEN : Graphics.COLOR_GREEN;
+                } else if (currentDriftPercent > 5.0) {
+                     // Positiv = Ermüdung
+                     driftColor = Graphics.COLOR_RED;
                 }
-            }
-            else if (self.elapsedTime >= BASELINE_START_TIME && self.elapsedTime <= BASELINE_END_TIME) { 
-                driftString = "Base..."; 
-                driftLabel = "Baseline"; 
-            }
-            else if (self.elapsedTime > BASELINE_END_TIME && baselineSamples == 0) { 
-                driftString = "N/A"; 
-                driftLabel = "No Base"; 
+            } 
+            else if (self.elapsedTime > CALIB_WARMUP_SEC) {
+                // Wir sammeln gerade
+                driftString = "Calib";
+                driftLabel = "S: " + validSamples; // Debug Info: Wieviele Samples haben wir?
             }
             
             // Durchschnitts-String
@@ -511,29 +646,35 @@ class MyDataField extends WatchUi.DataField {
             // --- 2. Neben-Anzeige: Durchschnitt & Drift ---
             // (Exakt derselbe Code wie im Large-Layout)
             
-            var driftString = "---"; 
-            var driftLabel = "Drift"; 
-            var driftColor = fgColor;
+            // --- Drift String Logik für onUpdate ---
+            var driftString = "---";
+            var driftLabel = "Drift";
+            var driftColor = fgColor; // Standardfarbe
 
-            if (baselineSamples > 0 && self.elapsedTime > BASELINE_END_TIME) { 
-                driftString = self.smoothedDriftPercentage.format("%.1f") + "%";
-                if (self.smoothedDriftPercentage < -5.0) { 
-                    driftColor = Graphics.COLOR_RED; 
-                } else if (self.smoothedDriftPercentage > 5.0) { 
-                    if (bgColor == Graphics.COLOR_WHITE) {
-                        driftColor = Graphics.COLOR_DK_GREEN;
-                    } else {
-                        driftColor = Graphics.COLOR_GREEN;
-                    }
+            if (isAnaerobic) {
+                // Sonderfall: Zu hohe Leistung
+                driftString = "HI PWR";
+                driftLabel = "> Aerob";
+                driftColor = Graphics.COLOR_ORANGE; 
+            } 
+            else if (isCalibrated) {
+                // Normaler Betrieb
+                driftString = currentDriftPercent.format("%.1f") + "%";
+                
+                // Färbung nach Wert
+                if (currentDriftPercent < -3.0) {
+                     // Negativ = Effizient/Erholung (oder Messfehler)
+                     // Wenn Hintergrund weiß, dunkelgrün, sonst hellgrün
+                     driftColor = (bgColor == Graphics.COLOR_WHITE) ? Graphics.COLOR_DK_GREEN : Graphics.COLOR_GREEN;
+                } else if (currentDriftPercent > 5.0) {
+                     // Positiv = Ermüdung
+                     driftColor = Graphics.COLOR_RED;
                 }
-            }
-            else if (self.elapsedTime >= BASELINE_START_TIME && self.elapsedTime <= BASELINE_END_TIME) {
-                driftString = "Base..."; 
-                driftLabel = "Baseline"; 
-            }
-            else if (self.elapsedTime > BASELINE_END_TIME && baselineSamples == 0) { // [cite: 105]
-                driftString = "N/A"; 
-                driftLabel = "No Base"; 
+            } 
+            else if (self.elapsedTime > CALIB_WARMUP_SEC) {
+                // Wir sammeln gerade
+                driftString = "Calib";
+                driftLabel = "S: " + validSamples; // Debug Info: Wieviele Samples haben wir?
             }
             
             var avgString = Lang.format("Ø $1$", [overallAverageRatio.format("%.2f")]); 
