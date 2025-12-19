@@ -1,0 +1,746 @@
+[ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc"; @line = 1; @symbol_importdef<0> = [Toybox,1,7,13]; @symbol_importdef<1> = [Lang,1,14,18]; ]
+import Toybox.Lang;
+[ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc"; @line = 2; @symbol_importdef<0> = [Toybox,2,7,13]; @symbol_importdef<1> = [Math,2,14,18]; ]
+import Toybox.Math;
+[ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc"; @line = 3; @symbol_importdef<0> = [Toybox,3,7,13]; @symbol_importdef<1> = [System,3,14,20]; ]
+import Toybox.System;
+[ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc"; @line = 5; @symbol_classdef = [DriftCalculator,5,6,21]; ]
+class DriftCalculator {
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc"; @line = 5; ]
+    <init> {
+    }
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc"; @line = 5; ]
+    static
+    <init> {
+    }
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc"; @line = 7; @position = 18; @symbol_constdef = [CALIB_WARMUP_SEC,7,18,34]; ]
+    private
+    const CALIB_WARMUP_SEC = 300;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc"; @line = 8; @position = 18; @symbol_constdef = [CALIB_DURATION_SEC,8,18,36]; ]
+    private
+    const CALIB_DURATION_SEC = 1200;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc"; @line = 9; @position = 18; @symbol_constdef = [MIN_CALIB_SAMPLES,9,18,35]; ]
+    private
+    const MIN_CALIB_SAMPLES = 300;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc"; @line = 12; @position = 15; @symbol_vardef = [isCalibrated,12,15,27]; @symbol_type<0> = [Boolean,12,31,38]; ]
+    public
+    var isCalibrated as Boolean = false;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc"; @line = 13; @position = 15; @symbol_vardef = [isAnaerobic,13,15,26]; @symbol_type<0> = [Boolean,13,30,37]; ]
+    public
+    var isAnaerobic as Boolean = false;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc"; @line = 14; @position = 15; @symbol_vardef = [currentDriftPercent,14,15,34]; @symbol_type<0> = [Float,14,38,43]; ]
+    public
+    var currentDriftPercent as Float = 0.0f;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc"; @line = 15; @position = 15; @symbol_vardef = [activeModel,15,15,26]; @symbol_type<0> = [String,15,30,36]; ]
+    public
+    var activeModel as String = "WAIT";
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc"; @line = 16; @position = 15; @symbol_vardef = [validSamples,16,15,27]; @symbol_type<0> = [Number,16,31,37]; ]
+    public
+    var validSamples as Number = 0;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc"; @line = 19; @position = 16; @symbol_vardef = [sumPower,19,16,24]; @symbol_type<0> = [Double,19,28,34]; ]
+    private
+    var sumPower as Double = 0.0d;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc"; @line = 20; @position = 16; @symbol_vardef = [sumHr,20,16,21]; @symbol_type<0> = [Double,20,25,31]; ]
+    private
+    var sumHr as Double = 0.0d;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc"; @line = 21; @position = 16; @symbol_vardef = [sumPowerHr,21,16,26]; @symbol_type<0> = [Double,21,30,36]; ]
+    private
+    var sumPowerHr as Double = 0.0d;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc"; @line = 22; @position = 16; @symbol_vardef = [sumPowerSq,22,16,26]; @symbol_type<0> = [Double,22,30,36]; ]
+    private
+    var sumPowerSq as Double = 0.0d;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc"; @line = 23; @position = 16; @symbol_vardef = [sumHrSq,23,16,23]; @symbol_type<0> = [Double,23,27,33]; ]
+    private
+    var sumHrSq as Double = 0.0d;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc"; @line = 25; @position = 16; @symbol_vardef = [sumNetRatio,25,16,27]; @symbol_type<0> = [Double,25,31,37]; ]
+    private
+    var sumNetRatio as Double = 0.0d;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc"; @line = 26; @position = 16; @symbol_vardef = [baselineNetRatio,26,16,32]; @symbol_type<0> = [Float,26,36,41]; ]
+    private
+    var baselineNetRatio as Float = 0.0f;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc"; @line = 28; @position = 16; @symbol_vardef = [slope_m,28,16,23]; @symbol_type<0> = [Float,28,27,32]; ]
+    private
+    var slope_m as Float = 0.0f;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc"; @line = 29; @position = 16; @symbol_vardef = [intercept_c,29,16,27]; @symbol_type<0> = [Float,29,31,36]; ]
+    private
+    var intercept_c as Float = 0.0f;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc"; @line = 32; @position = 16; @symbol_vardef = [userRestingHR,32,16,29]; @symbol_type<0> = [Number,32,33,39]; ]
+    private
+    var userRestingHR as Number = 60;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc"; @line = 33; @position = 16; @symbol_vardef = [userFTP,33,16,23]; @symbol_type<0> = [Number,33,27,33]; ]
+    private
+    var userFTP as Number = 250;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc"; @line = 35; @symbol_functiondef = [initialize,35,13,23]; @symbol_param<0> = [restingHR,35,24,33]; @symbol_param<0>_type<0> = [Number,35,37,43]; @symbol_param<1> = [ftp,35,45,48]; @symbol_param<1>_type<0> = [Number,35,52,58]; ]
+    function initialize(restingHR as Number, ftp as Number) as Void {
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_35_60_38_4_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc" 36 8 ]
+        %tmp.1 = lgetv %restingHR;
+        symbol [ restingHR %tmp.1 36 24 33 ];
+        symbol [ userRestingHR ? 36 8 21 ];
+        putv self :userRestingHR %tmp.1;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc" 37 8 ]
+        %tmp.2 = lgetv %ftp;
+        symbol [ ftp %tmp.2 37 18 21 ];
+        symbol [ userFTP ? 37 8 15 ];
+        putv self :userFTP %tmp.2;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_35_60_38_4_stop:
+    }
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc"; @line = 41; @symbol_functiondef = [process,41,13,20]; @symbol_param<0> = [elapsedTime,41,21,32]; @symbol_param<0>_type<0> = [Number,41,36,42]; @symbol_param<1> = [power,41,44,49]; @symbol_param<1>_type<0> = [Number,41,53,59]; @symbol_param<2> = [hr,41,61,63]; @symbol_param<2>_type<0> = [Number,41,67,73]; ]
+    function process(elapsedTime as Number, power as Number, hr as Number) as Void {
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_41_83_57_4_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc" 43 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_43_8_46_8_if_stmt:
+        %tmp.1 = lgetv %power;
+        symbol [ power %tmp.1 43 12 17 ];
+        symbol [ userFTP %tmp.3 43 21 28 ];
+        %tmp.3 = getv ? :userFTP;
+        %tmp.4 = 1.05;
+        %tmp.5 = mul %tmp.3 %tmp.4;
+        %tmp.6 = gt %tmp.1 %tmp.5;
+        bf %tmp.6 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_43_8_46_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_43_8_46_8_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_43_38_46_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc" 44 12 ]
+        %tmp.7 = true;
+        symbol [ isAnaerobic ? 44 12 23 ];
+        putv self :isAnaerobic %tmp.7;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc" 45 12 ]
+        ret ?;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_43_38_46_8_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_43_8_46_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_43_8_46_8_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc" 47 8 ]
+        %tmp.8 = false;
+        symbol [ isAnaerobic ? 47 8 19 ];
+        putv self :isAnaerobic %tmp.8;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc" 49 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_41_83_57_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_41_83_57_4_stop" ]
+        %isValidForAlg.1 = local;
+        symbol [ isValidForAlg %isValidForAlg.1 49 12 25 ];
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_49_29_49_47_begin:
+        %tmp.9 = lgetv %power;
+        symbol [ power %tmp.9 49 29 34 ];
+        %tmp.10 = 0;
+        %tmp.11 = gt %tmp.9 %tmp.10;
+        %tmp.12 = dup %tmp.11;
+        bf %tmp.12 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_49_42_49_47_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_49_42_49_47_true:
+        %tmp.13 = lgetv %hr;
+        symbol [ hr %tmp.13 49 42 44 ];
+        symbol [ userRestingHR %tmp.15 49 47 60 ];
+        %tmp.15 = getv ? :userRestingHR;
+        %tmp.16 = gt %tmp.13 %tmp.15;
+        %tmp.17 = and %tmp.11 %tmp.16;
+        push %tmp.17;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_49_42_49_47_end:
+        %tmp.18 = phi [%tmp.12 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_49_29_49_47_begin] [%tmp.17 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_49_42_49_47_true] [%tmp.18 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_49_42_49_47_end];
+        lputv %isValidForAlg.1 %tmp.18;
+        symbol [ isValidForAlg %isValidForAlg.1 49 12 25 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc" 51 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_51_8_56_8_if_stmt:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_51_12_51_29_begin:
+        symbol [ isCalibrated %tmp.20 51 13 25 ];
+        %tmp.20 = getv ? :isCalibrated;
+        %tmp.21 = not %tmp.20;
+        bf %tmp.21 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_51_8_56_8_if_false;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_51_29_51_29_true:
+        %tmp.22 = lgetv %isValidForAlg.1;
+        symbol [ isValidForAlg %tmp.22 51 29 42 ];
+        push %tmp.22;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_51_29_51_29_end:
+        %tmp.23 = phi [%tmp.21 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_51_12_51_29_begin] [%tmp.22 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_51_29_51_29_true] [%tmp.23 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_51_29_51_29_end];
+        bf %tmp.23 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_51_8_56_8_if_false;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_51_8_56_8_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_51_44_53_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc" 52 12 ]
+        %tmp.24 = self;
+        symbol [ handleCalibration %tmp.25 52 12 29 ];
+        %tmp.25 = getv function %tmp.24 :handleCalibration;
+        %tmp.26 = lgetv %elapsedTime;
+        symbol [ elapsedTime %tmp.26 52 30 41 ];
+        %tmp.27 = lgetv %power;
+        symbol [ power %tmp.27 52 43 48 ];
+        %tmp.28 = lgetv %hr;
+        symbol [ hr %tmp.28 52 50 52 ];
+        invoke %tmp.24 %tmp.25(%tmp.26, %tmp.27, %tmp.28);
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_51_44_53_8_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_51_8_56_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_51_8_56_8_if_false:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc" 54 13 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_54_13_56_8_if_stmt:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_54_17_54_33_begin:
+        symbol [ isCalibrated %tmp.30 54 17 29 ];
+        %tmp.30 = getv ? :isCalibrated;
+        bf %tmp.30 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_54_13_56_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_54_33_54_33_true:
+        %tmp.31 = lgetv %isValidForAlg.1;
+        symbol [ isValidForAlg %tmp.31 54 33 46 ];
+        push %tmp.31;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_54_33_54_33_end:
+        %tmp.32 = phi [%tmp.30 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_54_17_54_33_begin] [%tmp.31 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_54_33_54_33_true] [%tmp.32 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_54_33_54_33_end];
+        bf %tmp.32 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_54_13_56_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_54_13_56_8_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_54_48_56_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc" 55 12 ]
+        %tmp.33 = self;
+        symbol [ calculateDrift %tmp.34 55 12 26 ];
+        %tmp.34 = getv function %tmp.33 :calculateDrift;
+        %tmp.35 = lgetv %power;
+        symbol [ power %tmp.35 55 27 32 ];
+        %tmp.36 = lgetv %hr;
+        symbol [ hr %tmp.36 55 34 36 ];
+        invoke %tmp.33 %tmp.34(%tmp.35, %tmp.36);
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_54_48_56_8_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_54_13_56_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_54_13_56_8_if_end:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_51_8_56_8_if_end:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_41_83_57_4_stop:
+    }
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc"; @line = 59; @symbol_functiondef = [handleCalibration,59,21,38]; @symbol_param<0> = [elapsedTime,59,39,50]; @symbol_param<0>_type<0> = [Number,59,54,60]; @symbol_param<1> = [power,59,62,67]; @symbol_param<1>_type<0> = [Number,59,71,77]; @symbol_param<2> = [hr,59,79,81]; @symbol_param<2>_type<0> = [Number,59,85,91]; ]
+    private
+    function handleCalibration(elapsedTime as Number, power as Number, hr as Number) as Void {
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_59_101_81_4_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc" 60 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_60_8_80_8_if_stmt:
+        %tmp.1 = lgetv %elapsedTime;
+        symbol [ elapsedTime %tmp.1 60 12 23 ];
+        symbol [ CALIB_WARMUP_SEC %tmp.3 60 26 42 ];
+        %tmp.3 = getv ? :CALIB_WARMUP_SEC;
+        %tmp.4 = gt %tmp.1 %tmp.3;
+        bf %tmp.4 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_60_8_80_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_60_8_80_8_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_60_44_80_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc" 61 12 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_60_44_80_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_60_44_80_8_stop" ]
+        %p.1 = local;
+        symbol [ p %p.1 61 16 17 ];
+        %tmp.5 = lgetv %power;
+        symbol [ power %tmp.5 61 20 25 ];
+        symbol [ toDouble %tmp.6 61 26 34 ];
+        %tmp.6 = getv function %tmp.5 :toDouble;
+        %tmp.7 = invoke %tmp.5 %tmp.6();
+        lputv %p.1 %tmp.7;
+        symbol [ p %p.1 61 16 17 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc" 62 12 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_60_44_80_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_60_44_80_8_stop" ]
+        %h.2 = local;
+        symbol [ h %h.2 62 16 17 ];
+        %tmp.8 = lgetv %hr;
+        symbol [ hr %tmp.8 62 20 22 ];
+        symbol [ toDouble %tmp.9 62 23 31 ];
+        %tmp.9 = getv function %tmp.8 :toDouble;
+        %tmp.10 = invoke %tmp.8 %tmp.9();
+        lputv %h.2 %tmp.10;
+        symbol [ h %h.2 62 16 17 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc" 65 12 ]
+        symbol [ sumPower %tmp.11 65 12 20 ];
+        %tmp.11 = getv self :sumPower;
+        %tmp.12 = lgetv %p.1;
+        symbol [ p %tmp.12 65 24 25 ];
+        %tmp.13 = add %tmp.11 %tmp.12;
+        symbol [ sumPower ? 65 12 20 ];
+        putv self :sumPower dup %tmp.13;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc" 66 12 ]
+        symbol [ sumHr %tmp.14 66 12 17 ];
+        %tmp.14 = getv self :sumHr;
+        %tmp.15 = lgetv %h.2;
+        symbol [ h %tmp.15 66 21 22 ];
+        %tmp.16 = add %tmp.14 %tmp.15;
+        symbol [ sumHr ? 66 12 17 ];
+        putv self :sumHr dup %tmp.16;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc" 67 12 ]
+        symbol [ sumPowerHr %tmp.17 67 12 22 ];
+        %tmp.17 = getv self :sumPowerHr;
+        %tmp.18 = lgetv %p.1;
+        symbol [ p %tmp.18 67 27 28 ];
+        %tmp.19 = lgetv %h.2;
+        symbol [ h %tmp.19 67 31 32 ];
+        %tmp.20 = mul %tmp.18 %tmp.19;
+        %tmp.21 = add %tmp.17 %tmp.20;
+        symbol [ sumPowerHr ? 67 12 22 ];
+        putv self :sumPowerHr dup %tmp.21;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc" 68 12 ]
+        symbol [ sumPowerSq %tmp.22 68 12 22 ];
+        %tmp.22 = getv self :sumPowerSq;
+        %tmp.23 = lgetv %p.1;
+        symbol [ p %tmp.23 68 27 28 ];
+        %tmp.24 = lgetv %p.1;
+        symbol [ p %tmp.24 68 31 32 ];
+        %tmp.25 = mul %tmp.23 %tmp.24;
+        %tmp.26 = add %tmp.22 %tmp.25;
+        symbol [ sumPowerSq ? 68 12 22 ];
+        putv self :sumPowerSq dup %tmp.26;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc" 69 12 ]
+        symbol [ sumHrSq %tmp.27 69 12 19 ];
+        %tmp.27 = getv self :sumHrSq;
+        %tmp.28 = lgetv %h.2;
+        symbol [ h %tmp.28 69 24 25 ];
+        %tmp.29 = lgetv %h.2;
+        symbol [ h %tmp.29 69 28 29 ];
+        %tmp.30 = mul %tmp.28 %tmp.29;
+        %tmp.31 = add %tmp.27 %tmp.30;
+        symbol [ sumHrSq ? 69 12 19 ];
+        putv self :sumHrSq dup %tmp.31;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc" 72 12 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_60_44_80_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_60_44_80_8_stop" ]
+        %netHr.3 = local;
+        symbol [ netHr %netHr.3 72 16 21 ];
+        %tmp.32 = lgetv %h.2;
+        symbol [ h %tmp.32 72 25 26 ];
+        symbol [ userRestingHR %tmp.34 72 29 42 ];
+        %tmp.34 = getv ? :userRestingHR;
+        %tmp.35 = sub %tmp.32 %tmp.34;
+        lputv %netHr.3 %tmp.35;
+        symbol [ netHr %netHr.3 72 16 21 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc" 73 12 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_73_12_73_40_if_stmt:
+        %tmp.36 = lgetv %netHr.3;
+        symbol [ netHr %tmp.36 73 16 21 ];
+        %tmp.37 = 5;
+        %tmp.38 = lt %tmp.36 %tmp.37;
+        bf %tmp.38 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_73_12_73_40_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_73_12_73_40_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_73_27_73_40_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc" 73 29 ]
+        %tmp.39 = 5;
+        lputv %netHr.3 %tmp.39;
+        symbol [ netHr %netHr.3 73 29 34 ];
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_73_27_73_40_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_73_12_73_40_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_73_12_73_40_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc" 74 12 ]
+        symbol [ sumNetRatio %tmp.40 74 12 23 ];
+        %tmp.40 = getv self :sumNetRatio;
+        %tmp.41 = lgetv %p.1;
+        symbol [ p %tmp.41 74 28 29 ];
+        %tmp.42 = lgetv %netHr.3;
+        symbol [ netHr %tmp.42 74 32 37 ];
+        %tmp.43 = div %tmp.41 %tmp.42;
+        %tmp.44 = add %tmp.40 %tmp.43;
+        symbol [ sumNetRatio ? 74 12 23 ];
+        putv self :sumNetRatio dup %tmp.44;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc" 75 12 ]
+        symbol [ validSamples %tmp.47 75 12 24 ];
+        %tmp.47 = getv ? :validSamples;
+        %tmp.48 = add %tmp.47 1;
+        symbol [ validSamples ? 75 12 24 ];
+        putv self :validSamples dup %tmp.48;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc" 77 12 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_77_12_79_12_if_stmt:
+        %tmp.49 = lgetv %elapsedTime;
+        symbol [ elapsedTime %tmp.49 77 16 27 ];
+        symbol [ CALIB_DURATION_SEC %tmp.51 77 31 49 ];
+        %tmp.51 = getv ? :CALIB_DURATION_SEC;
+        %tmp.52 = gte %tmp.49 %tmp.51;
+        bf %tmp.52 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_77_12_79_12_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_77_12_79_12_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_77_51_79_12_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc" 78 16 ]
+        %tmp.53 = self;
+        symbol [ finalizeCalibration %tmp.54 78 16 35 ];
+        %tmp.54 = getv function %tmp.53 :finalizeCalibration;
+        invoke %tmp.53 %tmp.54();
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_77_51_79_12_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_77_12_79_12_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_77_12_79_12_if_end:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_60_44_80_8_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_60_8_80_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_60_8_80_8_if_end:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_59_101_81_4_stop:
+    }
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc"; @line = 83; @symbol_functiondef = [finalizeCalibration,83,21,40]; ]
+    private
+    function finalizeCalibration() as Void {
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_83_51_115_4_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc" 84 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_84_8_91_8_if_stmt:
+        symbol [ validSamples %tmp.2 84 12 24 ];
+        %tmp.2 = getv ? :validSamples;
+        symbol [ MIN_CALIB_SAMPLES %tmp.4 84 27 44 ];
+        %tmp.4 = getv ? :MIN_CALIB_SAMPLES;
+        %tmp.5 = lt %tmp.2 %tmp.4;
+        bf %tmp.5 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_84_8_91_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_84_8_91_8_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_84_46_91_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc" 85 12 ]
+        %tmp.6 = "FBK";
+        symbol [ activeModel ? 85 12 23 ];
+        putv self :activeModel %tmp.6;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc" 86 12 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_86_12_89_12_if_stmt:
+        symbol [ validSamples %tmp.8 86 16 28 ];
+        %tmp.8 = getv ? :validSamples;
+        %tmp.9 = 0;
+        %tmp.10 = gt %tmp.8 %tmp.9;
+        bf %tmp.10 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_86_12_89_12_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_86_12_89_12_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_86_34_89_12_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc" 87 16 ]
+        symbol [ sumNetRatio %tmp.12 87 36 47 ];
+        %tmp.12 = getv ? :sumNetRatio;
+        symbol [ validSamples %tmp.14 87 50 62 ];
+        %tmp.14 = getv ? :validSamples;
+        %tmp.15 = div %tmp.12 %tmp.14;
+        symbol [ toFloat %tmp.16 87 64 71 ];
+        %tmp.16 = getv function %tmp.15 :toFloat;
+        %tmp.17 = invoke %tmp.15 %tmp.16();
+        symbol [ baselineNetRatio ? 87 16 32 ];
+        putv self :baselineNetRatio %tmp.17;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc" 88 16 ]
+        %tmp.18 = true;
+        symbol [ isCalibrated ? 88 16 28 ];
+        putv self :isCalibrated %tmp.18;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_86_34_89_12_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_86_12_89_12_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_86_12_89_12_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc" 90 12 ]
+        ret ?;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_84_46_91_8_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_84_8_91_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_84_8_91_8_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc" 93 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_83_51_115_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_83_51_115_4_stop" ]
+        %n.1 = local;
+        symbol [ n %n.1 93 12 13 ];
+        symbol [ validSamples %tmp.20 93 16 28 ];
+        %tmp.20 = getv ? :validSamples;
+        symbol [ toDouble %tmp.21 93 29 37 ];
+        %tmp.21 = getv function %tmp.20 :toDouble;
+        %tmp.22 = invoke %tmp.20 %tmp.21();
+        lputv %n.1 %tmp.22;
+        symbol [ n %n.1 93 12 13 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc" 94 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_83_51_115_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_83_51_115_4_stop" ]
+        %denominator.2 = local;
+        symbol [ denominator %denominator.2 94 12 23 ];
+        %tmp.23 = lgetv %n.1;
+        symbol [ n %tmp.23 94 27 28 ];
+        symbol [ sumPowerSq %tmp.25 94 31 41 ];
+        %tmp.25 = getv ? :sumPowerSq;
+        %tmp.26 = mul %tmp.23 %tmp.25;
+        symbol [ sumPower %tmp.28 94 46 54 ];
+        %tmp.28 = getv ? :sumPower;
+        symbol [ sumPower %tmp.30 94 57 65 ];
+        %tmp.30 = getv ? :sumPower;
+        %tmp.31 = mul %tmp.28 %tmp.30;
+        %tmp.32 = sub %tmp.26 %tmp.31;
+        lputv %denominator.2 %tmp.32;
+        symbol [ denominator %denominator.2 94 12 23 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc" 95 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_83_51_115_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_83_51_115_4_stop" ]
+        %numerator.3 = local;
+        symbol [ numerator %numerator.3 95 12 21 ];
+        %tmp.33 = lgetv %n.1;
+        symbol [ n %tmp.33 95 25 26 ];
+        symbol [ sumPowerHr %tmp.35 95 29 39 ];
+        %tmp.35 = getv ? :sumPowerHr;
+        %tmp.36 = mul %tmp.33 %tmp.35;
+        symbol [ sumPower %tmp.38 95 44 52 ];
+        %tmp.38 = getv ? :sumPower;
+        symbol [ sumHr %tmp.40 95 55 60 ];
+        %tmp.40 = getv ? :sumHr;
+        %tmp.41 = mul %tmp.38 %tmp.40;
+        %tmp.42 = sub %tmp.36 %tmp.41;
+        lputv %numerator.3 %tmp.42;
+        symbol [ numerator %numerator.3 95 12 21 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc" 98 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_83_51_115_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_83_51_115_4_stop" ]
+        %y_denom.4 = local;
+        symbol [ y_denom %y_denom.4 98 12 19 ];
+        %tmp.43 = lgetv %n.1;
+        symbol [ n %tmp.43 98 23 24 ];
+        symbol [ sumHrSq %tmp.45 98 27 34 ];
+        %tmp.45 = getv ? :sumHrSq;
+        %tmp.46 = mul %tmp.43 %tmp.45;
+        symbol [ sumHr %tmp.48 98 39 44 ];
+        %tmp.48 = getv ? :sumHr;
+        symbol [ sumHr %tmp.50 98 47 52 ];
+        %tmp.50 = getv ? :sumHr;
+        %tmp.51 = mul %tmp.48 %tmp.50;
+        %tmp.52 = sub %tmp.46 %tmp.51;
+        lputv %y_denom.4 %tmp.52;
+        symbol [ y_denom %y_denom.4 98 12 19 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc" 99 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_83_51_115_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_83_51_115_4_stop" ]
+        %r_sq.5 = local;
+        symbol [ r_sq %r_sq.5 99 12 16 ];
+        %tmp.53 = 0.0;
+        lputv %r_sq.5 %tmp.53;
+        symbol [ r_sq %r_sq.5 99 12 16 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc" 100 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_100_8_103_8_if_stmt:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_100_12_100_41_begin:
+        %tmp.54 = lgetv %denominator.2;
+        symbol [ denominator %tmp.54 100 12 23 ];
+        %tmp.55 = 0;
+        %tmp.56 = gt %tmp.54 %tmp.55;
+        bf %tmp.56 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_100_8_103_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_100_31_100_41_true:
+        %tmp.57 = lgetv %y_denom.4;
+        symbol [ y_denom %tmp.57 100 31 38 ];
+        %tmp.58 = 0;
+        %tmp.59 = gt %tmp.57 %tmp.58;
+        push %tmp.59;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_100_31_100_41_end:
+        %tmp.60 = phi [%tmp.56 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_100_12_100_41_begin] [%tmp.59 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_100_31_100_41_true] [%tmp.60 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_100_31_100_41_end];
+        bf %tmp.60 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_100_8_103_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_100_8_103_8_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_100_44_103_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc" 101 13 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_100_44_103_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_100_44_103_8_stop" ]
+        %r.6 = local;
+        symbol [ r %r.6 101 17 18 ];
+        %tmp.61 = lgetv %numerator.3;
+        symbol [ numerator %tmp.61 101 21 30 ];
+        symbol [ Math %tmp.62 101 33 37 ];
+        %tmp.62 = getm $.Toybox.Math;
+        symbol [ sqrt %tmp.63 101 38 42 ];
+        %tmp.63 = getv function %tmp.62 :sqrt;
+        %tmp.64 = lgetv %denominator.2;
+        symbol [ denominator %tmp.64 101 43 54 ];
+        %tmp.65 = lgetv %y_denom.4;
+        symbol [ y_denom %tmp.65 101 57 64 ];
+        %tmp.66 = mul %tmp.64 %tmp.65;
+        %tmp.67 = invoke %tmp.62 %tmp.63(%tmp.66);
+        %tmp.68 = div %tmp.61 %tmp.67;
+        lputv %r.6 %tmp.68;
+        symbol [ r %r.6 101 17 18 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc" 102 13 ]
+        %tmp.69 = lgetv %r.6;
+        symbol [ r %tmp.69 102 20 21 ];
+        %tmp.70 = lgetv %r.6;
+        symbol [ r %tmp.70 102 24 25 ];
+        %tmp.71 = mul %tmp.69 %tmp.70;
+        lputv %r_sq.5 %tmp.71;
+        symbol [ r_sq %r_sq.5 102 13 17 ];
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_100_44_103_8_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_100_8_103_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_100_8_103_8_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc" 105 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_105_8_112_8_if_stmt:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_105_12_105_40_begin:
+        %tmp.72 = lgetv %r_sq.5;
+        symbol [ r_sq %tmp.72 105 12 16 ];
+        %tmp.73 = 0.4;
+        %tmp.74 = gt %tmp.72 %tmp.73;
+        bf %tmp.74 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_105_8_112_8_if_else_false;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_105_26_105_40_true:
+        %tmp.75 = lgetv %denominator.2;
+        symbol [ denominator %tmp.75 105 26 37 ];
+        %tmp.76 = 5000;
+        %tmp.77 = gt %tmp.75 %tmp.76;
+        push %tmp.77;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_105_26_105_40_end:
+        %tmp.78 = phi [%tmp.74 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_105_12_105_40_begin] [%tmp.77 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_105_26_105_40_true] [%tmp.78 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_105_26_105_40_end];
+        bf %tmp.78 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_105_8_112_8_if_else_false;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_105_8_112_8_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_105_46_109_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc" 106 12 ]
+        %tmp.79 = "REG";
+        symbol [ activeModel ? 106 12 23 ];
+        putv self :activeModel %tmp.79;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc" 107 12 ]
+        %tmp.80 = lgetv %numerator.3;
+        symbol [ numerator %tmp.80 107 23 32 ];
+        %tmp.81 = lgetv %denominator.2;
+        symbol [ denominator %tmp.81 107 35 46 ];
+        %tmp.82 = div %tmp.80 %tmp.81;
+        symbol [ toFloat %tmp.83 107 48 55 ];
+        %tmp.83 = getv function %tmp.82 :toFloat;
+        %tmp.84 = invoke %tmp.82 %tmp.83();
+        symbol [ slope_m ? 107 12 19 ];
+        putv self :slope_m %tmp.84;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc" 108 12 ]
+        symbol [ sumHr %tmp.86 108 28 33 ];
+        %tmp.86 = getv ? :sumHr;
+        symbol [ slope_m %tmp.88 108 37 44 ];
+        %tmp.88 = getv ? :slope_m;
+        symbol [ sumPower %tmp.90 108 47 55 ];
+        %tmp.90 = getv ? :sumPower;
+        %tmp.91 = mul %tmp.88 %tmp.90;
+        %tmp.92 = sub %tmp.86 %tmp.91;
+        %tmp.93 = lgetv %n.1;
+        symbol [ n %tmp.93 108 60 61 ];
+        %tmp.94 = div %tmp.92 %tmp.93;
+        symbol [ toFloat %tmp.95 108 63 70 ];
+        %tmp.95 = getv function %tmp.94 :toFloat;
+        %tmp.96 = invoke %tmp.94 %tmp.95();
+        symbol [ intercept_c ? 108 12 23 ];
+        putv self :intercept_c %tmp.96;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_105_46_109_8_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_105_8_112_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_105_8_112_8_if_else_false:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_109_15_112_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc" 110 12 ]
+        %tmp.97 = "FBK";
+        symbol [ activeModel ? 110 12 23 ];
+        putv self :activeModel %tmp.97;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc" 111 12 ]
+        symbol [ sumNetRatio %tmp.99 111 32 43 ];
+        %tmp.99 = getv ? :sumNetRatio;
+        %tmp.100 = lgetv %n.1;
+        symbol [ n %tmp.100 111 46 47 ];
+        %tmp.101 = div %tmp.99 %tmp.100;
+        symbol [ toFloat %tmp.102 111 49 56 ];
+        %tmp.102 = getv function %tmp.101 :toFloat;
+        %tmp.103 = invoke %tmp.101 %tmp.102();
+        symbol [ baselineNetRatio ? 111 12 28 ];
+        putv self :baselineNetRatio %tmp.103;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_109_15_112_8_stop:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_105_8_112_8_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc" 113 8 ]
+        %tmp.104 = true;
+        symbol [ isCalibrated ? 113 8 20 ];
+        putv self :isCalibrated %tmp.104;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc" 114 8 ]
+        symbol [ System %tmp.105 114 8 14 ];
+        %tmp.105 = getm $.Toybox.System;
+        symbol [ println %tmp.106 114 15 22 ];
+        %tmp.106 = getv function %tmp.105 :println;
+        %tmp.107 = "Calib Done: ";
+        symbol [ activeModel %tmp.109 114 40 51 ];
+        %tmp.109 = getv ? :activeModel;
+        %tmp.110 = add %tmp.107 %tmp.109;
+        invoke %tmp.105 %tmp.106(%tmp.110);
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_83_51_115_4_stop:
+    }
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc"; @line = 117; @symbol_functiondef = [calculateDrift,117,21,35]; @symbol_param<0> = [power,117,36,41]; @symbol_param<0>_type<0> = [Number,117,45,51]; @symbol_param<1> = [hr,117,53,55]; @symbol_param<1>_type<0> = [Number,117,59,65]; ]
+    private
+    function calculateDrift(power as Number, hr as Number) as Void {
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_117_75_137_4_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc" 118 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_117_75_137_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_117_75_137_4_stop" ]
+        %expectedHr.1 = local;
+        symbol [ expectedHr %expectedHr.1 118 12 22 ];
+        %tmp.1 = 0.0f;
+        lputv %expectedHr.1 %tmp.1;
+        symbol [ expectedHr %expectedHr.1 118 12 22 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc" 120 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_120_8_124_8_if_stmt:
+        symbol [ activeModel %tmp.3 120 12 23 ];
+        %tmp.3 = getv ? :activeModel;
+        symbol [ equals %tmp.4 120 24 30 ];
+        %tmp.4 = getv function %tmp.3 :equals;
+        %tmp.5 = "REG";
+        %tmp.6 = invoke %tmp.3 %tmp.4(%tmp.5);
+        bf %tmp.6 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_120_8_124_8_if_false;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_120_8_124_8_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_120_39_122_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc" 121 12 ]
+        symbol [ slope_m %tmp.8 121 26 33 ];
+        %tmp.8 = getv ? :slope_m;
+        %tmp.9 = lgetv %power;
+        symbol [ power %tmp.9 121 36 41 ];
+        %tmp.10 = mul %tmp.8 %tmp.9;
+        symbol [ intercept_c %tmp.12 121 45 56 ];
+        %tmp.12 = getv ? :intercept_c;
+        %tmp.13 = add %tmp.10 %tmp.12;
+        lputv %expectedHr.1 %tmp.13;
+        symbol [ expectedHr %expectedHr.1 121 12 22 ];
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_120_39_122_8_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_120_8_124_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_120_8_124_8_if_false:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc" 122 15 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_122_15_124_8_if_stmt:
+        symbol [ baselineNetRatio %tmp.15 122 19 35 ];
+        %tmp.15 = getv ? :baselineNetRatio;
+        %tmp.16 = 0;
+        %tmp.17 = gt %tmp.15 %tmp.16;
+        bf %tmp.17 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_122_15_124_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_122_15_124_8_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_122_41_124_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc" 123 12 ]
+        %tmp.18 = lgetv %power;
+        symbol [ power %tmp.18 123 26 31 ];
+        symbol [ toFloat %tmp.19 123 32 39 ];
+        %tmp.19 = getv function %tmp.18 :toFloat;
+        %tmp.20 = invoke %tmp.18 %tmp.19();
+        symbol [ baselineNetRatio %tmp.22 123 44 60 ];
+        %tmp.22 = getv ? :baselineNetRatio;
+        %tmp.23 = div %tmp.20 %tmp.22;
+        symbol [ userRestingHR %tmp.25 123 64 77 ];
+        %tmp.25 = getv ? :userRestingHR;
+        %tmp.26 = add %tmp.23 %tmp.25;
+        lputv %expectedHr.1 %tmp.26;
+        symbol [ expectedHr %expectedHr.1 123 12 22 ];
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_122_41_124_8_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_122_15_124_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_122_15_124_8_if_end:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_120_8_124_8_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc" 126 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_126_8_136_8_if_stmt:
+        %tmp.27 = lgetv %expectedHr.1;
+        symbol [ expectedHr %tmp.27 126 12 22 ];
+        %tmp.28 = 10;
+        %tmp.29 = gt %tmp.27 %tmp.28;
+        bf %tmp.29 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_126_8_136_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_126_8_136_8_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_126_29_136_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc" 127 12 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_126_29_136_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_126_29_136_8_stop" ]
+        %rawDriftVals.2 = local;
+        symbol [ rawDriftVals %rawDriftVals.2 127 16 28 ];
+        %tmp.30 = lgetv %hr;
+        symbol [ hr %tmp.30 127 31 33 ];
+        %tmp.31 = lgetv %expectedHr.1;
+        symbol [ expectedHr %tmp.31 127 36 46 ];
+        %tmp.32 = sub %tmp.30 %tmp.31;
+        lputv %rawDriftVals.2 %tmp.32;
+        symbol [ rawDriftVals %rawDriftVals.2 127 16 28 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc" 128 12 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_126_29_136_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_126_29_136_8_stop" ]
+        %rawDriftPct.3 = local;
+        symbol [ rawDriftPct %rawDriftPct.3 128 16 27 ];
+        %tmp.33 = lgetv %rawDriftVals.2;
+        symbol [ rawDriftVals %tmp.33 128 31 43 ];
+        %tmp.34 = lgetv %expectedHr.1;
+        symbol [ expectedHr %tmp.34 128 46 56 ];
+        %tmp.35 = div %tmp.33 %tmp.34;
+        %tmp.36 = 100.0;
+        %tmp.37 = mul %tmp.35 %tmp.36;
+        lputv %rawDriftPct.3 %tmp.37;
+        symbol [ rawDriftPct %rawDriftPct.3 128 16 27 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc" 131 12 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_131_12_135_12_if_stmt:
+        symbol [ currentDriftPercent %tmp.39 131 16 35 ];
+        %tmp.39 = getv ? :currentDriftPercent;
+        %tmp.40 = 0.0f;
+        %tmp.41 = eq %tmp.39 %tmp.40;
+        bf %tmp.41 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_131_12_135_12_if_else_false;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_131_12_135_12_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_131_45_133_12_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc" 132 16 ]
+        %tmp.42 = lgetv %rawDriftPct.3;
+        symbol [ rawDriftPct %tmp.42 132 38 49 ];
+        symbol [ toFloat %tmp.43 132 50 57 ];
+        %tmp.43 = getv function %tmp.42 :toFloat;
+        %tmp.44 = invoke %tmp.42 %tmp.43();
+        symbol [ currentDriftPercent ? 132 16 35 ];
+        putv self :currentDriftPercent %tmp.44;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_131_45_133_12_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_131_12_135_12_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_131_12_135_12_if_else_false:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_133_19_135_12_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc" 134 16 ]
+        symbol [ currentDriftPercent %tmp.46 134 39 58 ];
+        %tmp.46 = getv ? :currentDriftPercent;
+        %tmp.47 = 0.95;
+        %tmp.48 = mul %tmp.46 %tmp.47;
+        %tmp.49 = lgetv %rawDriftPct.3;
+        symbol [ rawDriftPct %tmp.49 134 70 81 ];
+        %tmp.50 = 0.05;
+        %tmp.51 = mul %tmp.49 %tmp.50;
+        %tmp.52 = add %tmp.48 %tmp.51;
+        symbol [ currentDriftPercent ? 134 16 35 ];
+        putv self :currentDriftPercent %tmp.52;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_133_19_135_12_stop:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_131_12_135_12_if_end:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_126_29_136_8_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_126_8_136_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_126_8_136_8_if_end:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_DriftCalculator_mc_117_75_137_4_stop:
+    }
+}
+[ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/DriftCalculator.mc"; @line = 1; ]
+<init> {
+}
