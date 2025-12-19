@@ -32,6 +32,10 @@ class DriftCalculator {
     private var userRestingHR as Number = 60;
     private var userFTP as Number = 250;
 
+    // Ein Puffer für die letzten 30 Sekunden Drift-Werte
+    private var driftBuffer as Array<Float> = [];
+    private const DRIFT_SMOOTHING_WINDOW = 30;
+
     function initialize(restingHR as Number, ftp as Number) {
         userRestingHR = restingHR;
         userFTP = ftp;
@@ -123,16 +127,26 @@ class DriftCalculator {
             expectedHr = (power.toFloat() / baselineNetRatio) + userRestingHR;
         }
 
-        if (expectedHr > 10) {
+if (expectedHr > 10) {
             var rawDriftVals = hr - expectedHr;
             var rawDriftPct = (rawDriftVals / expectedHr) * 100.0;
 
-            // Exponential Moving Average Glättung
-            if (currentDriftPercent == 0.0f) { 
-                currentDriftPercent = rawDriftPct.toFloat();
-            } else { 
-                currentDriftPercent = (currentDriftPercent * 0.95) + (rawDriftPct * 0.05);
+            // NEUE GLÄTTUNG: Rolling Average
+            driftBuffer.add(rawDriftPct);
+            
+            // Puffergröße begrenzen (FIFO)
+            if (driftBuffer.size() > DRIFT_SMOOTHING_WINDOW) {
+                driftBuffer = driftBuffer.slice(1, null);
             }
+
+            // Durchschnitt des Puffers berechnen
+            var sum = 0.0;
+            for (var i = 0; i < driftBuffer.size(); i++) {
+                sum += driftBuffer[i];
+            }
+            
+            // Das ist der Wert, der angezeigt wird (extrem stabil)
+            currentDriftPercent = sum / driftBuffer.size(); 
         }
     }
 }
