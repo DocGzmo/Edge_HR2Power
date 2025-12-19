@@ -11,7 +11,7 @@ class MyDataField extends WatchUi.DataField {
     // --- Module ---
     private var driftCalc as DriftCalculator;
     private var reactivityManager as ReactivityManager;
-    private var kineticsAnalyzer as HrKineticsAnalyzer; // NEU: Der Rechner
+    private var kineticsAnalyzer as HrKineticsAnalyzer;
     private var painter as GraphPainter;
     
     // --- Datenhaltung ---
@@ -28,8 +28,19 @@ class MyDataField extends WatchUi.DataField {
     private var sampleCount as Number = 0;
     private var elapsedTime as Number = 0;
 
+    // --- Member Variablen für Layout ---
+    hidden var totalScreenWidth as Number = 0;
+    hidden var totalScreenHeight as Number = 0;
+
+    // --- Layout Konstanten ---
+    enum {
+        LAYOUT_LARGE,  // Grosses Feld (Graph + Details)
+        LAYOUT_MEDIUM, // Breites Feld (Details, kein Graph)
+        LAYOUT_SMALL   // Kleines Feld (Nur Wert + Status-Balken)
+    }
+
     // --- FIT Felder ---
-hidden var fitGraphField as FitContributor.Field?;
+    hidden var fitGraphField as FitContributor.Field?;
     hidden var fitAvgField as FitContributor.Field?;
     hidden var fitDriftField as FitContributor.Field?;
     hidden var fitReactivityField as FitContributor.Field?; 
@@ -51,7 +62,7 @@ hidden var fitGraphField as FitContributor.Field?;
         }
 
         // 2. Module initialisieren
-driftCalc = new DriftCalculator(rhr, ftp);
+        driftCalc = new DriftCalculator(rhr, ftp);
         reactivityManager = new ReactivityManager();
         kineticsAnalyzer = new HrKineticsAnalyzer();
         painter = new GraphPainter();
@@ -61,6 +72,15 @@ driftCalc = new DriftCalculator(rhr, ftp);
         fitAvgField = createField("watt_hr_avg", 1, FitContributor.DATA_TYPE_FLOAT, {:mesgType=>FitContributor.MESG_TYPE_SESSION, :units=>"W/HR"});
         fitDriftField = createField("hr_pwr_drift", 2, FitContributor.DATA_TYPE_FLOAT, {:mesgType=>FitContributor.MESG_TYPE_SESSION, :units=>"%"});
         fitReactivityField = createField("reactivity_score", 3, FitContributor.DATA_TYPE_FLOAT, {:mesgType=>FitContributor.MESG_TYPE_SESSION, :units=>"%"});
+    }
+
+    // --- Layout Detection Initialisierung ---
+    function onLayout(dc as Dc) as Void {
+        var settings = System.getDeviceSettings();
+        if (settings != null) {
+            self.totalScreenWidth = settings.screenWidth;
+            self.totalScreenHeight = settings.screenHeight;
+        }
     }
 
     function compute(info as Activity.Info) as Void {
@@ -150,56 +170,158 @@ driftCalc = new DriftCalculator(rhr, ftp);
         }
     }
 
-    function onUpdate(dc as Dc) as Void {
+    // --- ZEICHNEN ---
+    public function onUpdate(dc as Dc) as Void {
+        // 1. Sicherheit: Dimensionen prüfen
+        if (self.totalScreenWidth == 0) { onLayout(dc); }
+        
         var w = dc.getWidth();
         var h = dc.getHeight();
+
+        // 2. Farben bestimmen
         var bgColor = getBackgroundColor();
         var isDarkMode = (bgColor == Graphics.COLOR_BLACK);
         var fgColor = isDarkMode ? Graphics.COLOR_WHITE : Graphics.COLOR_BLACK;
 
+        // Screen clearen
         dc.setColor(Graphics.COLOR_TRANSPARENT, bgColor);
         dc.clear();
-        dc.setColor(fgColor, Graphics.COLOR_TRANSPARENT);
-
-        // Layout Logik vereinfacht (Beispiel für Large Layout)
-        // Du kannst hier deine alten If/Else Layout Checks wieder einfügen
-        // Ich zeige hier nur den "Happy Path" für Übersichtlichkeit:
         
-        var isLarge = (h > 100); // Sehr vereinfachte Annahme
+        // 3. Layout Typ bestimmen
+        var layoutType = determineLayoutType(w, h);
 
-        if (isLarge) {
-            // 1. Hauptwert
-            dc.drawText(5, 5, Graphics.FONT_NUMBER_MEDIUM, currentRatio.format("%.2f"), Graphics.TEXT_JUSTIFY_LEFT);
-            dc.drawText(5, 45, Graphics.FONT_XTINY, "Watt / HR (15s)", Graphics.TEXT_JUSTIFY_LEFT);
+        // 4. Alle Daten vorbereiten (Zentrale Datenbeschaffung)
+        var ratioStr = currentRatio.format("%.2f");
+        var avgStr = "Ø " + overallAvgRatio.format("%.2f");
+        
+        // A) Drift Info holen (Text + Farbe)
+        var driftInfo = getDriftDisplayInfo(fgColor, isDarkMode); 
+        
+        // B) Reactivity Status holen (Text + Farbe) - DAS NEUE FEATURE
+        var statusInfo = reactivityManager.getUserStatus();
+        
+        // 5. Zeichnen basierend auf Layout
+        dc.setColor(fgColor, Graphics.COLOR_TRANSPARENT); // Reset
 
-            // 2. Drift String bauen
-            var dStr = "---";
-            var dCol = fgColor;
+        if (layoutType == LAYOUT_LARGE) {
+            // === GROSS: Alles inkl. Graph ===
+            drawMainValues(dc, w, ratioStr, avgStr, driftInfo, statusInfo);
             
-            if (driftCalc.isAnaerobic) {
-                dStr = "HI PWR"; dCol = Graphics.COLOR_ORANGE;
-            } else if (driftCalc.isCalibrated) {
-                dStr = driftCalc.currentDriftPercent.format("%.1f") + "%";
-                if (driftCalc.currentDriftPercent < -3) { dCol = Graphics.COLOR_GREEN; }
-                else if (driftCalc.currentDriftPercent > 5) { dCol = Graphics.COLOR_RED; }
-            } else if (elapsedTime > 300) {
-                dStr = "Calib";
-            }
-
-            // 3. Stats anzeigen
-            var xRight = w - 5;
-            dc.setColor(dCol, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(xRight, 10, Graphics.FONT_MEDIUM, dStr, Graphics.TEXT_JUSTIFY_RIGHT);
-            
-            dc.setColor(fgColor, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(w/2+10, 10, Graphics.FONT_MEDIUM, "Ø " + overallAvgRatio.format("%.2f"), Graphics.TEXT_JUSTIFY_LEFT);
-
-            // 4. Graph Malen (Delegiert an Painter!)
+            // Graph zeichnen (Unten angedockt)
             painter.draw(dc, graphHistory, 0, h - 55, w, 40, isDarkMode);
-        } 
-        else {
-            // Kleines Layout
-            dc.drawText(w/2, h/2 - 20, Graphics.FONT_NUMBER_MEDIUM, currentRatio.format("%.2f"), Graphics.TEXT_JUSTIFY_CENTER);
+
+        } else if (layoutType == LAYOUT_MEDIUM) {
+            // === MITTEL: Alles OHNE Graph ===
+            // Wir nutzen die gleiche Funktion, der Graph fehlt einfach
+            drawMainValues(dc, w, ratioStr, avgStr, driftInfo, statusInfo);
+
+        } else {
+            // === KLEIN: Nur Hauptwert + Status Balken ===
+            drawSmallLayout(dc, w, h, ratioStr, statusInfo);
         }
+    }
+
+    // --- HILFSFUNKTIONEN ---
+
+    // Bestimmt das Layout basierend auf der relativen Größe
+    private function determineLayoutType(w as Number, h as Number) as Number {
+        var widthRatio = (self.totalScreenWidth > 0) ? w.toFloat() / self.totalScreenWidth : 0.0;
+        var heightRatio = (self.totalScreenHeight > 0) ? h.toFloat() / self.totalScreenHeight : 0.0;
+
+        // Logik: 
+        // Large = Breit (>50%) UND Hoch (>30%) -> Platz für Graph
+        if (widthRatio > 0.50 && heightRatio > 0.30) {
+            return LAYOUT_LARGE;
+        } 
+        // Medium = Breit (>80%) aber flach -> Platz für Text Details
+        else if (widthRatio > 0.80) {
+            return LAYOUT_MEDIUM;
+        } 
+        // Small = Alles andere
+        else {
+            return LAYOUT_SMALL;
+        }
+    }
+
+    // Zeichnet die Textelemente für Groß und Mittel (Kompromiss-Lösung)
+    private function drawMainValues(dc as Dc, w as Number, ratioStr as String, avgStr as String, driftInfo as Dictionary, statusInfo as Dictionary) as Void {
+        
+        // 1. Hauptwert (Links oben) - Der wichtigste Wert
+        dc.setColor(getBackgroundColor() == Graphics.COLOR_WHITE ? Graphics.COLOR_BLACK : Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(5, 5, Graphics.FONT_NUMBER_MEDIUM, ratioStr, Graphics.TEXT_JUSTIFY_LEFT); 
+        dc.drawText(5, 45, Graphics.FONT_XTINY, "W/HR (15s)", Graphics.TEXT_JUSTIFY_LEFT); 
+
+        // 2. DASHBOARD (Rechte Seite)
+        var xRight = w - 5;
+        
+        // A) Reactivity Status (Der "Eyecatcher" oben rechts)
+        var statusText = statusInfo["state"]; // "FRESH", "TIRED"
+        var statusColor = statusInfo["color"];
+        
+        // Kleiner farbiger Indikator (Rechteck) neben dem Text
+        dc.setColor(statusColor, Graphics.COLOR_TRANSPARENT);
+        dc.fillRectangle(w - 12, 8, 8, 20); // Vertikaler Streifen am Rand
+        
+        // Status Text
+        dc.drawText(w - 18, 5, Graphics.FONT_MEDIUM, statusText, Graphics.TEXT_JUSTIFY_RIGHT);
+        
+        // B) Drift Wert (Direkt darunter, kleiner)
+        var driftText = "Drift: " + driftInfo[:text];
+        var driftColor = driftInfo[:color];
+        
+        dc.setColor(driftColor, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(w - 5, 35, Graphics.FONT_SMALL, driftText, Graphics.TEXT_JUSTIFY_RIGHT);
+
+        // 3. Durchschnitt (Mittig / Unten)
+        // Wir setzen ihn mittig unter den Hauptwert, wenn Platz ist, oder zentral
+        dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
+        // Positionierung etwas angepasst, damit es nicht mit Drift kollidiert
+        dc.drawText(w/2, 55, Graphics.FONT_XTINY, avgStr, Graphics.TEXT_JUSTIFY_CENTER); 
+    }
+
+    // Zeichnet das minimalistische Layout
+    private function drawSmallLayout(dc as Dc, w as Number, h as Number, ratioStr as String, statusInfo as Dictionary) as Void {
+        var xPos = w / 2;
+        var yPos = (h / 2) - 20; 
+        
+        // Fix für sehr flache Felder
+        if (h > 90) { yPos -= 5; } 
+
+        dc.setColor(getBackgroundColor() == Graphics.COLOR_WHITE ? Graphics.COLOR_BLACK : Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(xPos, yPos, Graphics.FONT_NUMBER_MEDIUM, ratioStr, Graphics.TEXT_JUSTIFY_CENTER);
+        
+        // STATT TEXT: Farbiger Balken unten für den Status
+        // Das ist super clean und informativ ohne Platz zu verbrauchen
+        var statusColor = statusInfo["color"];
+        
+        // Balken am unteren Rand (5 Pixel hoch)
+        dc.setColor(statusColor, Graphics.COLOR_TRANSPARENT);
+        dc.fillRectangle(0, h - 6, w, 6);
+    }
+
+    // --- LOGIK HELPER ---
+
+    private function getDriftDisplayInfo(fgColor as Number, isDarkMode as Boolean) as Dictionary {
+        var text = "---";
+        var color = fgColor;
+
+        if (driftCalc.isAnaerobic) {
+            text = "HI-Z"; // Kurzform für High Zone
+            color = Graphics.COLOR_ORANGE; 
+        } 
+        else if (driftCalc.isCalibrated) {
+            text = driftCalc.currentDriftPercent.format("%.1f") + "%";
+            
+            if (driftCalc.currentDriftPercent < -3.0) {
+                color = isDarkMode ? Graphics.COLOR_GREEN : Graphics.COLOR_DK_GREEN; 
+            } else if (driftCalc.currentDriftPercent > 5.0) {
+                color = Graphics.COLOR_RED;
+            }
+        } 
+        else if (elapsedTime > 300) { 
+            text = "Calib";
+        }
+        
+        return {:text => text, :color => color};
     }
 }
