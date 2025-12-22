@@ -4,21 +4,25 @@ import Toybox.Lang;
 
 class HrKineticsAnalyzer {
 
-    // Konfiguration
-    private const MIN_STEP_WATTS = 20;    // Watt-Sprung nötig
-    private const STABLE_VAR = 30;        // Erlaubte Schwankung
-    private const MEASURE_DURATION = 40;  // Sekunden Messdauer
+    // --- KONFIGURATION (Tuning) ---
+    private const MIN_STEP_WATTS = 50;     // Mindestens 50 Watt Sprung nötig (verhindert Trigger beim langsamen Rollen)
+    private const STEP_INCREASE_PCT = 1.30;// +30% Leistungsanstieg nötig (Faktor 1.3)
+    private const BASELINE_DURATION = 30;  // Wir schauen uns die letzten 30s an
+    private const MEASURE_DURATION = 40;   // Dauer der Analyse-Phase
+    private const MAX_BASELINE_VAR = 60;   // Erlaubte Schwankung VOR dem Sprung (max - min in Watt)
 
-    // Zustand
-    public var hasNewResult = false;      // Flag für die View
-    public var lastSlope = 0.0f;          // Das Ergebnis
+    // --- ZUSTAND ---
+    public var hasNewResult = false;       // Flag für die View
+    public var lastSlope = 0.0f;           // Das Ergebnis (bpm/s)
 
     private var isMeasuring = false;
     private var startTimestamp = 0;
-    private var basePower = 0;
-    private var targetPower = 0;
+    private var targetPower = 0;           // Die Ziel-Leistung des Intervalls
 
-    // Daten-Puffer für Regression
+    // --- DATEN-PUFFER ---
+    private var baselineBuffer as Array<Number> = []; // Die letzten 30s Leistung (Ring Buffer wäre besser, Array slice tut's auch)
+    
+    // Puffer für die eigentliche Berechnung (Regression)
     private var timeBuffer as Array<Number> = [];
     private var hrBuffer as Array<Number> = [];
 
@@ -26,75 +30,133 @@ class HrKineticsAnalyzer {
         // Puffer initialisieren
     }
 
+    // Diese Funktion wird jede Sekunde von compute() aufgerufen
     function compute(currentPower, currentHr, currentTime) {
-        // 1. Reset Flag
-        // hasNewResult bleibt nur für einen Zyklus true, damit wir nicht doppelt speichern
+        // 1. Reset Flag (nur für einen Zyklus gültig)
+        hasNewResult = false; 
         
-        // 2. State Machine
+        // 2. Baseline Puffer pflegen (immer!)
+        updateBaselineBuffer(currentPower);
+
+        // 3. State Machine
         if (!isMeasuring) {
-            // Wir suchen nach einem Sprung
-            // Einfache Heuristik: Ist Power plötzlich viel höher als der gleitende Durchschnitt?
-            // (Hier vereinfacht: Wir nehmen an, der User drückt eine Lap-Taste oder fährt los)
-            // Besser: Du übergibst hier auch einen "avgPower" der letzten 30s.
-            
-            // Für diesen Code-Schnipsel nutzen wir eine simple "Step Detection":
-            // Wenn wir das hier "Greenfield" machen, würde ich eine Methode `detectStep` bauen.
-            // Um es simpel zu halten: Wir starten, wenn Power > 20% über dem letzten Wert liegt
-            // UND wir vorher stabil waren. 
-            // *Implementation Hinweis:* Das ist komplex. 
-            // SIMPLER TRIGGER FÜR JETZT: Wenn Power > 150W (oder User FTP) und vorher 0 (Ampelstart).
-            
-            if (currentPower > 100 && currentHr < 100) { // Beispiel Trigger
+            // --- SUCH-MODUS ---
+            // Wir prüfen jede Sekunde: Ist DAS der Start eines Intervalls?
+            if (detectStep(currentPower)) {
                  startMeasurement(currentPower, currentHr, currentTime);
             }
 
         } else {
-            // Wir messen gerade...
+            // --- MESS-MODUS ---
             var dt = currentTime - startTimestamp;
 
-            // Abbruchbedingung: Power fällt stark ab
-            if (currentPower < (targetPower - STABLE_VAR)) {
+            // Abbruchbedingung: Power bricht ein (Fahrer hört auf zu treten)
+            // Wir erlauben 20% Abweichung nach unten vom Ziel
+            if (currentPower < (targetPower * 0.8)) {
                 cancelMeasurement();
                 return;
             }
 
-            // Datenerfassung (Erst ab Sekunde 10, um die Latenz zu überspringen)
+            // Datenerfassung (Erst ab Sekunde 10, um die erste "Schrecksekunde" des Herzens zu ignorieren)
+            // Wir messen von Sekunde 10 bis 40 (Bellenger Standard)
             if (dt >= 10 && dt <= MEASURE_DURATION) {
                 timeBuffer.add(dt);
                 hrBuffer.add(currentHr);
             }
 
-            // Abschluss
-            if (dt > MEASURE_DURATION) {
+            // Abschluss nach 40 Sekunden
+            if (dt >= MEASURE_DURATION) {
                 finalizeMeasurement();
             }
         }
     }
 
+    // --- GREENFIELD LOGIK: STEP DETECTION ---
+    
+    // Pflegt die Historie der letzten 30 Sekunden
+    private function updateBaselineBuffer(pwr) {
+        baselineBuffer.add(pwr);
+        // Wenn wir mehr als 30 Sekunden haben, altes wegwerfen
+        if (baselineBuffer.size() > BASELINE_DURATION) {
+            baselineBuffer = baselineBuffer.slice(1, null); 
+        }
+    }
+
+    // Die "Intelligenz": Ist das ein echter Sprung?
+    private function detectStep(currentPower) as Boolean {
+        // 1. Haben wir genug Daten? (Erst nach 30s Fahrt möglich)
+        if (baselineBuffer.size() < BASELINE_DURATION) { return false; }
+
+        // 2. Berechne Durchschnitt der letzten 30s (Baseline)
+        var sum = 0;
+        var min = 2000;
+        var max = 0;
+
+
+        // FIX: Loop läuft nicht bis zum Ende, sondern stoppt früher!
+        // Wir ignorieren die letzten 2 Einträge im Puffer (die den Sprung enthalten könnten).
+        // baselineBuffer.size() - 2
+        
+        var safeSize = baselineBuffer.size() - 2;
+        if (safeSize < 1) { return false; } // Sicherheitshalber
+        
+        for (var i = 0; i < safeSize; i++) {
+            var val = baselineBuffer[i];
+            sum += val;
+            if (val < min) { min = val; }
+            if (val > max) { max = val; }
+        }
+        var avgBase = sum / safeSize;
+
+        // 3. STABILITÄTS-CHECK (Greenfield Requirement)
+        // War das Fahren vorher ruhig? Wenn Max und Min zu weit auseinander liegen (z.B. wildes Beschleunigen),
+        // dann ist das keine saubere Baseline.
+        if ((max - min) > MAX_BASELINE_VAR) { 
+            return false; // Zu unruhig vorher
+        }
+
+        // 4. TRIGGER-CHECK
+        // Kriterium A: Mindestens X Watt mehr als Durchschnitt (z.B. +50W)
+        // Kriterium B: Mindestens Y Prozent mehr als Durchschnitt (z.B. +30%)
+        
+        var diff = currentPower - avgBase;
+        
+        if (diff > MIN_STEP_WATTS && currentPower > (avgBase * STEP_INCREASE_PCT)) {
+            // System.println("Step Detected! Base: " + avgBase + " -> Jump: " + currentPower);
+            return true;
+        }
+
+        return false;
+    }
+
+    // --- STANDARD LOGIK (Wie zuvor) ---
+
     private function startMeasurement(pwr, hr, time) {
         isMeasuring = true;
         startTimestamp = time;
-        targetPower = pwr;
+        targetPower = pwr; // Das ist unser Zielwert für die Abbruch-Prüfung
+        
+        // Puffer leeren für neue Messung
         timeBuffer = [];
         hrBuffer = [];
-        hasNewResult = false;
-        // System.println("Kinetik Messung gestartet...");
     }
 
     private function cancelMeasurement() {
         isMeasuring = false;
         timeBuffer = [];
         hrBuffer = [];
+        // System.println("Messung abgebrochen (Power Drop)");
     }
 
     private function finalizeMeasurement() {
+        // Sicherheitscheck: Haben wir genug Datenpunkte gesammelt?
         if (timeBuffer.size() < 10) { 
             cancelMeasurement(); 
             return; 
         }
 
-        // Lineare Regression (Least Squares)
-        // Slope = (N * Σ(xy) - Σx * Σy) / (N * Σ(x^2) - (Σx)^2)
+        // --- LINEARE REGRESSION (Least Squares) ---
+        // Wir berechnen die Steigung (Slope) der HF Kurve
         
         var n = timeBuffer.size();
         var sumX = 0.0;
@@ -113,12 +175,12 @@ class HrKineticsAnalyzer {
         }
 
         var denominator = (n * sumXX) - (sumX * sumX);
+        
         if (denominator != 0) {
             var slope = ((n * sumXY) - (sumX * sumY)) / denominator;
             
             self.lastSlope = slope;
-            self.hasNewResult = true;
-            // System.println("Messung fertig. Slope: " + slope);
+            self.hasNewResult = true; // Signal an die View!
         }
 
         isMeasuring = false;
