@@ -23,25 +23,36 @@
     "fill-color" : null
   }, {
     "id" : 2,
-    "chart-visible" : false,
+    "chart-visible" : true, 
     "activity-visible" : true,
     "lap-visible" : false,
-    "chart-title-key" : null,
+    "chart-title-key" : "drift_label",
     "label-key" : "drift_label",
     "unit-label-key" : "units_percent",
     "sort-order" : 2,
     "precision" : 1,
-    "fill-color" : null
+    "fill-color" : "rgba(255, 0, 0, 1.0)" 
   }, {
     "id" : 3,
     "chart-visible" : false,
     "activity-visible" : true,
     "lap-visible" : false,
     "chart-title-key" : null,
-    "label-key" : "lag_label",
-    "unit-label-key" : "units_seconds",
+    "label-key" : "react_label",
+    "unit-label-key" : "units_score",
     "sort-order" : 3,
     "precision" : 1,
+    "fill-color" : null
+  }, {
+    "id" : 4,
+    "chart-visible" : false,
+    "activity-visible" : true,
+    "lap-visible" : false,
+    "chart-title-key" : null,
+    "label-key" : "decoupling_label",
+    "unit-label-key" : "units_percent",
+    "sort-order" : 4,
+    "precision" : 2,
     "fill-color" : null
   } ],
   "strings" : {
@@ -52,6 +63,9 @@
       "avg_label" : "Ø W/HR",
       "drift_label" : "Cardio Drift",
       "units_percent" : "%",
+      "react_label" : "Reactivity",
+      "units_score" : "Score",
+      "decoupling_label" : "Aerobic Decoupling",
       "lag_label" : "HR Lag",
       "units_seconds" : "s"
     }

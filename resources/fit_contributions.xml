@@ -10,12 +10,18 @@
             dataLabel="@Strings.avg_label" 
             unitLabel="@Strings.units_whr"/>
 
-        <fitField id="2" displayInActivitySummary="true" sortOrder="2" precision="1"
+        <fitField id="2" displayInChart="true" displayInActivitySummary="true" sortOrder="2" precision="1"
+            chartTitle="@Strings.drift_label"
             dataLabel="@Strings.drift_label" 
-            unitLabel="@Strings.units_percent"/>
+            unitLabel="@Strings.units_percent"
+            fillColor="#FF0000"/>
 
         <fitField id="3" displayInActivitySummary="true" sortOrder="3" precision="1"
-            dataLabel="@Strings.lag_label" 
-            unitLabel="@Strings.units_seconds"/>
+            dataLabel="@Strings.react_label" 
+            unitLabel="@Strings.units_score"/>
+
+        <fitField id="4" displayInActivitySummary="true" sortOrder="4" precision="2"
+            dataLabel="@Strings.decoupling_label" 
+            unitLabel="@Strings.units_percent"/>
     </fitContributions>
 </resources>

@@ -44,6 +44,7 @@ class MyDataField extends WatchUi.DataField {
     hidden var fitAvgField as FitContributor.Field?;
     hidden var fitDriftField as FitContributor.Field?;
     hidden var fitReactivityField as FitContributor.Field?; 
+    hidden var fitDecouplingField as FitContributor.Field?;
 
     // --- Session Drift Tracking (für den Gesamtschnitt) ---
     private var sessionDriftSum as Float = 0.0f;
@@ -70,8 +71,9 @@ class MyDataField extends WatchUi.DataField {
         // 3. FIT Felder (Identisch wie zuvor)
         fitGraphField = createField("watt_hr_graph", 0, FitContributor.DATA_TYPE_FLOAT, {:mesgType=>FitContributor.MESG_TYPE_RECORD, :units=>"W/HR"});
         fitAvgField = createField("watt_hr_avg", 1, FitContributor.DATA_TYPE_FLOAT, {:mesgType=>FitContributor.MESG_TYPE_SESSION, :units=>"W/HR"});
-        fitDriftField = createField("hr_pwr_drift", 2, FitContributor.DATA_TYPE_FLOAT, {:mesgType=>FitContributor.MESG_TYPE_SESSION, :units=>"%"});
+        fitDriftField = createField("hr_pwr_drift", 2, FitContributor.DATA_TYPE_FLOAT, {:mesgType=>FitContributor.MESG_TYPE_RECORD, :units=>"%"});
         fitReactivityField = createField("reactivity_score", 3, FitContributor.DATA_TYPE_FLOAT, {:mesgType=>FitContributor.MESG_TYPE_SESSION, :units=>"%"});
+        fitDecouplingField = createField("aerobic_decoupling", 4, FitContributor.DATA_TYPE_FLOAT, {:mesgType=>FitContributor.MESG_TYPE_SESSION, :units=>"%"});
     }
 
     // --- Layout Detection Initialisierung ---
@@ -115,11 +117,26 @@ class MyDataField extends WatchUi.DataField {
                 }
             }
 
-            // C. Session Drift Durchschnitt sammeln
-            if (driftCalc.isCalibrated && !driftCalc.isAnaerobic && pwr > (250 * 0.5)) { // 250 hier idealerweise userFTP
-                 sessionDriftSum += driftCalc.currentDriftPercent;
-                 sessionDriftCount++;
-                 if (fitDriftField != null) { fitDriftField.setData(sessionDriftSum / sessionDriftCount); }
+            // C. Realtime Drift in den Graphen schreiben
+            // Wir schreiben jetzt JEDE SEKUNDE (bzw. bei jedem Update), nicht nur am Ende.
+            if (driftCalc.isCalibrated && !driftCalc.isAnaerobic) {
+                // Wenn wir einen validen Drift haben, schreiben wir ihn in den Graphen
+                if (fitDriftField != null) { 
+                    fitDriftField.setData(driftCalc.currentDriftPercent); 
+                }
+            } else {
+                // Optional: 0 oder null schreiben, wenn keine Berechnung möglich (z.B. Anaerob)
+                // Damit der Graph keine wilden Sprünge macht, kann man den letzten Wert halten oder 0 setzen.
+                if (fitDriftField != null) { 
+                    fitDriftField.setData(0.0); 
+                }
+            }
+            
+            // 2. Aerobic Decoupling (Wissenschaftlicher Wert)
+            // Diesen Wert schreiben wir immer, wenn er verfügbar ist.
+            // Da er sich nur alle 5min ändert, ist das effizient.
+            if (fitDecouplingField != null && driftCalc.currentDecoupling != 0.0f) {
+                fitDecouplingField.setData(driftCalc.currentDecoupling);
             }
             
             // D. Graphen-History

@@ -1,5 +1,5 @@
 <strings xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd">
-    <string id="AppName">Edge_Data_Field-V1</string>
+    <string id="AppName">HR2POWER</string>
 
     <string id="label">My Value</string>
 
@@ -9,9 +9,13 @@
 
     <string id="avg_label">Ø W/HR</string>
 
-    <string id="drift_label">Cardio Drift</string>
+    <string id="drift_label">Realtime Drift Average</string>
     <string id="units_percent">%</string>
 
     <string id="lag_label">HR Lag</string>
     <string id="units_seconds">s</string>
+
+    <string id="react_label">Reactivity</string>
+    <string id="units_score">Score</string>
+    <string id="decoupling_label">Aerobic Decoupling</string>
 </strings>
