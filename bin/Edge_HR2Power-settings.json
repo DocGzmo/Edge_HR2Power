@@ -1,0 +1,99 @@
+{
+  "settings" : [ {
+    "key" : "calc_mode",
+    "valueType" : "number",
+    "defaultValue" : 0,
+    "configTitle" : "set_mode_title",
+    "configPrompt" : null,
+    "configType" : "list",
+    "configError" : null,
+    "configHelpUrl" : null,
+    "configReadonly" : false,
+    "configRequired" : false,
+    "configOptions" : [ {
+      "display" : "set_mode_abs",
+      "value" : 0
+    }, {
+      "display" : "set_mode_rel",
+      "value" : 1
+    } ],
+    "configMin" : null,
+    "configMax" : null,
+    "configMaxLength" : null
+  }, {
+    "key" : "manual_ftp",
+    "valueType" : "number",
+    "defaultValue" : 0,
+    "configTitle" : "set_ftp_title",
+    "configPrompt" : "set_ftp_prompt",
+    "configType" : "numeric",
+    "configError" : null,
+    "configHelpUrl" : null,
+    "configReadonly" : false,
+    "configRequired" : false,
+    "configOptions" : null,
+    "configMin" : null,
+    "configMax" : null,
+    "configMaxLength" : null
+  }, {
+    "key" : "manual_max_hr",
+    "valueType" : "number",
+    "defaultValue" : 0,
+    "configTitle" : "set_maxhr_title",
+    "configPrompt" : "set_if_zero",
+    "configType" : "numeric",
+    "configError" : null,
+    "configHelpUrl" : null,
+    "configReadonly" : false,
+    "configRequired" : false,
+    "configOptions" : null,
+    "configMin" : null,
+    "configMax" : null,
+    "configMaxLength" : null
+  }, {
+    "key" : "manual_rest_hr",
+    "valueType" : "number",
+    "defaultValue" : 0,
+    "configTitle" : "set_resthr_title",
+    "configPrompt" : "set_if_zero",
+    "configType" : "numeric",
+    "configError" : null,
+    "configHelpUrl" : null,
+    "configReadonly" : false,
+    "configRequired" : false,
+    "configOptions" : null,
+    "configMin" : null,
+    "configMax" : null,
+    "configMaxLength" : null
+  } ],
+  "supportsLiveValidation" : false,
+  "languages" : {
+    "valyrian" : {
+      "graph_title" : "Watt/HR Verhältnis",
+      "norm_graph_title" : "Normierte Effizienz",
+      "lag_label" : "HR Lag",
+      "set_resthr_title" : "Manuelle Ruhe HR",
+      "AppName" : "HR2POWER",
+      "units_ratio" : "Ratio",
+      "avg_label" : "Ø W/HR",
+      "units_percent" : "%",
+      "set_ftp_title" : "Manuelle FTP",
+      "set_if_zero" : "0 = Profil nutzen",
+      "react_label" : "Reactivity",
+      "units_whr" : "W/HR",
+      "set_mode_abs" : "Absolut (W/HR)",
+      "set_ftp_prompt" : "Watt (0 = Profil nutzen)",
+      "set_mode_title" : "Anzeige Modus",
+      "units_seconds" : "s",
+      "label" : "My Value",
+      "norm_avg_label" : "Ø IF / %HRR",
+      "graph_label" : "W/HR Ratio",
+      "set_mode_rel" : "Normiert (IF / %HRR)",
+      "norm_label" : "IF / %HRR",
+      "units_score" : "Score",
+      "decoupling_label" : "Aerobic Decoupling",
+      "drift_label" : "Realtime Drift",
+      "set_maxhr_title" : "Manuelle Max HR"
+    }
+  }
+}

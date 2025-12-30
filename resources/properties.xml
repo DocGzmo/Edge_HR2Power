@@ -1,0 +1,7 @@
+<properties>
+    <property id="calc_mode" type="number">0</property>
+    
+    <property id="manual_ftp" type="number">0</property>
+    <property id="manual_max_hr" type="number">0</property>
+    <property id="manual_rest_hr" type="number">0</property>
+</properties>

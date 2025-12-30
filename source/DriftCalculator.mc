@@ -70,6 +70,12 @@ class DriftCalculator {
         userFTP = ftp;
     }
 
+    
+    public function updateProfile(restingHR as Number, ftp as Number) {
+        userRestingHR = restingHR;
+        userFTP = ftp;
+    }
+
     // Hauptfunktion: Wird jede Sekunde aufgerufen
     function process(elapsedTime as Number, power as Number, hr as Number) as Void {
         // Anaerob Check: Wenn zu hart, ignorieren wir es für die Statistik

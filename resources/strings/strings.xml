@@ -9,7 +9,7 @@
 
     <string id="avg_label">Ø W/HR</string>
 
-    <string id="drift_label">Realtime Drift Average</string>
+    <string id="drift_label">Realtime Drift</string>
     <string id="units_percent">%</string>
 
     <string id="lag_label">HR Lag</string>
@@ -18,4 +18,20 @@
     <string id="react_label">Reactivity</string>
     <string id="units_score">Score</string>
     <string id="decoupling_label">Aerobic Decoupling</string>
+
+    <string id="set_mode_title">Anzeige Modus</string>
+    <string id="set_mode_abs">Absolut (W/HR)</string>
+    <string id="set_mode_rel">Normiert (IF / %HRR)</string>
+    
+    <string id="set_ftp_title">Manuelle FTP</string>
+    <string id="set_ftp_prompt">Watt (0 = Profil nutzen)</string>
+    
+    <string id="set_maxhr_title">Manuelle Max HR</string>
+    <string id="set_resthr_title">Manuelle Ruhe HR</string>
+    <string id="set_if_zero">0 = Profil nutzen</string>
+
+    <string id="norm_graph_title">Normierte Effizienz</string>
+    <string id="norm_label">IF / %HRR</string>
+    <string id="norm_avg_label">Ø IF / %HRR</string>
+    <string id="units_ratio">Ratio</string>
 </strings>

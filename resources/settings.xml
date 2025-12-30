@@ -1,0 +1,20 @@
+<settings>
+    <setting propertyKey="calc_mode" title="@Strings.set_mode_title">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.set_mode_abs</listEntry>
+            <listEntry value="1">@Strings.set_mode_rel</listEntry>
+        </settingConfig>
+    </setting>
+
+    <setting propertyKey="manual_ftp" title="@Strings.set_ftp_title" prompt="@Strings.set_ftp_prompt">
+        <settingConfig type="numeric"/>
+    </setting>
+
+    <setting propertyKey="manual_max_hr" title="@Strings.set_maxhr_title" prompt="@Strings.set_if_zero">
+        <settingConfig type="numeric"/>
+    </setting>
+
+    <setting propertyKey="manual_rest_hr" title="@Strings.set_resthr_title" prompt="@Strings.set_if_zero">
+        <settingConfig type="numeric"/>
+    </setting>
+</settings>

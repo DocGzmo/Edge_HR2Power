@@ -23,25 +23,58 @@
     "fill-color" : null
   }, {
     "id" : 2,
-    "chart-visible" : false,
+    "chart-visible" : true,
     "activity-visible" : true,
     "lap-visible" : false,
-    "chart-title-key" : null,
+    "chart-title-key" : "drift_label",
     "label-key" : "drift_label",
     "unit-label-key" : "units_percent",
     "sort-order" : 2,
     "precision" : 1,
-    "fill-color" : null
+    "fill-color" : "rgba(255, 0, 0, 1.0)"
   }, {
     "id" : 3,
     "chart-visible" : false,
     "activity-visible" : true,
     "lap-visible" : false,
     "chart-title-key" : null,
-    "label-key" : "lag_label",
-    "unit-label-key" : "units_seconds",
+    "label-key" : "react_label",
+    "unit-label-key" : "units_score",
     "sort-order" : 3,
     "precision" : 1,
+    "fill-color" : null
+  }, {
+    "id" : 4,
+    "chart-visible" : false,
+    "activity-visible" : true,
+    "lap-visible" : false,
+    "chart-title-key" : null,
+    "label-key" : "decoupling_label",
+    "unit-label-key" : "units_percent",
+    "sort-order" : 4,
+    "precision" : 2,
+    "fill-color" : null
+  }, {
+    "id" : 5,
+    "chart-visible" : true,
+    "activity-visible" : false,
+    "lap-visible" : false,
+    "chart-title-key" : "norm_graph_title",
+    "label-key" : "norm_label",
+    "unit-label-key" : "units_ratio",
+    "sort-order" : 5,
+    "precision" : 2,
+    "fill-color" : "rgba(0, 255, 0, 1.0)"
+  }, {
+    "id" : 6,
+    "chart-visible" : false,
+    "activity-visible" : true,
+    "lap-visible" : false,
+    "chart-title-key" : null,
+    "label-key" : "norm_avg_label",
+    "unit-label-key" : "units_ratio",
+    "sort-order" : 6,
+    "precision" : 2,
     "fill-color" : null
   } ],
   "strings" : {
@@ -50,10 +83,15 @@
       "graph_label" : "W/HR Ratio",
       "units_whr" : "W/HR",
       "avg_label" : "Ø W/HR",
-      "drift_label" : "Cardio Drift",
+      "drift_label" : "Realtime Drift",
       "units_percent" : "%",
-      "lag_label" : "HR Lag",
-      "units_seconds" : "s"
+      "react_label" : "Reactivity",
+      "units_score" : "Score",
+      "decoupling_label" : "Aerobic Decoupling",
+      "norm_graph_title" : "Normierte Effizienz",
+      "norm_label" : "IF / %HRR",
+      "units_ratio" : "Ratio",
+      "norm_avg_label" : "Ø IF / %HRR"
     }
   }
 }

@@ -67,18 +67,30 @@ module Rez {
 
     module Strings {
         (:initialized) var graph_title as ResourceId;
+        (:initialized) var norm_graph_title as ResourceId;
         (:initialized) var lag_label as ResourceId;
-        (:initialized) var units_seconds as ResourceId;
-        (:initialized) var label as ResourceId;
-        (:initialized) var graph_label as ResourceId;
+        (:initialized) var set_resthr_title as ResourceId;
         (:initialized) var AppName as ResourceId;
+        (:initialized) var units_ratio as ResourceId;
         (:initialized) var avg_label as ResourceId;
         (:initialized) var units_percent as ResourceId;
+        (:initialized) var set_ftp_title as ResourceId;
+        (:initialized) var set_if_zero as ResourceId;
         (:initialized) var react_label as ResourceId;
+        (:initialized) var units_whr as ResourceId;
+        (:initialized) var set_mode_abs as ResourceId;
+        (:initialized) var set_ftp_prompt as ResourceId;
+        (:initialized) var set_mode_title as ResourceId;
+        (:initialized) var units_seconds as ResourceId;
+        (:initialized) var label as ResourceId;
+        (:initialized) var norm_avg_label as ResourceId;
+        (:initialized) var graph_label as ResourceId;
+        (:initialized) var set_mode_rel as ResourceId;
+        (:initialized) var norm_label as ResourceId;
         (:initialized) var units_score as ResourceId;
         (:initialized) var decoupling_label as ResourceId;
-        (:initialized) var units_whr as ResourceId;
         (:initialized) var drift_label as ResourceId;
+        (:initialized) var set_maxhr_title as ResourceId;
     } // Strings
 
     module Styles {

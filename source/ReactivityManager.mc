@@ -21,36 +21,24 @@ class ReactivityManager {
     public var currentSessionSlopeNormalized as Float = 0.0;
     public var isDataValid as Boolean = false;
 
-    // Konstruktor
-    function initialize() {
-        // Nichts spezielles hier nötig
+    private var pMaxHr as Number = 190;
+    private var pRestHr as Number = 60;
+
+// KONSTRUKTOR ERWEITERT
+    function initialize(maxHr as Number, restHr as Number) {
+        updateProfile(maxHr, restHr);
+    }
+
+    // Neue Update Funktion
+    public function updateProfile(maxHr as Number, restHr as Number) {
+        pMaxHr = maxHr;
+        pRestHr = restHr;
     }
 
     // --- 1. DER PHYSIOLOGISCHE FINGERABDRUCK ---
-    // Holt sich MaxHR und RestHR direkt aus dem Garmin Profil
     private function getHeartRateReserve() as Float {
-        var profile = UserProfile.getProfile();
-        var maxHr = 190; // Fallback
-        var restHr = 60; // Fallback
-
-        // Versuch, echte Max HR zu finden (oft in Zone 5 oder maxHeartRate)
-        // Hinweis: Monkey C Profile API variiert je nach SDK Version, hier der sicherste Weg:
-        if (profile has :heartRateZones && profile.heartRateZones != null) {
-            var zones = profile.heartRateZones;
-            if (zones.size() > 0) {
-                // Das Limit der höchsten Zone ist meist MaxHR
-                maxHr = zones[zones.size() - 1]; 
-            }
-        }
-        
-        if (profile has :restingHeartRate && profile.restingHeartRate != null) {
-            restHr = profile.restingHeartRate;
-        }
-
-        // Sicherheits-Check
-        if (maxHr <= restHr) { return 130.0; } // Unwahrscheinlich, aber sicher ist sicher
-        
-        return (maxHr - restHr).toFloat();
+            // Wir nutzen einfach die gespeicherten Werte
+        return (pMaxHr - pRestHr).toFloat();
     }
 
     // --- 2. INTELLIGENTE BERECHNUNG ---

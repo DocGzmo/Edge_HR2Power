@@ -5,6 +5,7 @@ import Toybox.WatchUi;
 import Toybox.FitContributor;
 import Toybox.UserProfile;
 import Toybox.Position;
+import Toybox.Application.Properties;
 
 class MyDataField extends WatchUi.DataField {
 
@@ -22,6 +23,12 @@ class MyDataField extends WatchUi.DataField {
     // --- Live Werte ---
     private var currentRatio as Float = 0.0f;
     private var overallAvgRatio as Float = 0.0f;
+
+    private var curAbsRatio as Float = 0.0f;  // W/HR
+    private var curNormRatio as Float = 0.0f; // IF/%HRR
+    
+    private var avgAbsRatio as Float = 0.0f;
+    private var avgNormRatio as Float = 0.0f;
     
     private var totalPowerSum as Float = 0.0f;
     private var totalHrSum as Number = 0;
@@ -40,31 +47,35 @@ class MyDataField extends WatchUi.DataField {
     }
 
     // --- FIT Felder ---
-    hidden var fitGraphField as FitContributor.Field?;
-    hidden var fitAvgField as FitContributor.Field?;
-    hidden var fitDriftField as FitContributor.Field?;
-    hidden var fitReactivityField as FitContributor.Field?; 
-    hidden var fitDecouplingField as FitContributor.Field?;
+    hidden var fitGraphField as FitContributor.Field?; // ID 0
+    hidden var fitAvgField as FitContributor.Field?; // ID 1
+    hidden var fitDriftField as FitContributor.Field?; // ID 2
+    hidden var fitReactivityField as FitContributor.Field?; // ID 3
+    hidden var fitDecouplingField as FitContributor.Field?; // ID 4
+    hidden var fitNormGraphField as FitContributor.Field?; // ID 5
+    hidden var fitNormAvgField as FitContributor.Field?;   // ID 6
 
     // --- Session Drift Tracking (für den Gesamtschnitt) ---
     private var sessionDriftSum as Float = 0.0f;
     private var sessionDriftCount as Number = 0;
 
+    // --- SETTINGS ---
+    private var useNormalized as Boolean = false; // false = Absolut, true = Relativ
+    
+    // Effektive Werte (Entweder aus Profil oder Manuell)
+    private var effectiveFtp as Number = 250;
+    private var effectiveMaxHr as Number = 190;
+    private var effectiveRestHr as Number = 60;
+
     function initialize() {
         DataField.initialize();
         
         // 1. User Profil laden
-        var rhr = 60;
-        var ftp = 250;
-        var profile = UserProfile.getProfile();
-        if (profile != null) {
-            if (profile.restingHeartRate != null && profile.restingHeartRate > 30) { rhr = profile.restingHeartRate; }
-            if (profile has :functionalThresholdPower && profile.functionalThresholdPower != null) { ftp = profile.functionalThresholdPower; }
-        }
+        loadUserData();
 
-        // 2. Module initialisieren
-        driftCalc = new DriftCalculator(rhr, ftp);
-        reactivityManager = new ReactivityManager();
+        // 2. Module initialisieren (mit den nun korrekten Werten!)
+        driftCalc = new DriftCalculator(effectiveRestHr, effectiveFtp);
+        reactivityManager = new ReactivityManager(effectiveMaxHr, effectiveRestHr);
         kineticsAnalyzer = new HrKineticsAnalyzer();
         painter = new GraphPainter();
 
@@ -74,6 +85,64 @@ class MyDataField extends WatchUi.DataField {
         fitDriftField = createField("hr_pwr_drift", 2, FitContributor.DATA_TYPE_FLOAT, {:mesgType=>FitContributor.MESG_TYPE_RECORD, :units=>"%"});
         fitReactivityField = createField("reactivity_score", 3, FitContributor.DATA_TYPE_FLOAT, {:mesgType=>FitContributor.MESG_TYPE_SESSION, :units=>"%"});
         fitDecouplingField = createField("aerobic_decoupling", 4, FitContributor.DATA_TYPE_FLOAT, {:mesgType=>FitContributor.MESG_TYPE_SESSION, :units=>"%"});
+        fitNormGraphField = createField("norm_ratio_graph", 5, FitContributor.DATA_TYPE_FLOAT, {:mesgType=>FitContributor.MESG_TYPE_RECORD, :units=>"Ratio"});
+        fitNormAvgField = createField("norm_ratio_avg", 6, FitContributor.DATA_TYPE_FLOAT, {:mesgType=>FitContributor.MESG_TYPE_SESSION, :units=>"Ratio"});
+    }
+
+
+    // Diese Funktion wird aufgerufen, wenn der User die Einstellungen in der App ändert
+    // (Achtung: Bei DataFields während der Aktivität oft erst beim Neustart wirksam, aber gut zu haben)
+    function onSettingsChanged() {
+        loadUserData();
+        // Module updaten, falls nötig
+        driftCalc.updateProfile(effectiveRestHr, effectiveFtp);
+        reactivityManager.updateProfile(effectiveMaxHr, effectiveRestHr);
+    }
+
+    // --- NEUE HILFSFUNKTION ---
+    private function loadUserData() as Void {
+        var profile = UserProfile.getProfile();
+        
+        // A) Settings lesen (mit Fallback auf 0)
+        var setMode = getProp("calc_mode", 0);
+        var setFtp = getProp("manual_ftp", 0);
+        var setMax = getProp("manual_max_hr", 0);
+        var setRest = getProp("manual_rest_hr", 0);
+        
+        useNormalized = (setMode == 1);
+
+        // B) FTP Bestimmen (Manuell > Profil > Standard)
+        if (setFtp > 0) { effectiveFtp = setFtp; }
+        else if (profile has :functionalThresholdPower && profile.functionalThresholdPower != null) { effectiveFtp = profile.functionalThresholdPower; }
+        else { effectiveFtp = 250; }
+
+        // C) Rest HR Bestimmen
+        if (setRest > 0) { effectiveRestHr = setRest; }
+        else if (profile has :restingHeartRate && profile.restingHeartRate != null) { effectiveRestHr = profile.restingHeartRate; }
+        else { effectiveRestHr = 60; }
+
+        // D) Max HR Bestimmen
+        if (setMax > 0) { effectiveMaxHr = setMax; }
+        else {
+            // Profil-Such-Logik (aus ReactivityManager hierher geholt)
+            effectiveMaxHr = 190; 
+            if (profile has :heartRateZones && profile.heartRateZones != null) {
+                var zones = profile.heartRateZones;
+                if (zones.size() > 0) { effectiveMaxHr = zones[zones.size() - 1]; }
+            }
+        }
+        
+        // Safety Check
+        if (effectiveMaxHr <= effectiveRestHr) { effectiveMaxHr = effectiveRestHr + 10; }
+    }
+    
+    // Wrapper für Properties (kompatibel mit älteren/neueren SDKs)
+    private function getProp(key, defaultVal) {
+        if (Application has :Properties) {
+            try { return Application.Properties.getValue(key); }
+            catch(e) { return defaultVal; }
+        }
+        return Application.getApp().getProperty(key);
     }
 
     // --- Layout Detection Initialisierung ---
@@ -95,8 +164,19 @@ class MyDataField extends WatchUi.DataField {
             var hr = info.currentHeartRate;
             var pwr = info.currentPower;
 
-            // A. Statistiken (15s und Gesamt)
+            // A. Averages updaten & Werte berechnen (Beide!)
             updateAverages(hr, pwr);
+            
+            // FIT DATEI SCHREIBEN
+            
+            // Absolut
+            if (fitGraphField != null) { fitGraphField.setData(curAbsRatio); }
+            if (fitAvgField != null) { fitAvgField.setData(avgAbsRatio); }
+            
+            // Normiert
+            if (fitNormGraphField != null) { fitNormGraphField.setData(curNormRatio); }
+            if (fitNormAvgField != null) { fitNormAvgField.setData(avgNormRatio); }
+
             
             // B. Module füttern
             driftCalc.process(elapsedTime, pwr, hr);
@@ -140,14 +220,15 @@ class MyDataField extends WatchUi.DataField {
             }
             
             // D. Graphen-History
-            if (currentRatio > 0) {
-                graphHistory.add(currentRatio);
-                if (graphHistory.size() > 90) { graphHistory = graphHistory.slice(1, null); }
+            // Welchen Wert schieben wir in den Graphen-Speicher für die Anzeige?
+            var valueForGraph = useNormalized ? curNormRatio : curAbsRatio;
+    
+            if (valueForGraph > 0) {
+                graphHistory.add(valueForGraph);
+                if (graphHistory.size() > 90) { 
+                    graphHistory = graphHistory.slice(1, null); 
+                }
             }
-            
-            // E. FIT schreiben
-            if (fitGraphField != null) { fitGraphField.setData(currentRatio); }
-            if (fitAvgField != null) { fitAvgField.setData(overallAvgRatio); }
 
         } else {
             currentRatio = 0.0f; // Reset für Anzeige, aber keine Nullen in History speichern
@@ -165,8 +246,9 @@ class MyDataField extends WatchUi.DataField {
         return true;
     }
 
+    // --- Update Averages (15s Rolling Window) ---
     private function updateAverages(hr as Number, pwr as Number) as Void {
-        // 15s Fenster
+        // A) Rolling Average (15s) für Glättung
         hrHistory.add(hr);
         powerHistory.add(pwr);
         if (hrHistory.size() > 15) {
@@ -174,66 +256,124 @@ class MyDataField extends WatchUi.DataField {
             powerHistory = powerHistory.slice(1, null);
         }
         
-        var sH = 0; var sP = 0;
+        var sH = 0; 
+        var sP = 0;
         for(var i=0; i<hrHistory.size(); i++) { sH+=hrHistory[i]; sP+=powerHistory[i]; }
-        if (sH > 0) { currentRatio = (sP.toFloat() / hrHistory.size()) / (sH.toFloat() / hrHistory.size()); }
+        
+        var smoothHr = sH.toFloat() / hrHistory.size();
+        var smoothPwr = sP.toFloat() / hrHistory.size();
 
-        // Gesamtschnitt
+        // B) Berechnung 1: ABSOLUT (W/HR)
+        if (smoothHr > 0) {
+            curAbsRatio = smoothPwr / smoothHr;
+        } else {
+            curAbsRatio = 0.0f;
+        }
+
+        // C) Berechnung 2: NORMIERT (IF / %HRR)
+        // Formel: (Watt / FTP) / ((HR - Rest) / (Max - Rest))
+        
+        var hrReserve = (effectiveMaxHr - effectiveRestHr).toFloat();
+        var hrNet = (smoothHr - effectiveRestHr);
+        
+        // Sicherheits-Check: Wenn HR <= RuhePuls, vermeiden wir Division durch 0 oder negative Werte
+        if (hrNet > 1 && hrReserve > 0 && effectiveFtp > 0) {
+            var intensityFactor = smoothPwr / effectiveFtp.toFloat();
+            var percentReserve = hrNet / hrReserve;
+            
+            curNormRatio = intensityFactor / percentReserve;
+        } else {
+            curNormRatio = 0.0f;
+        }
+
+        // D) Gesamtschnitt (Session Average)
         totalPowerSum += pwr;
         totalHrSum += hr;
         sampleCount++;
-        if (totalHrSum > 0) {
-            overallAvgRatio = (totalPowerSum / sampleCount) / (totalHrSum.toFloat() / sampleCount);
+        
+        if (totalHrSum > 0 && sampleCount > 0) {
+            var sessAvgPwr = totalPowerSum / sampleCount;
+            var sessAvgHr = totalHrSum.toFloat() / sampleCount;
+            
+            // Schnitt Absolut
+            avgAbsRatio = sessAvgPwr / sessAvgHr;
+            
+            // Schnitt Normiert
+            // Wir berechnen den Schnitt auch hier basierend auf den Durchschnittswerten der Session
+            var sessHrNet = (sessAvgHr - effectiveRestHr);
+             if (sessHrNet > 1 && hrReserve > 0 && effectiveFtp > 0) {
+                var sessIF = sessAvgPwr / effectiveFtp.toFloat();
+                var sessPctRes = sessHrNet / hrReserve;
+                avgNormRatio = sessIF / sessPctRes;
+            }
         }
     }
 
     // --- ZEICHNEN ---
     public function onUpdate(dc as Dc) as Void {
-        // 1. Sicherheit: Dimensionen prüfen
+        // 1. Sicherheit: Dimensionen prüfen 
         if (self.totalScreenWidth == 0) { onLayout(dc); }
         
         var w = dc.getWidth();
         var h = dc.getHeight();
 
-        // 2. Farben bestimmen
+        // 2. Farben bestimmen 
         var bgColor = getBackgroundColor();
         var isDarkMode = (bgColor == Graphics.COLOR_BLACK);
         var fgColor = isDarkMode ? Graphics.COLOR_WHITE : Graphics.COLOR_BLACK;
 
-        // Screen clearen
         dc.setColor(Graphics.COLOR_TRANSPARENT, bgColor);
         dc.clear();
-        
-        // 3. Layout Typ bestimmen
+
+        // 3. Layout Typ bestimmen 
         var layoutType = determineLayoutType(w, h);
 
-        // 4. Alle Daten vorbereiten (Zentrale Datenbeschaffung)
-        var ratioStr = currentRatio.format("%.2f");
-        var avgStr = "Ø " + overallAvgRatio.format("%.2f");
+        // 4. DATEN AUSWÄHLEN (Das ist neu!)
+        var displayValue = 0.0f;
+        var displayAvg = 0.0f;
+        var displayLabel = "";
+
+        if (useNormalized) {
+            // Einstellung: Normiert (IF / %HRR)
+            displayValue = curNormRatio; // Diese Variable muss in compute() berechnet worden sein!
+            displayAvg = avgNormRatio;
+            displayLabel = "IF / %HRR";
+        } else {
+            // Einstellung: Absolut (W/HR) - Standard
+            displayValue = curAbsRatio;
+            displayAvg = avgAbsRatio;
+            displayLabel = "W/HR (15s)";
+        }
+
+        // Strings formatieren
+        var ratioStr = displayValue.format("%.2f");
+        var avgStr = "Ø " + displayAvg.format("%.2f");
         
-        // A) Drift Info holen (Text + Farbe)
+        // A) Drift Info holen
         var driftInfo = getDriftDisplayInfo(fgColor, isDarkMode); 
         
-        // B) Reactivity Status holen (Text + Farbe) - DAS NEUE FEATURE
-        var statusInfo = reactivityManager.getUserStatus();
-        
+        // B) Reactivity Status holen
+        var statusInfo = reactivityManager.getUserStatus(); 
+
         // 5. Zeichnen basierend auf Layout
-        dc.setColor(fgColor, Graphics.COLOR_TRANSPARENT); // Reset
+        dc.setColor(fgColor, Graphics.COLOR_TRANSPARENT);
 
         if (layoutType == LAYOUT_LARGE) {
             // === GROSS: Alles inkl. Graph ===
-            drawMainValues(dc, w, ratioStr, avgStr, driftInfo, statusInfo);
+            // ÄNDERUNG: Wir übergeben hier jetzt zusätzlich 'displayLabel'
+            drawMainValues(dc, w, ratioStr, displayLabel, avgStr, driftInfo, statusInfo);
             
-            // Graph zeichnen (Unten angedockt)
+            // Graph zeichnen (Der Graph zeigt immer den Verlauf des Hauptwertes an)
             painter.draw(dc, graphHistory, 0, h - 55, w, 40, isDarkMode);
 
         } else if (layoutType == LAYOUT_MEDIUM) {
             // === MITTEL: Alles OHNE Graph ===
-            // Wir nutzen die gleiche Funktion, der Graph fehlt einfach
-            drawMainValues(dc, w, ratioStr, avgStr, driftInfo, statusInfo);
+            // ÄNDERUNG: Auch hier 'displayLabel' übergeben
+            drawMainValues(dc, w, ratioStr, displayLabel, avgStr, driftInfo, statusInfo);
 
         } else {
             // === KLEIN: Nur Hauptwert + Status Balken ===
+            // Hier brauchen wir das Label oft nicht aus Platzgründen, oder du passt es auch an.
             drawSmallLayout(dc, w, h, ratioStr, statusInfo);
         }
     }
@@ -261,28 +401,29 @@ class MyDataField extends WatchUi.DataField {
     }
 
     // Zeichnet die Textelemente für Groß und Mittel (Kompromiss-Lösung)
-    private function drawMainValues(dc as Dc, w as Number, ratioStr as String, avgStr as String, driftInfo as Dictionary, statusInfo as Dictionary) as Void {
+    private function drawMainValues(dc as Dc, w as Number, ratioStr as String, labelStr as String, avgStr as String, driftInfo as Dictionary, statusInfo as Dictionary) as Void {
         
-        // 1. Hauptwert (Links oben) - Der wichtigste Wert
+        // 1. Hauptwert (Links oben)
         dc.setColor(getBackgroundColor() == Graphics.COLOR_WHITE ? Graphics.COLOR_BLACK : Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(5, 5, Graphics.FONT_NUMBER_MEDIUM, ratioStr, Graphics.TEXT_JUSTIFY_LEFT); 
-        dc.drawText(5, 45, Graphics.FONT_XTINY, "W/HR (15s)", Graphics.TEXT_JUSTIFY_LEFT); 
-
-        // 2. DASHBOARD (Rechte Seite)
-        var xRight = w - 5;
         
-        // A) Reactivity Status (Der "Eyecatcher" oben rechts)
-        var statusText = statusInfo["state"]; // "FRESH", "TIRED"
+        // Der Wert selbst
+        dc.drawText(5, 5, Graphics.FONT_NUMBER_MEDIUM, ratioStr, Graphics.TEXT_JUSTIFY_LEFT); 
+        
+        // ÄNDERUNG: Hier nutzen wir jetzt die Variable 'labelStr' statt des festen Textes "W/HR (15s)" 
+        dc.drawText(5, 45, Graphics.FONT_XTINY, labelStr, Graphics.TEXT_JUSTIFY_LEFT);
+
+        // 2. DASHBOARD (Rechte Seite) - Bleibt gleich
+        var xRight = w - 5;
+
+        // A) Reactivity Status
+        var statusText = statusInfo["state"];
         var statusColor = statusInfo["color"];
         
-        // Kleiner farbiger Indikator (Rechteck) neben dem Text
         dc.setColor(statusColor, Graphics.COLOR_TRANSPARENT);
-        dc.fillRectangle(w - 12, 8, 8, 20); // Vertikaler Streifen am Rand
-        
-        // Status Text
+        dc.fillRectangle(w - 12, 8, 8, 20); 
         dc.drawText(w - 18, 5, Graphics.FONT_MEDIUM, statusText, Graphics.TEXT_JUSTIFY_RIGHT);
-        
-        // B) Drift Wert (Direkt darunter, kleiner)
+
+        // B) Drift Wert
         var driftText = "Drift: " + driftInfo[:text];
         var driftColor = driftInfo[:color];
         
@@ -290,10 +431,8 @@ class MyDataField extends WatchUi.DataField {
         dc.drawText(w - 5, 35, Graphics.FONT_SMALL, driftText, Graphics.TEXT_JUSTIFY_RIGHT);
 
         // 3. Durchschnitt (Mittig / Unten)
-        // Wir setzen ihn mittig unter den Hauptwert, wenn Platz ist, oder zentral
         dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
-        // Positionierung etwas angepasst, damit es nicht mit Drift kollidiert
-        dc.drawText(w/2, 55, Graphics.FONT_XTINY, avgStr, Graphics.TEXT_JUSTIFY_CENTER); 
+        dc.drawText(w/2, 55, Graphics.FONT_XTINY, avgStr, Graphics.TEXT_JUSTIFY_CENTER);
     }
 
     // Zeichnet das minimalistische Layout
