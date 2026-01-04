@@ -16,8 +16,8 @@ class MyDataField extends WatchUi.DataField {
     private var painter as GraphPainter;
     
     // --- Datenhaltung ---
-    private var hrHistory as Array<Number> = [];
-    private var powerHistory as Array<Number> = [];
+    private var hrHistory as Array<Float> = [];
+    private var powerHistory as Array<Float> = [];
     private var graphHistory as Array<Float> = [];
     
     // --- Live Werte ---
@@ -31,7 +31,7 @@ class MyDataField extends WatchUi.DataField {
     private var avgNormRatio as Float = 0.0f;
     
     private var totalPowerSum as Float = 0.0f;
-    private var totalHrSum as Number = 0;
+    private var totalHrSum as Float = 0.0f;
     private var sampleCount as Number = 0;
     private var elapsedTime as Number = 0;
 
@@ -46,6 +46,17 @@ class MyDataField extends WatchUi.DataField {
         LAYOUT_SMALL   // Kleines Feld (Nur Wert + Status-Balken)
     }
 
+    private var isCoasting as Boolean = false; // Neuer Status
+
+    // --- Session Drift Tracking (für den Gesamtschnitt) ---
+    private var sessionDriftSum as Float = 0.0f;
+    private var sessionDriftCount as Number = 0;
+
+    // --- VARIABLEN FÜR EFFICIENCY ---
+    private var totalWorkJoule as Double = 0.0d; // Double für Präzision bei langen Fahrten
+    private var totalHeartBeats as Double = 0.0d;
+    private var currentEfficiency as Float = 0.0f; // Für den Graphen
+
     // --- FIT Felder ---
     hidden var fitGraphField as FitContributor.Field?; // ID 0
     hidden var fitAvgField as FitContributor.Field?; // ID 1
@@ -54,10 +65,18 @@ class MyDataField extends WatchUi.DataField {
     hidden var fitDecouplingField as FitContributor.Field?; // ID 4
     hidden var fitNormGraphField as FitContributor.Field?; // ID 5
     hidden var fitNormAvgField as FitContributor.Field?;   // ID 6
+    hidden var fitHrrField as FitContributor.Field?; // ID 7#
+    hidden var fitEffField as FitContributor.Field?; // ID 8
+    hidden var fitTauField as FitContributor.Field?; // ID 9
 
-    // --- Session Drift Tracking (für den Gesamtschnitt) ---
-    private var sessionDriftSum as Float = 0.0f;
-    private var sessionDriftCount as Number = 0;
+    // 1. Konstante für deine Version (Hier änderst du, wenn du den Code anpasst)
+    const ALGO_VERSION = 1.1; 
+    
+    // 2. Variable für das Feld
+    hidden var fitVersionField as FitContributor.Field?; // ID 10
+    private var versionWritten = false; // Damit wir es nur 1x schreiben
+
+
 
     // --- SETTINGS ---
     private var useNormalized as Boolean = false; // false = Absolut, true = Relativ
@@ -75,7 +94,7 @@ class MyDataField extends WatchUi.DataField {
 
         // 2. Module initialisieren (mit den nun korrekten Werten!)
         driftCalc = new DriftCalculator(effectiveRestHr, effectiveFtp);
-        reactivityManager = new ReactivityManager(effectiveMaxHr, effectiveRestHr);
+        reactivityManager = new ReactivityManager(effectiveMaxHr, effectiveRestHr, effectiveFtp);
         kineticsAnalyzer = new HrKineticsAnalyzer();
         painter = new GraphPainter();
 
@@ -87,6 +106,10 @@ class MyDataField extends WatchUi.DataField {
         fitDecouplingField = createField("aerobic_decoupling", 4, FitContributor.DATA_TYPE_FLOAT, {:mesgType=>FitContributor.MESG_TYPE_SESSION, :units=>"%"});
         fitNormGraphField = createField("norm_ratio_graph", 5, FitContributor.DATA_TYPE_FLOAT, {:mesgType=>FitContributor.MESG_TYPE_RECORD, :units=>"Ratio"});
         fitNormAvgField = createField("norm_ratio_avg", 6, FitContributor.DATA_TYPE_FLOAT, {:mesgType=>FitContributor.MESG_TYPE_SESSION, :units=>"Ratio"});
+        fitHrrField = createField("hr_recovery", 7, FitContributor.DATA_TYPE_FLOAT, {:mesgType=>FitContributor.MESG_TYPE_RECORD, :units=>"bpm"});
+        fitEffField = createField("efficiency_jpb", 8, FitContributor.DATA_TYPE_FLOAT, {:mesgType=>FitContributor.MESG_TYPE_RECORD, :units=>"J/b"});
+        fitTauField = createField("kinetics_tau", 9, FitContributor.DATA_TYPE_FLOAT, {:mesgType=>FitContributor.MESG_TYPE_RECORD, :units=>"s"});
+        fitVersionField = createField("algo_version", 10, FitContributor.DATA_TYPE_FLOAT, {:mesgType=>FitContributor.MESG_TYPE_SESSION, :units=>"v"});
     }
 
 
@@ -96,7 +119,7 @@ class MyDataField extends WatchUi.DataField {
         loadUserData();
         // Module updaten, falls nötig
         driftCalc.updateProfile(effectiveRestHr, effectiveFtp);
-        reactivityManager.updateProfile(effectiveMaxHr, effectiveRestHr);
+        reactivityManager.updateProfile(effectiveMaxHr, effectiveRestHr, effectiveFtp);
     }
 
     // --- NEUE HILFSFUNKTION ---
@@ -155,6 +178,13 @@ class MyDataField extends WatchUi.DataField {
     }
 
     function compute(info as Activity.Info) as Void {
+
+        // Sicherheit: Timer-Status prüfen
+        // Wir wollen keine Daten verarbeiten, wenn die Uhr pausiert ist (Auto-Pause oder manuell)
+        if (info.timerState != Activity.TIMER_STATE_ON) {
+            return; 
+        }
+
         if (info.timerTime != null) { elapsedTime = info.timerTime / 1000; }
         
         // 1. Validierung (Indoor/Outdoor)
@@ -164,8 +194,11 @@ class MyDataField extends WatchUi.DataField {
             var hr = info.currentHeartRate;
             var pwr = info.currentPower;
 
+            var safeHr = hr.toFloat();
+            var safePwr = pwr.toFloat();
+
             // A. Averages updaten & Werte berechnen (Beide!)
-            updateAverages(hr, pwr);
+            updateAverages(safeHr, safePwr);
             
             // FIT DATEI SCHREIBEN
             
@@ -181,6 +214,7 @@ class MyDataField extends WatchUi.DataField {
             // B. Module füttern
             driftCalc.process(elapsedTime, pwr, hr);
             kineticsAnalyzer.compute(pwr, hr, elapsedTime);
+            reactivityManager.checkRecovery(pwr, hr, elapsedTime);
             
             // CHECK: Haben wir ein neues Ergebnis?
             if (kineticsAnalyzer.hasNewResult) {
@@ -230,6 +264,45 @@ class MyDataField extends WatchUi.DataField {
                 }
             }
 
+            if (fitHrrField != null) {
+                fitHrrField.setData(reactivityManager.lastRecoveryScore);
+            }
+
+
+            // --- BERECHNUNG FEATURE 3: JOULE PER BEAT ---
+            if (pwr > 10 && hr > 0) {
+                // 1. Arbeit addieren (Watt * 1 Sekunde = Joule)
+                totalWorkJoule += pwr; 
+                
+                // 2. Herzschläge addieren (BPM / 60 = Beats pro Sekunde)
+                totalHeartBeats += (hr.toFloat() / 60.0);
+                
+                // 3. Verhältnis berechnen
+                if (totalHeartBeats > 10) { // Erst nach ein paar Schlägen rechnen
+                    currentEfficiency = (totalWorkJoule / totalHeartBeats).toFloat();
+                }
+            }
+            
+            // In FIT schreiben (Graph)
+            if (fitEffField != null) {
+                fitEffField.setData(currentEfficiency);
+            }
+            
+            // --- BERECHNUNG FEATURE 2: TAU (Daten abholen) ---
+            // Wir prüfen, ob der Analyzer einen neuen Tau-Wert hat
+            if (kineticsAnalyzer.hasNewTau) {
+                if (fitTauField != null) {
+                    fitTauField.setData(kineticsAnalyzer.lastTau);
+                }
+                kineticsAnalyzer.hasNewTau = false; // Reset Flag
+            }
+
+            // 4. Einmalig schreiben (sobald die Aktivität läuft)
+            if (!versionWritten && fitVersionField != null) {
+                fitVersionField.setData(ALGO_VERSION);
+                versionWritten = true;
+            }
+
         } else {
             currentRatio = 0.0f; // Reset für Anzeige, aber keine Nullen in History speichern
         }
@@ -247,7 +320,7 @@ class MyDataField extends WatchUi.DataField {
     }
 
     // --- Update Averages (15s Rolling Window) ---
-    private function updateAverages(hr as Number, pwr as Number) as Void {
+    private function updateAverages(hr as Float, pwr as Float) as Void {
         // A) Rolling Average (15s) für Glättung
         hrHistory.add(hr);
         powerHistory.add(pwr);
@@ -260,12 +333,12 @@ class MyDataField extends WatchUi.DataField {
         var sP = 0;
         for(var i=0; i<hrHistory.size(); i++) { sH+=hrHistory[i]; sP+=powerHistory[i]; }
         
-        var smoothHr = sH.toFloat() / hrHistory.size();
-        var smoothPwr = sP.toFloat() / hrHistory.size();
+        var smoothHr = safeDiv(sH.toFloat(), hrHistory.size().toFloat());
+        var smoothPwr = safeDiv(sP.toFloat(), powerHistory.size().toFloat());
 
         // B) Berechnung 1: ABSOLUT (W/HR)
         if (smoothHr > 0) {
-            curAbsRatio = smoothPwr / smoothHr;
+            curAbsRatio = safeDiv(smoothPwr, smoothHr);
         } else {
             curAbsRatio = 0.0f;
         }
@@ -278,33 +351,40 @@ class MyDataField extends WatchUi.DataField {
         
         // Sicherheits-Check: Wenn HR <= RuhePuls, vermeiden wir Division durch 0 oder negative Werte
         if (hrNet > 1 && hrReserve > 0 && effectiveFtp > 0) {
-            var intensityFactor = smoothPwr / effectiveFtp.toFloat();
-            var percentReserve = hrNet / hrReserve;
+            var intensityFactor = safeDiv(smoothPwr, effectiveFtp.toFloat());
+            var percentReserve = safeDiv(hrNet, hrReserve);
             
-            curNormRatio = intensityFactor / percentReserve;
+            curNormRatio = safeDiv(intensityFactor, percentReserve);
         } else {
             curNormRatio = 0.0f;
         }
 
         // D) Gesamtschnitt (Session Average)
-        totalPowerSum += pwr;
-        totalHrSum += hr;
-        sampleCount++;
+        // Wir ignorieren alles unter 10 Watt, um Stillstand zu vermeiden
+        if (pwr > 10 && hr > 0) {
+            totalPowerSum += pwr;
+            totalHrSum += hr;
+            sampleCount++;
+            isCoasting = false;
+        } else {
+            // Optional: Coasting erkennen (kein Power Input)
+            isCoasting = true;
+        }
         
         if (totalHrSum > 0 && sampleCount > 0) {
-            var sessAvgPwr = totalPowerSum / sampleCount;
-            var sessAvgHr = totalHrSum.toFloat() / sampleCount;
+            var sessAvgPwr = safeDiv(totalPowerSum.toFloat(), sampleCount.toFloat());
+            var sessAvgHr = safeDiv(totalHrSum.toFloat(), sampleCount.toFloat());
             
             // Schnitt Absolut
-            avgAbsRatio = sessAvgPwr / sessAvgHr;
+            avgAbsRatio = safeDiv(sessAvgPwr, sessAvgHr);
             
             // Schnitt Normiert
             // Wir berechnen den Schnitt auch hier basierend auf den Durchschnittswerten der Session
             var sessHrNet = (sessAvgHr - effectiveRestHr);
              if (sessHrNet > 1 && hrReserve > 0 && effectiveFtp > 0) {
-                var sessIF = sessAvgPwr / effectiveFtp.toFloat();
-                var sessPctRes = sessHrNet / hrReserve;
-                avgNormRatio = sessIF / sessPctRes;
+                var sessIF = safeDiv(sessAvgPwr, effectiveFtp.toFloat());
+                var sessPctRes = safeDiv(sessHrNet, hrReserve);
+                avgNormRatio = safeDiv(sessIF, sessPctRes);
             }
         }
     }
@@ -321,6 +401,9 @@ class MyDataField extends WatchUi.DataField {
         var bgColor = getBackgroundColor();
         var isDarkMode = (bgColor == Graphics.COLOR_BLACK);
         var fgColor = isDarkMode ? Graphics.COLOR_WHITE : Graphics.COLOR_BLACK;
+        if (isCoasting) {
+            fgColor = Graphics.COLOR_LT_GRAY; //Wenn wir rollen, machen wir die Schrift grau
+        }
 
         dc.setColor(Graphics.COLOR_TRANSPARENT, bgColor);
         dc.clear();
@@ -479,5 +562,19 @@ class MyDataField extends WatchUi.DataField {
         }
         
         return {:text => text, :color => color};
+    }
+
+
+    // Sichere Division: Verhindert "Divide by Zero" Abstürze
+    private function safeDiv(numerator as Float, denominator as Float) as Float {
+        // Prüfung auf Null oder fast Null
+        if (denominator == null) {
+            return 0.0f;
+        }
+        var absDen = (denominator >= 0.0) ? denominator : -denominator;
+        if (absDen < 0.000001) {
+            return 0.0f;
+        }
+        return numerator / denominator;
     }
 }

@@ -14,7 +14,7 @@ class ReactivityManager {
     private const KEY_LAST_UPDATE = "k_last_update_day";
 
     // Konfiguration für das "Lernen"
-    private const LEARNING_PHASE_SAMPLES = 3; // Nach 3 Fahrten zeigen wir Daten
+    private const LEARNING_PHASE_SAMPLES = 5; // Nach 5 Fahrten zeigen wir Daten
     private const HISTORY_WEIGHT = 0.85;      // 85% Historie, 15% neuer Wert (stabil)
 
     // Flüchtige Werte für die aktuelle Session
@@ -24,15 +24,30 @@ class ReactivityManager {
     private var pMaxHr as Number = 190;
     private var pRestHr as Number = 60;
 
+    // --- KONFIGURATION RECOVERY ---
+    private const WORK_THRESHOLD_PCT = 0.85;   // > 85% FTP = Belastung (Scharfschalten)
+    private const RECOVERY_ZONE_PCT = 0.55;    // < 55% FTP = Start Erholung
+    private const CANCEL_THRESHOLD_PCT = 0.65; // > 65% FTP = Abbruch der Messung
+
+    // --- STATUS ---
+    private var userFTP as Number = 250;       // Standard, wird überschrieben
+    private var isSystemArmed = false;         // "Warten auf Erholung"
+    private var isRecovering = false;          // "Messung läuft"
+    private var recoveryStartTime = 0;
+    private var hrAtStart = 0;
+
+    public var lastRecoveryScore = 0;          // Das Ergebnis für die FIT-Datei
+
 // KONSTRUKTOR ERWEITERT
-    function initialize(maxHr as Number, restHr as Number) {
-        updateProfile(maxHr, restHr);
+    function initialize(maxHr as Number, restHr as Number, ftp as Number) {
+        updateProfile(maxHr, restHr, ftp);
     }
 
     // Neue Update Funktion
-    public function updateProfile(maxHr as Number, restHr as Number) {
+    public function updateProfile(maxHr as Number, restHr as Number, ftp as Number) as Void {
         pMaxHr = maxHr;
         pRestHr = restHr;
+        userFTP = ftp; // NEU
     }
 
     // --- 1. DER PHYSIOLOGISCHE FINGERABDRUCK ---
@@ -59,31 +74,44 @@ class ReactivityManager {
         updateBaseline(normalizedSlope);
     }
 
-    // --- 3. DAS GEDÄCHTNIS (STORAGE) ---
+// --- 3. DAS GEDÄCHTNIS (STORAGE) ---
     private function updateBaseline(newValue as Float) as Void {
         var app = Application.getApp();
-        //var storage = app.getStorage();
         
         var baseline = Storage.getValue(KEY_BASELINE_SLOPE);
         var count = Storage.getValue(KEY_SAMPLES_COUNT);
-        
+
         // Initialisierung beim allerersten Start
         if (baseline == null || count == null) {
             baseline = newValue;
             count = 1;
         } else {
-            // Nur ein Update pro Tag? Oder pro Fahrt? 
-            // Für "Apple-Level" nehmen wir jedes gute Event, glätten es aber stark.
+            // Update: Unterscheidung zwischen Lern-Phase und Betriebs-Phase
             
-            // Weighted Moving Average: Verhindert, dass ein Ausreißer die Historie zerstört
-            baseline = (baseline * HISTORY_WEIGHT) + (newValue * (1.0 - HISTORY_WEIGHT));
+            if (count < LEARNING_PHASE_SAMPLES) {
+                // PHASE 1: Das Training (Arithmetic Mean)
+                // Solange wir lernen, gewichten wir alle Fahrten gleich.
+                // Wir rechnen den "echten" Durchschnitt aus:
+                // (Summe aller bisherigen + Neuer Wert) / (Anzahl bisher + 1)
+                
+                var currentSum = baseline * count;
+                baseline = (currentSum + newValue) / (count + 1);
+                
+            } else {
+                // PHASE 2: Der Betrieb (Weighted Moving Average)
+                // Das Training ist abgeschlossen. Jetzt wollen wir Stabilität.
+                // 85% Historie, 15% neuer Wert (Verhindert, dass ein Ausreißer alles zerstört)
+                
+                baseline = (baseline * HISTORY_WEIGHT) + (newValue * (1.0 - HISTORY_WEIGHT));
+            }
+
             count = count + 1;
         }
 
         Storage.setValue(KEY_BASELINE_SLOPE, baseline);
         Storage.setValue(KEY_SAMPLES_COUNT, count);
-        
-        // Debugging für den Simulator
+
+        // Debugging
         System.println("Neuer Baseline Score: " + baseline);
         System.println("Anzahl Samples: " + count);
     }
@@ -145,6 +173,35 @@ class ReactivityManager {
                 "subMessage" => "Training nach Plan",
                 "color" => 0x00AAFF // Blau
             };
+        }
+    }
+
+    public function checkRecovery(pwr as Number, hr as Number, time as Number) as Void {
+        var workWatts = userFTP * WORK_THRESHOLD_PCT;
+        var recWatts = userFTP * RECOVERY_ZONE_PCT;
+        var cancelWatts = userFTP * CANCEL_THRESHOLD_PCT;
+
+        // 1. MESSUNG LÄUFT
+        if (isRecovering) {
+            if (pwr > cancelWatts) { isRecovering = false; isSystemArmed = false; return; }
+
+            if ((time - recoveryStartTime) >= 60) {
+                var diff = hrAtStart - hr;
+                if (diff > 0) { lastRecoveryScore = diff; }
+                isRecovering = false; isSystemArmed = false; // Reset
+            }
+        } 
+        // 2. SCHARF (Wir kommen von hoher Last)
+        else if (isSystemArmed) {
+            if (pwr < recWatts && hr > 120) { // Startbedingung
+                isRecovering = true;
+                recoveryStartTime = time;
+                hrAtStart = hr;
+            }
+        } 
+        // 3. IDLE (Beobachten)
+        else {
+            if (pwr > workWatts) { isSystemArmed = true; }
         }
     }
 }

@@ -56,10 +56,10 @@ class DriftCalculator {
     var bucketSamples = 0;
     const BUCKET_SIZE_SEC = 60; 
 
-    // 5-Minuten Sammler (Für Decoupling)
+    // 3-Minuten Sammler (Für Decoupling)
     private var threeMinPwrSum = 0;
     private var threeMinHrSum = 0;
-    private var threeMinSamples = 0; // Zählt die 60s Blöcke (max 5)
+    private var threeMinSamples = 0; // Zählt die 60s Blöcke (max 3)
     
     // Historie der 5-Minuten EF Werte (Efficiency Factor)
     // Bei 5h Fahrt: 60 Einträge -> Sehr wenig Speicherverbrauch
@@ -121,8 +121,20 @@ class DriftCalculator {
 
     // --- NEU: DECOUPLING LOGIK (TODO 2) ---
     
-    // Nimmt 60s Durchschnittswerte und bündelt sie zu 5-Min Blöcken
+    // Nimmt 60s Durchschnittswerte und bündelt sie zu 3-Min Blöcken
     private function processDecouplingBucket(pwr60s as Number, hr60s as Number) as Void {
+
+        // --- FEATURE 2: Zone 2 Filter ---
+        // Decoupling ist nur valid für Steady State (Aerob).
+        // Wir definieren Zone 2 grob als 55% bis 75% der FTP.
+        
+        var z2min = userFTP * 0.50;
+        var z2max = userFTP * 0.80;
+
+        if (pwr60s < z2min || pwr60s > z2max) {
+            return; // Ignorieren, nicht in Zone 2
+        }
+
         threeMinPwrSum += pwr60s;
         threeMinHrSum += hr60s;
         threeMinSamples++;
@@ -155,7 +167,7 @@ class DriftCalculator {
         var size = efHistory.size();
         
         // Wir brauchen mind. WARMUP + 2 Blöcke für einen Vergleich
-        var warmupBlocks = (WARMUP_MINUTES / 5); // z.B. 4 Blöcke
+        var warmupBlocks = (WARMUP_MINUTES / 3); // z.B. 4 Blöcke
         
         if (size <= (warmupBlocks + 2)) {
             return; // Noch nicht genug Daten

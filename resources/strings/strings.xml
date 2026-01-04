@@ -34,4 +34,12 @@
     <string id="norm_label">IF / %HRR</string>
     <string id="norm_avg_label">Ø IF / %HRR</string>
     <string id="units_ratio">Ratio</string>
+
+    <string id="hrr_label">HR Recovery</string>
+    <string id="units_bpm">bpm</string>
+    
+    <string id="eff_label">Efficiency (J/Beat)</string>
+    <string id="units_jpb">J/b</string>
+    
+    <string id="tau_label">HR Kinetics (Tau)</string>
 </strings>

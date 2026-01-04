@@ -33,5 +33,27 @@
         <fitField id="4" displayInActivitySummary="true" sortOrder="6" precision="2"
             dataLabel="@Strings.decoupling_label" 
             unitLabel="@Strings.units_percent"/>
+
+        <fitField id="7" displayInChart="true" sortOrder="7" precision="0"
+            chartTitle="@Strings.hrr_label" 
+            dataLabel="@Strings.hrr_label"
+            unitLabel="@Strings.units_bpm" 
+            fillColor="#FFA500"/>
+
+        <fitField id="8" displayInChart="true" displayInActivitySummary="true" sortOrder="8" precision="2"
+            chartTitle="@Strings.eff_label" 
+            dataLabel="@Strings.eff_label"
+            unitLabel="@Strings.units_jpb" 
+            fillColor="#800080"/> 
+
+        <fitField id="9" displayInChart="true" sortOrder="9" precision="1"
+            chartTitle="@Strings.tau_label" 
+            dataLabel="@Strings.tau_label"
+            unitLabel="@Strings.units_seconds" 
+            fillColor="#008080"/>
+
+        <fitField id="10" displayInActivitySummary="true" sortOrder="10" precision="1"
+            dataLabel="Algo Version"
+            unitLabel="v"/>
     </fitContributions>
 </resources>

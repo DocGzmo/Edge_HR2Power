@@ -22,39 +22,6 @@
     "precision" : 2,
     "fill-color" : null
   }, {
-    "id" : 2,
-    "chart-visible" : true,
-    "activity-visible" : true,
-    "lap-visible" : false,
-    "chart-title-key" : "drift_label",
-    "label-key" : "drift_label",
-    "unit-label-key" : "units_percent",
-    "sort-order" : 2,
-    "precision" : 1,
-    "fill-color" : "rgba(255, 0, 0, 1.0)"
-  }, {
-    "id" : 3,
-    "chart-visible" : false,
-    "activity-visible" : true,
-    "lap-visible" : false,
-    "chart-title-key" : null,
-    "label-key" : "react_label",
-    "unit-label-key" : "units_score",
-    "sort-order" : 3,
-    "precision" : 1,
-    "fill-color" : null
-  }, {
-    "id" : 4,
-    "chart-visible" : false,
-    "activity-visible" : true,
-    "lap-visible" : false,
-    "chart-title-key" : null,
-    "label-key" : "decoupling_label",
-    "unit-label-key" : "units_percent",
-    "sort-order" : 4,
-    "precision" : 2,
-    "fill-color" : null
-  }, {
     "id" : 5,
     "chart-visible" : true,
     "activity-visible" : false,
@@ -62,7 +29,7 @@
     "chart-title-key" : "norm_graph_title",
     "label-key" : "norm_label",
     "unit-label-key" : "units_ratio",
-    "sort-order" : 5,
+    "sort-order" : 2,
     "precision" : 2,
     "fill-color" : "rgba(0, 255, 0, 1.0)"
   }, {
@@ -73,9 +40,75 @@
     "chart-title-key" : null,
     "label-key" : "norm_avg_label",
     "unit-label-key" : "units_ratio",
+    "sort-order" : 3,
+    "precision" : 2,
+    "fill-color" : null
+  }, {
+    "id" : 2,
+    "chart-visible" : true,
+    "activity-visible" : true,
+    "lap-visible" : false,
+    "chart-title-key" : "drift_label",
+    "label-key" : "drift_label",
+    "unit-label-key" : "units_percent",
+    "sort-order" : 4,
+    "precision" : 1,
+    "fill-color" : "rgba(255, 0, 0, 1.0)"
+  }, {
+    "id" : 3,
+    "chart-visible" : false,
+    "activity-visible" : true,
+    "lap-visible" : false,
+    "chart-title-key" : null,
+    "label-key" : "react_label",
+    "unit-label-key" : "units_score",
+    "sort-order" : 5,
+    "precision" : 1,
+    "fill-color" : null
+  }, {
+    "id" : 4,
+    "chart-visible" : false,
+    "activity-visible" : true,
+    "lap-visible" : false,
+    "chart-title-key" : null,
+    "label-key" : "decoupling_label",
+    "unit-label-key" : "units_percent",
     "sort-order" : 6,
     "precision" : 2,
     "fill-color" : null
+  }, {
+    "id" : 7,
+    "chart-visible" : true,
+    "activity-visible" : false,
+    "lap-visible" : false,
+    "chart-title-key" : "hrr_label",
+    "label-key" : "hrr_label",
+    "unit-label-key" : "units_bpm",
+    "sort-order" : 7,
+    "precision" : 0,
+    "fill-color" : "rgba(255, 165, 0, 1.0)"
+  }, {
+    "id" : 8,
+    "chart-visible" : true,
+    "activity-visible" : true,
+    "lap-visible" : false,
+    "chart-title-key" : "eff_label",
+    "label-key" : "eff_label",
+    "unit-label-key" : "units_jpb",
+    "sort-order" : 8,
+    "precision" : 2,
+    "fill-color" : "rgba(128, 0, 128, 1.0)"
+  }, {
+    "id" : 9,
+    "chart-visible" : true,
+    "activity-visible" : false,
+    "lap-visible" : false,
+    "chart-title-key" : "tau_label",
+    "label-key" : "tau_label",
+    "unit-label-key" : "units_seconds",
+    "sort-order" : 9,
+    "precision" : 1,
+    "fill-color" : "rgba(0, 128, 128, 1.0)"
   } ],
   "strings" : {
     "default" : {
@@ -83,15 +116,21 @@
       "graph_label" : "W/HR Ratio",
       "units_whr" : "W/HR",
       "avg_label" : "Ø W/HR",
+      "norm_graph_title" : "Normierte Effizienz",
+      "norm_label" : "IF / %HRR",
+      "units_ratio" : "Ratio",
+      "norm_avg_label" : "Ø IF / %HRR",
       "drift_label" : "Realtime Drift",
       "units_percent" : "%",
       "react_label" : "Reactivity",
       "units_score" : "Score",
       "decoupling_label" : "Aerobic Decoupling",
-      "norm_graph_title" : "Normierte Effizienz",
-      "norm_label" : "IF / %HRR",
-      "units_ratio" : "Ratio",
-      "norm_avg_label" : "Ø IF / %HRR"
+      "hrr_label" : "HR Recovery",
+      "units_bpm" : "bpm",
+      "eff_label" : "Efficiency (J/Beat)",
+      "units_jpb" : "J/b",
+      "tau_label" : "HR Kinetics (Tau)",
+      "units_seconds" : "s"
     }
   }
 }

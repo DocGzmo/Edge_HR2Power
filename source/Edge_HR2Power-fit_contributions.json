@@ -76,6 +76,17 @@
     "sort-order" : 6,
     "precision" : 2,
     "fill-color" : null
+  }, {
+    "id" : 7,
+    "chart-visible" : true,
+    "activity-visible" : true,
+    "lap-visible" : false,
+    "chart-title-key" : null,
+    "label-key" : "hrr_label",
+    "unit-label-key" : "units_bpm",
+    "sort-order" : 7,
+    "precision" : 0,
+    "fill-color" : "rgba(255, 165, 0, 1.0)"
   }
 ],
   "strings" : {
@@ -92,7 +103,9 @@
       "norm_graph_title" : "Normierte Effizienz",
       "norm_label" : "IF / %HRR",
       "norm_avg_label" : "Ø IF / %HRR",
-      "units_ratio" : "Ratio"
+      "units_ratio" : "Ratio",
+      "hrr_label" : "HR Recovery",
+      "units_bpm" : "bpm"
     }
   }
 }
