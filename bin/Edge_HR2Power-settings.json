@@ -85,6 +85,8 @@
       "units_whr" : "W/HR",
       "set_mode_abs" : "Absolut (W/HR)",
       "set_ftp_prompt" : "Watt (0 = Profil nutzen)",
+      "algo_version_label" : "Algorithmus Version",
+      "version_label" : "v",
       "set_mode_title" : "Anzeige Modus",
       "units_jpb" : "J/b",
       "units_bpm" : "bpm",

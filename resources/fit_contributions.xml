@@ -53,7 +53,7 @@
             fillColor="#008080"/>
 
         <fitField id="10" displayInActivitySummary="true" sortOrder="10" precision="1"
-            dataLabel="Algo Version"
-            unitLabel="v"/>
+            dataLabel="@Strings.algo_version_label"
+            unitLabel="@Strings.version_label"/>
     </fitContributions>
 </resources>

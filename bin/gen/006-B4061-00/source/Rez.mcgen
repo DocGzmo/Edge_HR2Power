@@ -82,6 +82,8 @@ module Rez {
         (:initialized) var units_whr as ResourceId;
         (:initialized) var set_mode_abs as ResourceId;
         (:initialized) var set_ftp_prompt as ResourceId;
+        (:initialized) var algo_version_label as ResourceId;
+        (:initialized) var version_label as ResourceId;
         (:initialized) var set_mode_title as ResourceId;
         (:initialized) var units_jpb as ResourceId;
         (:initialized) var units_bpm as ResourceId;

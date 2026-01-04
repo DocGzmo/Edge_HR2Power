@@ -1,5 +1,5 @@
 <strings xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd">
-    <string id="AppName">HR2POWER</string>
+    <string id="AppName">Aerobic Efficiency Monitor</string>
 
     <string id="label">My Value</string>
 
@@ -15,7 +15,7 @@
     <string id="lag_label">HR Lag</string>
     <string id="units_seconds">s</string>
 
-    <string id="react_label">Reactivity</string>
+    <string id="react_label">Heart Rate Acceleration</string>
     <string id="units_score">Score</string>
     <string id="decoupling_label">Aerobic Decoupling</string>
 
@@ -37,9 +37,13 @@
 
     <string id="hrr_label">HR Recovery</string>
     <string id="units_bpm">bpm</string>
-    
+
     <string id="eff_label">Efficiency (J/Beat)</string>
     <string id="units_jpb">J/b</string>
     
     <string id="tau_label">HR Kinetics (Tau)</string>
+
+    <string id="algo_version_label">Algorithmus Version</string>
+    <string id="version_label">v</string>
+
 </strings>

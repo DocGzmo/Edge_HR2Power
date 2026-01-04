@@ -109,6 +109,17 @@
     "sort-order" : 9,
     "precision" : 1,
     "fill-color" : "rgba(0, 128, 128, 1.0)"
+  }, {
+    "id" : 10,
+    "chart-visible" : false,
+    "activity-visible" : true,
+    "lap-visible" : false,
+    "chart-title-key" : null,
+    "label-key" : "algo_version_label",
+    "unit-label-key" : "version_label",
+    "sort-order" : 10,
+    "precision" : 1,
+    "fill-color" : null
   } ],
   "strings" : {
     "default" : {
@@ -130,7 +141,9 @@
       "eff_label" : "Efficiency (J/Beat)",
       "units_jpb" : "J/b",
       "tau_label" : "HR Kinetics (Tau)",
-      "units_seconds" : "s"
+      "units_seconds" : "s",
+      "algo_version_label" : "Algorithmus Version",
+      "version_label" : "v"
     }
   }
 }
