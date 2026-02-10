@@ -17,6 +17,26 @@ class ReactivityManager {
     private const LEARNING_PHASE_SAMPLES = 5; // Nach 5 Fahrten zeigen wir Daten
     private const HISTORY_WEIGHT = 0.85;      // 85% Historie, 15% neuer Wert (stabil)
 
+    
+    // --- Aerobic Base Score Keys & Config ---
+    private const KEY_AEROBIC_BASE_SCORE = "k_abs_z2"; 
+    
+    // Zone 2 Definition (55% - 75% FTP)
+    private const Z2_MIN_PCT = 0.55; 
+    private const Z2_MAX_PCT = 0.75;
+    private const MIN_DURATION_SAMPLES = 3600; // Erst ab 60 Min wird gewertet
+
+    // Temporäre Sammler für die aktuelle Fahrt
+    private var z2PowerSum as Float = 0.0;
+    private var z2HrSum as Float = 0.0;
+    private var z2SampleCount as Number = 0;
+    private var totalSessionSamples as Number = 0;
+    
+    // Letzter berechneter Score (für Anzeige/FIT)
+    public var currentAerobicBaseScore as Float = 0.0;
+
+
+
     // Flüchtige Werte für die aktuelle Session
     public var currentSessionSlopeNormalized as Float = 0.0;
     public var isDataValid as Boolean = false;
@@ -41,13 +61,18 @@ class ReactivityManager {
 // KONSTRUKTOR ERWEITERT
     function initialize(maxHr as Number, restHr as Number, ftp as Number) {
         updateProfile(maxHr, restHr, ftp);
+        // Lade den gespeicherten Wert beim Start
+        var stored = Storage.getValue(KEY_AEROBIC_BASE_SCORE);
+        if (stored != null) {
+            currentAerobicBaseScore = stored;
+        }
     }
 
     // Neue Update Funktion
     public function updateProfile(maxHr as Number, restHr as Number, ftp as Number) as Void {
         pMaxHr = maxHr;
         pRestHr = restHr;
-        userFTP = ftp; // NEU
+        userFTP = ftp; 
     }
 
     // --- 1. DER PHYSIOLOGISCHE FINGERABDRUCK ---
@@ -112,8 +137,8 @@ class ReactivityManager {
         Storage.setValue(KEY_SAMPLES_COUNT, count);
 
         // Debugging
-        System.println("Neuer Baseline Score: " + baseline);
-        System.println("Anzahl Samples: " + count);
+        //System.println("Neuer Baseline Score: " + baseline);
+        //System.println("Anzahl Samples: " + count);
     }
 
     // --- 4. DAS ERGEBNIS FÜR DIE UI ---
@@ -204,4 +229,70 @@ class ReactivityManager {
             if (pwr > workWatts) { isSystemArmed = true; }
         }
     }
+
+    // --- Z2 DATEN SAMMELN (Wird jede Sekunde aufgerufen) ---
+    public function collectZone2Stats(pwr as Number, hr as Number) as Void {
+        totalSessionSamples++;
+        
+        // Z2 Grenzen berechnen
+        var minW = userFTP * Z2_MIN_PCT;
+        var maxW = userFTP * Z2_MAX_PCT;
+        
+        // Prüfen: Sind wir in Z2 und treten wir (kein Rollen)?
+        if (pwr >= minW && pwr <= maxW && hr > 0) {
+            z2PowerSum += pwr;
+            z2HrSum += hr;
+            z2SampleCount++;
+        }
+    }
+
+    // --- UPDATE & SAVE LOGIK (Wird regelmäßig geprüft) ---
+    // Return: true wenn ein Update stattgefunden hat
+    public function updateAerobicBaseScore(currentDecoupling as Float) as Boolean {
+        
+        // Kriterium A: Mindestdauer der Fahrt (z.B. 60 Min)
+        if (totalSessionSamples < MIN_DURATION_SAMPLES) { return false; }
+        
+        // Kriterium B: War es eine Z2 Fahrt? (> 70% der Zeit in Z2)
+        var z2Percentage = z2SampleCount.toFloat() / totalSessionSamples.toFloat();
+        if (z2Percentage < 0.70) { return false; }
+        
+        // Kriterium C: Stabilität (Decoupling < 5%)
+        // Hinweis: Decoupling ist am Anfang 0, daher erst prüfen wenn DriftCalc valide Werte liefert.
+        // Wir lassen hier milde Werte zu, um Daten zu sammeln.
+        if (currentDecoupling > 5.0) { return false; }
+
+        // Berechnung der heutigen Effizienz (Session Average NUR in Zone 2)
+        var sessionZ2Eff = 0.0;
+        if (z2HrSum > 0) {
+            sessionZ2Eff = z2PowerSum / z2HrSum;
+        } else {
+            return false;
+        }
+
+        // UPDATE DES LANGZEIT-WERTS (EWMA)
+        // Wir holen den gespeicherten Wert
+        var storedScore = Storage.getValue(KEY_AEROBIC_BASE_SCORE);
+        var newScore = 0.0f;
+        
+        if (storedScore == null || storedScore == 0) {
+            newScore = sessionZ2Eff.toFloat(); // Erster Wert überhaupt
+        } else {
+            // 90% Historie, 10% Heute (Langsame Anpassung = Langzeittrend)
+            // Je höher der Historien-Anteil, desto träger/stabiler der Wert.
+            newScore = (storedScore * 0.90) + (sessionZ2Eff * 0.10);
+        }
+        
+        // Speichern (Persistent)
+        Storage.setValue(KEY_AEROBIC_BASE_SCORE, newScore);
+        
+        // Member Variable updaten für FIT File und Anzeige
+        currentAerobicBaseScore = newScore.toFloat();
+        
+        // Debug
+        // System.println("ABS Updated: Session=" + sessionZ2Eff + " NewTrend=" + newScore);
+        
+        return true;
+    }
+
 }

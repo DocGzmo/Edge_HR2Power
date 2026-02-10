@@ -7,13 +7,14 @@ import Toybox.UserProfile;
 import Toybox.Position;
 import Toybox.Application.Properties;
 
-class MyDataField extends WatchUi.DataField {
+class ChargeView extends WatchUi.DataField {
 
     // --- Module ---
     private var driftCalc as DriftCalculator;
     private var reactivityManager as ReactivityManager;
     private var kineticsAnalyzer as HrKineticsAnalyzer;
     private var painter as GraphPainter;
+    private var kineticsPro as HrKineticsPro;
     
     // --- Datenhaltung ---
     private var hrHistory as Array<Float> = [];
@@ -48,9 +49,20 @@ class MyDataField extends WatchUi.DataField {
 
     private var isCoasting as Boolean = false; // Neuer Status
 
+    // Timer um Speicherzugriffe zu begrenzen (wir wollen nicht jede Sekunde speichern)
+    private var absUpdateTimer = 0;
+
+
     // --- Session Drift Tracking (für den Gesamtschnitt) ---
     private var sessionDriftSum as Float = 0.0f;
     private var sessionDriftCount as Number = 0;
+
+    // Lap Trigger Logic
+    private var lastLapCount = 0;
+    hidden var myLapCount = 0;
+    
+    // Timer um das Ergebnis kurz anzuzeigen bevor wir zurückschalten (Für Tau)
+    private var resultDisplayTimer = 0;
 
     // --- VARIABLEN FÜR EFFICIENCY ---
     private var totalWorkJoule as Double = 0.0d; // Double für Präzision bei langen Fahrten
@@ -65,15 +77,17 @@ class MyDataField extends WatchUi.DataField {
     hidden var fitDecouplingField as FitContributor.Field?; // ID 4
     hidden var fitNormGraphField as FitContributor.Field?; // ID 5
     hidden var fitNormAvgField as FitContributor.Field?;   // ID 6
-    hidden var fitHrrField as FitContributor.Field?; // ID 7#
+    hidden var fitHrrField as FitContributor.Field?; // ID 7
     hidden var fitEffField as FitContributor.Field?; // ID 8
     hidden var fitTauField as FitContributor.Field?; // ID 9
+    hidden var fitStepAmpField as FitContributor.Field?; // ID 10
+    hidden var fitAbsField as FitContributor.Field?; // ID 11
 
     // 1. Konstante für deine Version (Hier änderst du, wenn du den Code anpasst)
-    const ALGO_VERSION = 1.1; 
+    const ALGO_VERSION = 1.4; 
     
     // 2. Variable für das Feld
-    hidden var fitVersionField as FitContributor.Field?; // ID 10
+    hidden var fitVersionField as FitContributor.Field?; // ID 12
     private var versionWritten = false; // Damit wir es nur 1x schreiben
 
 
@@ -97,6 +111,7 @@ class MyDataField extends WatchUi.DataField {
         reactivityManager = new ReactivityManager(effectiveMaxHr, effectiveRestHr, effectiveFtp);
         kineticsAnalyzer = new HrKineticsAnalyzer();
         painter = new GraphPainter();
+        kineticsPro = new HrKineticsPro();
 
         // 3. FIT Felder (Identisch wie zuvor)
         fitGraphField = createField("watt_hr_graph", 0, FitContributor.DATA_TYPE_FLOAT, {:mesgType=>FitContributor.MESG_TYPE_RECORD, :units=>"W/HR"});
@@ -109,9 +124,25 @@ class MyDataField extends WatchUi.DataField {
         fitHrrField = createField("hr_recovery", 7, FitContributor.DATA_TYPE_FLOAT, {:mesgType=>FitContributor.MESG_TYPE_RECORD, :units=>"bpm"});
         fitEffField = createField("efficiency_jpb", 8, FitContributor.DATA_TYPE_FLOAT, {:mesgType=>FitContributor.MESG_TYPE_RECORD, :units=>"J/b"});
         fitTauField = createField("kinetics_tau", 9, FitContributor.DATA_TYPE_FLOAT, {:mesgType=>FitContributor.MESG_TYPE_RECORD, :units=>"s"});
-        fitVersionField = createField("algo_version", 10, FitContributor.DATA_TYPE_FLOAT, {:mesgType=>FitContributor.MESG_TYPE_SESSION, :units=>"v"});
+        fitStepAmpField = createField("kinetics_step_amp", 10, FitContributor.DATA_TYPE_FLOAT, {:mesgType=>FitContributor.MESG_TYPE_RECORD, :units=>"W"});
+        fitAbsField = createField("aerobic_base_score", 11, FitContributor.DATA_TYPE_FLOAT, {:mesgType=>FitContributor.MESG_TYPE_SESSION, :units=>"W/HR"});
+        fitVersionField = createField("algo_version", 12, FitContributor.DATA_TYPE_FLOAT, {:mesgType=>FitContributor.MESG_TYPE_SESSION, :units=>"v"});
+
+        // 4. Lap Counts Startwerte Setzen
+        myLapCount = 0;
+        lastLapCount = 0;
     }
 
+    // 1. Diese Funktion feuert automatisch, wenn eine neue Runde beginnt
+    function onTimerLap() {
+        myLapCount += 1;
+    }
+
+    // 2. Diese Funktion setzt den Zähler zurück, wenn die Aktivität gestoppt/resettet wird
+    function onTimerReset() {
+        myLapCount = 0;
+        lastLapCount = 0;
+    }
 
     // Diese Funktion wird aufgerufen, wenn der User die Einstellungen in der App ändert
     // (Achtung: Bei DataFields während der Aktivität oft erst beim Neustart wirksam, aber gut zu haben)
@@ -122,7 +153,7 @@ class MyDataField extends WatchUi.DataField {
         reactivityManager.updateProfile(effectiveMaxHr, effectiveRestHr, effectiveFtp);
     }
 
-    // --- NEUE HILFSFUNKTION ---
+    // --- NEUE HILFSFUNKTION um Nutzerdaten zu laden und FTP, Rest HR und Max HR zu bestimmen---
     private function loadUserData() as Void {
         var profile = UserProfile.getProfile();
         
@@ -178,7 +209,6 @@ class MyDataField extends WatchUi.DataField {
     }
 
     function compute(info as Activity.Info) as Void {
-
         // Sicherheit: Timer-Status prüfen
         // Wir wollen keine Daten verarbeiten, wenn die Uhr pausiert ist (Auto-Pause oder manuell)
         if (info.timerState != Activity.TIMER_STATE_ON) {
@@ -209,7 +239,50 @@ class MyDataField extends WatchUi.DataField {
             // Normiert
             if (fitNormGraphField != null) { fitNormGraphField.setData(curNormRatio); }
             if (fitNormAvgField != null) { fitNormAvgField.setData(avgNormRatio); }
+            
+            // --- B Tau Test ---
 
+            // --- 1. LAP BUTTON TRIGGER ---
+            var currentLaps = (myLapCount != null) ? myLapCount : 0;
+            
+            // Wenn Lap gedrückt wurde (und wir nicht schon im Test sind)
+            if (currentLaps > lastLapCount) {
+                if (kineticsPro.currentState == 0) { // 0 = STATE_IDLE
+                    kineticsPro.armSystem(info.currentPower);
+                }
+                lastLapCount = currentLaps;
+            }
+
+            // --- 2. KINETICS PRO UPDATE ---
+            // Timer runterzählen wenn fertig
+            if (kineticsPro.currentState == 4) { // 4 = STATE_FINISHED
+                resultDisplayTimer++;
+                // Nach 10 Sekunden (bei 1Hz) zurücksetzen
+                if (resultDisplayTimer > 10) {
+                    kineticsPro.reset();
+                    resultDisplayTimer = 0;
+                }
+            } else {
+                // Berechnung nur wenn nicht fertig
+                kineticsPro.compute(info.currentPower, info.currentHeartRate, elapsedTime * 1000); 
+            }
+
+            // --- 3. SPEICHERN ---
+            if (kineticsPro.hasNewTau) {
+                // Nur speichern wenn Qualität OK (>50)
+                if (kineticsPro.qualityScore >= 50) {
+                     if (fitTauField != null) {
+                        fitTauField.setData(kineticsPro.lastTau);
+                     }
+                     // --- NEU: Amplitude mitspeichern ---
+                     if (fitStepAmpField != null) {
+                        fitStepAmpField.setData(kineticsPro.lastAmplitude);
+                     }
+                }
+                kineticsPro.hasNewTau = false; // Flag reset
+            }
+
+            // --- Tau Test Ende ---
             
             // B. Module füttern
             driftCalc.process(elapsedTime, pwr, hr);
@@ -287,15 +360,27 @@ class MyDataField extends WatchUi.DataField {
             if (fitEffField != null) {
                 fitEffField.setData(currentEfficiency);
             }
+
+
+            // --- FEATURE "AEROBIC BASE SCORE" LOGIK ---
+            // 1. Daten Sammeln (Jede Sekunde)
+            reactivityManager.collectZone2Stats(pwr, hr);
             
-            // --- BERECHNUNG FEATURE 2: TAU (Daten abholen) ---
-            // Wir prüfen, ob der Analyzer einen neuen Tau-Wert hat
-            if (kineticsAnalyzer.hasNewTau) {
-                if (fitTauField != null) {
-                    fitTauField.setData(kineticsAnalyzer.lastTau);
+            // 2. Trendberechnung Triggern (Alle 60 Sekunden reicht völlig)
+            absUpdateTimer++;
+            if (absUpdateTimer > 60) {
+                absUpdateTimer = 0;
+                
+                // Wir übergeben das aktuelle Decoupling an den Manager zur Prüfung
+                reactivityManager.updateAerobicBaseScore(driftCalc.currentDecoupling);
+                
+                // 3. In FIT Datei schreiben
+                // Wir schreiben den "Long Term Trend" in das Session File.
+                if (fitAbsField != null && reactivityManager.currentAerobicBaseScore > 0) {
+                    fitAbsField.setData(reactivityManager.currentAerobicBaseScore);
                 }
-                kineticsAnalyzer.hasNewTau = false; // Reset Flag
             }
+
 
             // 4. Einmalig schreiben (sobald die Aktivität läuft)
             if (!versionWritten && fitVersionField != null) {
@@ -411,7 +496,7 @@ class MyDataField extends WatchUi.DataField {
         // 3. Layout Typ bestimmen 
         var layoutType = determineLayoutType(w, h);
 
-        // 4. DATEN AUSWÄHLEN (Das ist neu!)
+        // 4. DATEN AUSWÄHLEN
         var displayValue = 0.0f;
         var displayAvg = 0.0f;
         var displayLabel = "";
@@ -441,13 +526,17 @@ class MyDataField extends WatchUi.DataField {
         // 5. Zeichnen basierend auf Layout
         dc.setColor(fgColor, Graphics.COLOR_TRANSPARENT);
 
+
+
         if (layoutType == LAYOUT_LARGE) {
-            // === GROSS: Alles inkl. Graph ===
-            // ÄNDERUNG: Wir übergeben hier jetzt zusätzlich 'displayLabel'
-            drawMainValues(dc, w, ratioStr, displayLabel, avgStr, driftInfo, statusInfo);
-            
-            // Graph zeichnen (Der Graph zeigt immer den Verlauf des Hauptwertes an)
-            painter.draw(dc, graphHistory, 0, h - 55, w, 40, isDarkMode);
+        // Nur im großen Layout prüfen wir auf den Test-Status
+            if (kineticsPro.currentState != 0) {
+                drawTestOverlay(dc);
+            } else {
+                // Normales großes Layout mit Graph
+                drawMainValues(dc, w, ratioStr, displayLabel, avgStr, driftInfo, statusInfo);
+                painter.draw(dc, graphHistory, 0, h - 45, w, 40, isDarkMode);
+            }
 
         } else if (layoutType == LAYOUT_MEDIUM) {
             // === MITTEL: Alles OHNE Graph ===
@@ -457,9 +546,12 @@ class MyDataField extends WatchUi.DataField {
         } else {
             // === KLEIN: Nur Hauptwert + Status Balken ===
             // Hier brauchen wir das Label oft nicht aus Platzgründen, oder du passt es auch an.
-            drawSmallLayout(dc, w, h, ratioStr, statusInfo);
+            drawSmallLayout(dc, w, h, ratioStr, statusInfo, displayLabel);
         }
+        
     }
+ 
+    
 
     // --- HILFSFUNKTIONEN ---
 
@@ -483,60 +575,106 @@ class MyDataField extends WatchUi.DataField {
         }
     }
 
-    // Zeichnet die Textelemente für Groß und Mittel (Kompromiss-Lösung)
-    private function drawMainValues(dc as Dc, w as Number, ratioStr as String, labelStr as String, avgStr as String, driftInfo as Dictionary, statusInfo as Dictionary) as Void {
-        
-        // 1. Hauptwert (Links oben)
-        dc.setColor(getBackgroundColor() == Graphics.COLOR_WHITE ? Graphics.COLOR_BLACK : Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-        
-        // Der Wert selbst
-        dc.drawText(5, 5, Graphics.FONT_NUMBER_MEDIUM, ratioStr, Graphics.TEXT_JUSTIFY_LEFT); 
-        
-        // ÄNDERUNG: Hier nutzen wir jetzt die Variable 'labelStr' statt des festen Textes "W/HR (15s)" 
-        dc.drawText(5, 45, Graphics.FONT_XTINY, labelStr, Graphics.TEXT_JUSTIFY_LEFT);
+private function drawMainValues(dc as Dc, w as Number, ratioStr as String, labelStr as String, avgStr as String, driftInfo as Dictionary, statusInfo as Dictionary) as Void {
+    var h = dc.getHeight();
+    var isDarkMode = (getBackgroundColor() == Graphics.COLOR_BLACK);
+    var mainColor = isDarkMode ? Graphics.COLOR_WHITE : Graphics.COLOR_BLACK;
 
-        // 2. DASHBOARD (Rechte Seite) - Bleibt gleich
-        var xRight = w - 5;
+    // Font-Höhen für präzises Stacking
+    var fontMediumH = dc.getFontHeight(Graphics.FONT_NUMBER_MEDIUM);
+    var fontSmallH = dc.getFontHeight(Graphics.FONT_SMALL);
 
-        // A) Reactivity Status
-        var statusText = statusInfo["state"];
-        var statusColor = statusInfo["color"];
-        
-        dc.setColor(statusColor, Graphics.COLOR_TRANSPARENT);
-        dc.fillRectangle(w - 12, 8, 8, 20); 
-        dc.drawText(w - 18, 5, Graphics.FONT_MEDIUM, statusText, Graphics.TEXT_JUSTIFY_RIGHT);
+    // --- LINKS: HAUPTWERT & LABEL ---
+    dc.setColor(mainColor, Graphics.COLOR_TRANSPARENT);
+    var yTop = (h * 0.05).toNumber();
+    dc.drawText(5, yTop, Graphics.FONT_NUMBER_MEDIUM, ratioStr, Graphics.TEXT_JUSTIFY_LEFT); 
+    // Label knapp unter den Zahlenwert
+    dc.drawText(5, yTop + (fontMediumH * 0.9).toNumber(), Graphics.FONT_XTINY, labelStr, Graphics.TEXT_JUSTIFY_LEFT);
 
-        // B) Drift Wert
-        var driftText = "Drift: " + driftInfo[:text];
-        var driftColor = driftInfo[:color];
-        
-        dc.setColor(driftColor, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(w - 5, 35, Graphics.FONT_SMALL, driftText, Graphics.TEXT_JUSTIFY_RIGHT);
+    // --- RECHTS: DASHBOARD (Status & Drift) ---
+    // Hier nutzen wir w - 5 als Anker für die rechte Ausrichtung
+    var xRight = w - 5;
+    
+    // A) Reactivity Status (Oben rechts)
+    var statusText = statusInfo["state"];
+    var statusColor = statusInfo["color"];
+    
+    // Status-Balken (kleines Rechteck ganz rechts)
+    var rectW = (w * 0.04).toNumber(); 
+    if (rectW < 4) { rectW = 4; } if (rectW > 10) { rectW = 10; }
+    
+    dc.setColor(statusColor, Graphics.COLOR_TRANSPARENT);
+    dc.fillRectangle(w - rectW - 2, yTop + 5, rectW, (fontMediumH * 0.4).toNumber()); 
+    
+    // Text links neben dem Balken
+    dc.setColor(mainColor, Graphics.COLOR_TRANSPARENT);
+    dc.drawText(w - rectW - 6, yTop, Graphics.FONT_MEDIUM, statusText, Graphics.TEXT_JUSTIFY_RIGHT);
 
-        // 3. Durchschnitt (Mittig / Unten)
-        dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(w/2, 55, Graphics.FONT_XTINY, avgStr, Graphics.TEXT_JUSTIFY_CENTER);
+    // B) Drift Wert (Unter dem Status)
+    var driftText = "Drift: " + driftInfo[:text];
+    var driftColor = driftInfo[:color];
+    
+    dc.setColor(driftColor, Graphics.COLOR_TRANSPARENT);
+    // Y-Position dynamisch unter den Status-Text schieben
+    dc.drawText(xRight, yTop + (fontMediumH * 0.6).toNumber(), Graphics.FONT_SMALL, driftText, Graphics.TEXT_JUSTIFY_RIGHT);
+
+    // --- UNTEN: DURCHSCHNITT ---
+    // Problem: Wenn ein Graph da ist (55px hoch), muss der Durchschnitt DARÜBER stehen
+    dc.setColor(Graphics.COLOR_DK_GRAY, Graphics.COLOR_TRANSPARENT);
+    
+    var yAvg;
+    // Prüfen, ob wir im LARGE Layout sind (wo der Graph gezeichnet wird)
+    if (h > 100) { 
+        // Über dem Graphen (Graph nimmt die unteren ~55px ein)
+        yAvg = h - 55 - dc.getFontHeight(Graphics.FONT_TINY) - 2;
+    } else {
+        // Ohne Graph: Mittig im unteren Bereich
+        yAvg = (h * 0.75).toNumber();
     }
+    
+    dc.drawText(w/2, yAvg, Graphics.FONT_TINY, avgStr, Graphics.TEXT_JUSTIFY_CENTER);
+}
 
     // Zeichnet das minimalistische Layout
-    private function drawSmallLayout(dc as Dc, w as Number, h as Number, ratioStr as String, statusInfo as Dictionary) as Void {
-        var xPos = w / 2;
-        var yPos = (h / 2) - 20; 
-        
-        // Fix für sehr flache Felder
-        if (h > 90) { yPos -= 5; } 
+private function drawSmallLayout(dc as Dc, w as Number, h as Number, ratioStr as String, statusInfo as Dictionary, labelStr as String) as Void {
+    var isDarkMode = (getBackgroundColor() == Graphics.COLOR_BLACK);
+    var mainColor = isDarkMode ? Graphics.COLOR_WHITE : Graphics.COLOR_BLACK;
+    
+    // 1. Balken-Höhe berechnen (8% der Höhe, max 6px bei kleinen Geräten wie 530)
+    var barHeight = (h * 0.08).toNumber();
+    if (barHeight > 6) { barHeight = 6; } 
+    if (barHeight < 2) { barHeight = 2; }
 
-        dc.setColor(getBackgroundColor() == Graphics.COLOR_WHITE ? Graphics.COLOR_BLACK : Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(xPos, yPos, Graphics.FONT_NUMBER_MEDIUM, ratioStr, Graphics.TEXT_JUSTIFY_CENTER);
+    // 2. DEN STATUS-BALKEN ZEICHNEN (Zuerst, damit er im Hintergrund ist)
+    var statusColor = statusInfo["color"];
+    dc.setColor(statusColor, Graphics.COLOR_TRANSPARENT);
+    dc.fillRectangle(0, h - barHeight, w, barHeight);
+
+    // 3. TEXT-BEREICH BERECHNEN
+    // Wir ziehen die barHeight von der verfügbaren Höhe ab
+    var usableHeight = h - barHeight;
+    var xCenter = w / 2;
+    var yCenter = usableHeight / 2;
+
+    dc.setColor(mainColor, Graphics.COLOR_TRANSPARENT);
+
+    if (h > 65) {
+        // Layout für mittlere Höhen (z.B. Edge 1040/1050 4er Layout)
+        // Wir setzen den Hauptwert etwas über die Mitte
+        dc.drawText(xCenter, yCenter - (usableHeight * 0.05), Graphics.FONT_NUMBER_MEDIUM, ratioStr, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
         
-        // STATT TEXT: Farbiger Balken unten für den Status
-        // Das ist super clean und informativ ohne Platz zu verbrauchen
-        var statusColor = statusInfo["color"];
-        
-        // Balken am unteren Rand (5 Pixel hoch)
-        dc.setColor(statusColor, Graphics.COLOR_TRANSPARENT);
-        dc.fillRectangle(0, h - 6, w, 6);
+        // Das Label kommt unter den Hauptwert, aber mit Puffer zum Balken
+        var fontH = dc.getFontHeight(Graphics.FONT_NUMBER_MEDIUM);
+        dc.drawText(xCenter, yCenter + (fontH / 2.5), Graphics.FONT_XTINY, labelStr, Graphics.TEXT_JUSTIFY_CENTER);
+    } else {
+        // Layout für sehr flache Felder (Edge 530/540)
+        // Hier zählt jeder Pixel. Wir zentrieren den Text im verbleibenden Raum.
+        var fontType = (h < 45) ? Graphics.FONT_MEDIUM : Graphics.FONT_NUMBER_MEDIUM;
+        dc.drawText(xCenter, yCenter, fontType, ratioStr, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+        var fontH = dc.getFontHeight(Graphics.FONT_NUMBER_MEDIUM);
+        dc.drawText(xCenter, yCenter + (fontH / 2.5), Graphics.FONT_XTINY, labelStr, Graphics.TEXT_JUSTIFY_CENTER);
     }
+}
 
     // --- LOGIK HELPER ---
 
@@ -563,6 +701,44 @@ class MyDataField extends WatchUi.DataField {
         
         return {:text => text, :color => color};
     }
+
+    // --- NEU: DAS FOKUSSIERTE OVERLAY ---
+    function drawTestOverlay(dc as Dc) {
+        var w = dc.getWidth();
+        var h = dc.getHeight();
+        
+        // Hintergrund komplett schwarz für Fokus
+        dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
+        dc.clear();
+        
+        // 1. Status Text (Oben)
+        dc.setColor(kineticsPro.feedbackColor, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(w/2, 10, Graphics.FONT_MEDIUM, kineticsPro.feedbackString, Graphics.TEXT_JUSTIFY_CENTER);
+        
+        // 2. Visualisierung (Mitte)
+        if (kineticsPro.currentState == 1) { // ARMED
+            // Blinkender oder statischer Hinweis
+            dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(w/2, h/2 - 15, Graphics.FONT_LARGE, "GO!", Graphics.TEXT_JUSTIFY_CENTER);
+        }
+        else if (kineticsPro.currentState == 4) { // FINISHED
+            // Ergebnis Groß
+            dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+            var tauStr = kineticsPro.lastTau.format("%.1f");
+            dc.drawText(w/2, h/2 - 20, Graphics.FONT_NUMBER_HOT, tauStr, Graphics.TEXT_JUSTIFY_CENTER);
+            dc.drawText(w/2, h-30, Graphics.FONT_XTINY, "Quality: " + kineticsPro.qualityScore + "%", Graphics.TEXT_JUSTIFY_CENTER);
+        } 
+        else {
+            // Messung läuft (Rising/Stabilizing) -> Zeige vielleicht den aktuellen Slope oder Power
+            dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(w/2, h/2, Graphics.FONT_LARGE, "Wait...", Graphics.TEXT_JUSTIFY_CENTER);
+        }
+        
+        // 3. Ampel Balken (Unten)
+        dc.setColor(kineticsPro.feedbackColor, Graphics.COLOR_TRANSPARENT);
+        dc.fillRectangle(0, h-10, w, 10);
+    }
+    
 
 
     // Sichere Division: Verhindert "Divide by Zero" Abstürze

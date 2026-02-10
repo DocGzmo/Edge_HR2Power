@@ -26,9 +26,6 @@ class HrKineticsAnalyzer {
     private var timeBuffer as Array<Number> = [];
     private var hrBuffer as Array<Number> = [];
 
-    // Output Variablen
-    public var lastTau = 0.0f;
-    public var hasNewTau = false;
 
     // Interne Hilfsvariablen
     private var hrAtStart = 0; // Puls beim Start der Messung
@@ -190,53 +187,6 @@ class HrKineticsAnalyzer {
             
             self.lastSlope = slope;
             self.hasNewResult = true; // Signal an die View!
-        }
-
-        // --- 2. NEU: TAU BERECHNUNG ---
-        
-        // A) Finde den höchsten Puls im Buffer (HR_End)
-        // Wir nehmen an, dass der Puls steigt (Intervall).
-        var maxHrInBuffer = -1;
-        for(var i=0; i<hrBuffer.size(); i++) {
-            if (hrBuffer[i] > maxHrInBuffer) {
-                maxHrInBuffer = hrBuffer[i];
-            }
-        }
-        
-        var totalDelta = maxHrInBuffer - hrAtStart;
-
-        // Nur berechnen, wenn der Anstieg signifikant war (z.B. > 5 Schläge),
-        // sonst ist das Rauschen zu groß für eine Tau-Berechnung.
-        if (totalDelta > 5) {
-            
-            // B) Das 63% Ziel berechnen
-            // Formel: Start + 0.63 * Delta
-            var targetHr = hrAtStart + (0.63 * totalDelta);
-            
-            // C) Wann wurde dieses Ziel erreicht?
-            // Wir suchen im Buffer nach dem ersten Punkt >= targetHr
-            var tauSeconds = 0.0f;
-            var found = false;
-            
-            for(var i=0; i<hrBuffer.size(); i++) {
-                if (hrBuffer[i] >= targetHr) {
-                    // timeBuffer speichert "dt" (Sekunden seit Start)
-                    tauSeconds = timeBuffer[i].toFloat(); 
-                    found = true;
-                    break; 
-                }
-            }
-            
-            // Fallback: Falls wir es im Buffer knapp nicht erreicht haben, nehmen wir die max Zeit
-            if (!found) {
-                tauSeconds = timeBuffer[timeBuffer.size()-1].toFloat();
-            }
-
-            // Ergebnis speichern
-            self.lastTau = tauSeconds;
-            self.hasNewTau = true;
-            
-            // System.println("Tau Calculated: " + tauSeconds + "s (Delta: " + totalDelta + ")");
         }
 
         isMeasuring = false;

@@ -52,8 +52,18 @@
             unitLabel="@Strings.units_seconds" 
             fillColor="#008080"/>
 
-        <fitField id="10" displayInActivitySummary="true" sortOrder="10" precision="1"
+        <fitField id="10" displayInChart="false" sortOrder="10" precision="0"
+            dataLabel="@Strings.step_amp_label"
+            unitLabel="@Strings.units_watts" 
+            fillColor="#888888"/>
+
+        <fitField id="11" displayInActivitySummary="true" sortOrder="11" precision="2"
+            dataLabel="@Strings.abs_z2_label" 
+            unitLabel="@Strings.units_whr"/>
+
+        <fitField id="12" displayInActivitySummary="true" sortOrder="12" precision="1"
             dataLabel="@Strings.algo_version_label"
             unitLabel="@Strings.version_label"/>
+
     </fitContributions>
 </resources>

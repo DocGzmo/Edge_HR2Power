@@ -2,7 +2,7 @@ import Toybox.Application;
 import Toybox.Lang;
 import Toybox.WatchUi;
 
-class Edge_Data_Field_V1App extends Application.AppBase {
+class ChargeApp extends Application.AppBase {
 
     function initialize() {
         AppBase.initialize();
@@ -18,11 +18,11 @@ class Edge_Data_Field_V1App extends Application.AppBase {
 
     //! Return the initial view of your application here
     function getInitialView() as [Views] or [Views, InputDelegates] {
-        return [ new MyDataField() ];
+        return [ new ChargeView() ];
     }
 
 }
 
-function getApp() as Edge_Data_Field_V1App {
-    return Application.getApp() as Edge_Data_Field_V1App;
+function getApp() as ChargeApp {
+    return Application.getApp() as ChargeApp;
 }

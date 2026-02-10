@@ -1,0 +1,1708 @@
+[ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc"; @line = 1; @symbol_importdef<0> = [Toybox,1,7,13]; @symbol_importdef<1> = [Math,1,14,18]; ]
+import Toybox.Math;
+[ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc"; @line = 2; @symbol_importdef<0> = [Toybox,2,7,13]; @symbol_importdef<1> = [System,2,14,20]; ]
+import Toybox.System;
+[ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc"; @line = 3; @symbol_importdef<0> = [Toybox,3,7,13]; @symbol_importdef<1> = [Lang,3,14,18]; ]
+import Toybox.Lang;
+[ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc"; @line = 5; @symbol_classdef = [HrKineticsPro,5,6,19]; ]
+class HrKineticsPro {
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc"; @line = 5; ]
+    <init> {
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 29 15 ]
+        symbol [ STATE_IDLE %tmp.2 29 30 40 ];
+        %tmp.2 = getv ? :STATE_IDLE;
+        putv self :currentState %tmp.2;
+    }
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc"; @line = 5; ]
+    static
+    <init> {
+    }
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc"; @line = 8; ]
+    static
+    enum {
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc"; @line = 9; @position = 8; @symbol_enumdec = [STATE_IDLE,9,8,18]; ]
+        STATE_IDLE,
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc"; @line = 10; @position = 8; @symbol_enumdec = [STATE_ARMED,10,8,19]; ]
+        STATE_ARMED,
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc"; @line = 11; @position = 8; @symbol_enumdec = [STATE_RISING,11,8,20]; ]
+        STATE_RISING,
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc"; @line = 12; @position = 8; @symbol_enumdec = [STATE_CONFIRMING,12,8,24]; ]
+        STATE_CONFIRMING,
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc"; @line = 13; @position = 8; @symbol_enumdec = [STATE_FINISHED,13,8,22]; ]
+        STATE_FINISHED
+    }
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc"; @line = 16; @position = 15; @symbol_vardef = [lastAmplitude,16,15,28]; @symbol_type<0> = [Float,16,32,37]; ]
+    public
+    var lastAmplitude as Float = 0.0f;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc"; @line = 19; @position = 18; @symbol_constdef = [MIN_WATTS_JUMP,19,18,32]; ]
+    private
+    const MIN_WATTS_JUMP = 30;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc"; @line = 20; @position = 18; @symbol_constdef = [CONFIRM_DURATION,20,18,34]; ]
+    private
+    const CONFIRM_DURATION = 30;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc"; @line = 21; @position = 18; @symbol_constdef = [MIN_DURATION,21,18,30]; ]
+    private
+    const MIN_DURATION = 60;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc"; @line = 22; @position = 18; @symbol_constdef = [PLATEAU_SLOPE_THRESH,22,18,38]; ]
+    private
+    const PLATEAU_SLOPE_THRESH = 0.3;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc"; @line = 25; @position = 18; @symbol_constdef = [SMOOTH_WINDOW,25,18,31]; ]
+    private
+    const SMOOTH_WINDOW = 5;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc"; @line = 26; @position = 18; @symbol_constdef = [START_DETECT_ADD,26,18,34]; ]
+    private
+    const START_DETECT_ADD = 3.0;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc"; @line = 29; @position = 15; @symbol_vardef = [currentState,29,15,27]; ]
+    public
+    var currentState;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc"; @line = 30; @position = 15; @symbol_vardef = [feedbackString,30,15,29]; ]
+    public
+    var feedbackString = "";
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc"; @line = 31; @position = 15; @symbol_vardef = [feedbackColor,31,15,28]; ]
+    public
+    var feedbackColor = 0xFFFFFF;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc"; @line = 32; @position = 15; @symbol_vardef = [qualityScore,32,15,27]; ]
+    public
+    var qualityScore = 0;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc"; @line = 33; @position = 15; @symbol_vardef = [lastTau,33,15,22]; ]
+    public
+    var lastTau = 0.0f;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc"; @line = 34; @position = 15; @symbol_vardef = [hasNewTau,34,15,24]; ]
+    public
+    var hasNewTau = false;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc"; @line = 37; @position = 16; @symbol_vardef = [hrBuffer,37,16,24]; @symbol_type<0> = [Array,37,28,33]; @symbol_type<1> = [Float,37,34,39]; ]
+    private
+    var hrBuffer as Array<Float or Null>;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc"; @line = 38; @position = 16; @symbol_vardef = [timeBuffer,38,16,26]; @symbol_type<0> = [Array,38,30,35]; @symbol_type<1> = [Float,38,36,41]; ]
+    private
+    var timeBuffer as Array<Float or Null>;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc"; @line = 41; @position = 16; @symbol_vardef = [rawHrWindow,41,16,27]; @symbol_type<0> = [Array,41,31,36]; @symbol_type<1> = [Float,41,37,42]; ]
+    private
+    var rawHrWindow as Array<Float or Null>;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc"; @line = 42; @position = 16; @symbol_vardef = [rawWindowIdx,42,16,28]; ]
+    private
+    var rawWindowIdx = 0;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc"; @line = 44; @position = 16; @symbol_vardef = [baselineWatts,44,16,29]; ]
+    private
+    var baselineWatts = 0;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc"; @line = 45; @position = 16; @symbol_vardef = [startTime,45,16,25]; ]
+    private
+    var startTime = 0;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc"; @line = 46; @position = 16; @symbol_vardef = [bufferIndex,46,16,27]; ]
+    private
+    var bufferIndex = 0;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc"; @line = 47; @position = 18; @symbol_constdef = [MAX_BUFFER_SIZE,47,18,33]; ]
+    private
+    const MAX_BUFFER_SIZE = 600;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc"; @line = 49; @position = 16; @symbol_vardef = [stabilityTimer,49,16,30]; ]
+    private
+    var stabilityTimer = 0;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc"; @line = 50; @position = 16; @symbol_vardef = [currentSlope,50,16,28]; ]
+    private
+    var currentSlope = 0.0f;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc"; @line = 52; @symbol_functiondef = [initialize,52,13,23]; ]
+    function initialize() as Void {
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_52_26_58_4_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 54 8 ]
+        symbol [ MAX_BUFFER_SIZE %tmp.3 54 24 39 ];
+        %tmp.3 = getv ? :MAX_BUFFER_SIZE;
+        %tmp.1 = newa %tmp.3;
+        symbol [ hrBuffer ? 54 8 16 ];
+        putv self :hrBuffer %tmp.1;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 55 8 ]
+        symbol [ MAX_BUFFER_SIZE %tmp.6 55 26 41 ];
+        %tmp.6 = getv ? :MAX_BUFFER_SIZE;
+        %tmp.4 = newa %tmp.6;
+        symbol [ timeBuffer ? 55 8 18 ];
+        putv self :timeBuffer %tmp.4;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 56 8 ]
+        symbol [ SMOOTH_WINDOW %tmp.9 56 27 40 ];
+        %tmp.9 = getv ? :SMOOTH_WINDOW;
+        %tmp.7 = newa %tmp.9;
+        symbol [ rawHrWindow ? 56 8 19 ];
+        putv self :rawHrWindow %tmp.7;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 57 8 ]
+        %tmp.10 = self;
+        symbol [ reset %tmp.11 57 8 13 ];
+        %tmp.11 = getv function %tmp.10 :reset;
+        invoke %tmp.10 %tmp.11();
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_52_26_58_4_stop:
+    }
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc"; @line = 61; @symbol_functiondef = [armSystem,61,13,22]; @symbol_param<0> = [currentPower,61,23,35]; ]
+    function armSystem(currentPower) {
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_61_37_69_4_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 62 8 ]
+        %tmp.1 = self;
+        symbol [ reset %tmp.2 62 8 13 ];
+        %tmp.2 = getv function %tmp.1 :reset;
+        invoke %tmp.1 %tmp.2();
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 63 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_63_8_65_8_if_stmt:
+        %tmp.3 = lgetv %currentPower;
+        symbol [ currentPower %tmp.3 63 12 24 ];
+        %tmp.4 = null;
+        %tmp.5 = ne %tmp.3 %tmp.4;
+        bf %tmp.5 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_63_8_65_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_63_8_65_8_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_63_34_65_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 64 12 ]
+        %tmp.6 = lgetv %currentPower;
+        symbol [ currentPower %tmp.6 64 28 40 ];
+        %tmp.7 = as %tmp.6 { (!Null) };
+        symbol [ baselineWatts ? 64 12 25 ];
+        putv self :baselineWatts %tmp.7;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_63_34_65_8_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_63_8_65_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_63_8_65_8_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 66 8 ]
+        symbol [ STATE_ARMED %tmp.9 66 23 34 ];
+        %tmp.9 = getv ? :STATE_ARMED;
+        symbol [ currentState ? 66 8 20 ];
+        putv self :currentState %tmp.9;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 67 8 ]
+        %tmp.10 = "READY (> +";
+        symbol [ MIN_WATTS_JUMP %tmp.12 67 40 54 ];
+        %tmp.12 = getv ? :MIN_WATTS_JUMP;
+        %tmp.13 = add %tmp.10 %tmp.12;
+        %tmp.14 = "W)";
+        %tmp.15 = add %tmp.13 %tmp.14;
+        symbol [ feedbackString ? 67 8 22 ];
+        putv self :feedbackString %tmp.15;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 68 8 ]
+        %tmp.16 = 0xFFFFFF;
+        symbol [ feedbackColor ? 68 8 21 ];
+        putv self :feedbackColor %tmp.16;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_61_37_69_4_stop:
+    }
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc"; @line = 71; @symbol_functiondef = [reset,71,13,18]; ]
+    function reset() {
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_71_21_84_4_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 72 8 ]
+        symbol [ STATE_IDLE %tmp.2 72 23 33 ];
+        %tmp.2 = getv ? :STATE_IDLE;
+        symbol [ currentState ? 72 8 20 ];
+        putv self :currentState %tmp.2;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 73 8 ]
+        %tmp.3 = 0;
+        symbol [ bufferIndex ? 73 8 19 ];
+        putv self :bufferIndex %tmp.3;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 74 8 ]
+        %tmp.4 = 0.0f;
+        symbol [ lastTau ? 74 8 15 ];
+        putv self :lastTau %tmp.4;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 75 8 ]
+        %tmp.5 = 0;
+        symbol [ qualityScore ? 75 8 20 ];
+        putv self :qualityScore %tmp.5;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 76 8 ]
+        %tmp.6 = false;
+        symbol [ hasNewTau ? 76 8 17 ];
+        putv self :hasNewTau %tmp.6;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 77 8 ]
+        %tmp.7 = 0;
+        symbol [ stabilityTimer ? 77 8 22 ];
+        putv self :stabilityTimer %tmp.7;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 78 8 ]
+        %tmp.8 = "";
+        symbol [ feedbackString ? 78 8 22 ];
+        putv self :feedbackString %tmp.8;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 79 8 ]
+        %tmp.9 = 0.0f;
+        symbol [ lastAmplitude ? 79 8 21 ];
+        putv self :lastAmplitude %tmp.9;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 82 8 ]
+        for @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_82_8_82_68_for_test @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_82_8_82_68_for_incr @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_82_8_82_68_for_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_82_8_82_68_for_init:
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_82_8_82_68_for_begin" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_82_8_82_68_for_end" ]
+        %i.1 = local;
+        symbol [ i %i.1 82 16 17 ];
+        %tmp.10 = 0;
+        lputv %i.1 %tmp.10;
+        symbol [ i %i.1 82 16 17 ];
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_82_8_82_68_for_test:
+        %tmp.11 = lgetv %i.1;
+        symbol [ i %tmp.11 82 21 22 ];
+        symbol [ SMOOTH_WINDOW %tmp.13 82 23 36 ];
+        %tmp.13 = getv ? :SMOOTH_WINDOW;
+        %tmp.14 = lt %tmp.11 %tmp.13;
+        bf %tmp.14 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_82_8_82_68_for_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_82_8_82_68_for_begin:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_82_43_82_68_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 82 45 ]
+        symbol [ rawHrWindow %tmp.15 82 45 56 ];
+        %tmp.15 = getv self :rawHrWindow;
+        %tmp.16 = 0.0f;
+        %tmp.17 = lgetv %i.1;
+        symbol [ i %tmp.17 82 57 58 ];
+        aputv %tmp.15 %tmp.17 %tmp.16;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_82_43_82_68_stop:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_82_8_82_68_for_incr:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 82 ]
+        %tmp.20 = lgetv %i.1;
+        symbol [ i %tmp.20 82 38 39 ];
+        %tmp.21 = add %tmp.20 1;
+        lputv %i.1 %tmp.21;
+        symbol [ i %i.1 82 38 39 ];
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_82_8_82_68_for_test;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_82_8_82_68_for_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 83 8 ]
+        %tmp.22 = 0;
+        symbol [ rawWindowIdx ? 83 8 20 ];
+        putv self :rawWindowIdx %tmp.22;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_71_21_84_4_stop:
+    }
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc"; @line = 87; @symbol_functiondef = [compute,87,13,20]; @symbol_param<0> = [currentPower,87,21,33]; @symbol_param<1> = [currentHr,87,35,44]; @symbol_param<2> = [timerTime,87,46,55]; ]
+    function compute(currentPower, currentHr, timerTime) {
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_87_57_155_4_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 89 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_89_8_89_86_if_stmt:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_89_12_89_70_begin:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_89_12_89_49_begin:
+        %tmp.1 = lgetv %currentPower;
+        symbol [ currentPower %tmp.1 89 12 24 ];
+        %tmp.2 = null;
+        %tmp.3 = eq %tmp.1 %tmp.2;
+        bt %tmp.3 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_89_8_89_86_if_true;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_89_36_89_49_false:
+        %tmp.4 = lgetv %currentHr;
+        symbol [ currentHr %tmp.4 89 36 45 ];
+        %tmp.5 = null;
+        %tmp.6 = eq %tmp.4 %tmp.5;
+        push %tmp.6;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_89_36_89_49_end:
+        %tmp.7 = phi [%tmp.3 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_89_12_89_49_begin] [%tmp.6 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_89_36_89_49_false] [%tmp.7 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_89_36_89_49_end];
+        bt %tmp.7 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_89_8_89_86_if_true;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_89_57_89_70_false:
+        %tmp.8 = lgetv %timerTime;
+        symbol [ timerTime %tmp.8 89 57 66 ];
+        %tmp.9 = null;
+        %tmp.10 = eq %tmp.8 %tmp.9;
+        push %tmp.10;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_89_57_89_70_end:
+        %tmp.11 = phi [%tmp.7 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_89_12_89_70_begin] [%tmp.10 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_89_57_89_70_false] [%tmp.11 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_89_57_89_70_end];
+        bf %tmp.11 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_89_8_89_86_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_89_8_89_86_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_89_76_89_86_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 89 78 ]
+        ret ?;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_89_76_89_86_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_89_8_89_86_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_89_8_89_86_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 90 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_90_8_90_84_if_stmt:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_90_12_90_58_begin:
+        symbol [ currentState %tmp.13 90 12 24 ];
+        %tmp.13 = getv ? :currentState;
+        symbol [ STATE_IDLE %tmp.15 90 28 38 ];
+        %tmp.15 = getv ? :STATE_IDLE;
+        %tmp.16 = eq %tmp.13 %tmp.15;
+        bt %tmp.16 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_90_8_90_84_if_true;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_90_42_90_58_false:
+        symbol [ currentState %tmp.18 90 42 54 ];
+        %tmp.18 = getv ? :currentState;
+        symbol [ STATE_FINISHED %tmp.20 90 58 72 ];
+        %tmp.20 = getv ? :STATE_FINISHED;
+        %tmp.21 = eq %tmp.18 %tmp.20;
+        push %tmp.21;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_90_42_90_58_end:
+        %tmp.22 = phi [%tmp.16 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_90_12_90_58_begin] [%tmp.21 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_90_42_90_58_false] [%tmp.22 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_90_42_90_58_end];
+        bf %tmp.22 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_90_8_90_84_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_90_8_90_84_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_90_74_90_84_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 90 76 ]
+        ret ?;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_90_74_90_84_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_90_8_90_84_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_90_8_90_84_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 93 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_93_8_100_8_if_stmt:
+        symbol [ currentState %tmp.24 93 12 24 ];
+        %tmp.24 = getv ? :currentState;
+        symbol [ STATE_ARMED %tmp.26 93 28 39 ];
+        %tmp.26 = getv ? :STATE_ARMED;
+        %tmp.27 = eq %tmp.24 %tmp.26;
+        bf %tmp.27 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_93_8_100_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_93_8_100_8_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_93_41_100_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 94 12 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_94_12_98_12_if_stmt:
+        %tmp.28 = lgetv %currentPower;
+        symbol [ currentPower %tmp.28 94 16 28 ];
+        symbol [ baselineWatts %tmp.30 94 32 45 ];
+        %tmp.30 = getv ? :baselineWatts;
+        symbol [ MIN_WATTS_JUMP %tmp.32 94 48 62 ];
+        %tmp.32 = getv ? :MIN_WATTS_JUMP;
+        %tmp.33 = add %tmp.30 %tmp.32;
+        %tmp.34 = gt %tmp.28 %tmp.33;
+        bf %tmp.34 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_94_12_98_12_if_else_false;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_94_12_98_12_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_94_65_96_12_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 95 16 ]
+        %tmp.35 = self;
+        symbol [ startTest %tmp.36 95 16 25 ];
+        %tmp.36 = getv function %tmp.35 :startTest;
+        %tmp.37 = lgetv %timerTime;
+        symbol [ timerTime %tmp.37 95 26 35 ];
+        %tmp.38 = lgetv %currentHr;
+        symbol [ currentHr %tmp.38 95 37 46 ];
+        %tmp.39 = lgetv %currentPower;
+        symbol [ currentPower %tmp.39 95 48 60 ];
+        invoke %tmp.35 %tmp.36(%tmp.37, %tmp.38, %tmp.39);
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_94_65_96_12_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_94_12_98_12_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_94_12_98_12_if_else_false:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_96_19_98_12_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 97 16 ]
+        symbol [ baselineWatts %tmp.41 97 33 46 ];
+        %tmp.41 = getv ? :baselineWatts;
+        %tmp.42 = 0.9;
+        %tmp.43 = mul %tmp.41 %tmp.42;
+        %tmp.44 = lgetv %currentPower;
+        symbol [ currentPower %tmp.44 97 57 69 ];
+        %tmp.45 = 0.1;
+        %tmp.46 = mul %tmp.44 %tmp.45;
+        %tmp.47 = add %tmp.43 %tmp.46;
+        symbol [ baselineWatts ? 97 16 29 ];
+        putv self :baselineWatts %tmp.47;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_96_19_98_12_stop:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_94_12_98_12_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 99 12 ]
+        ret ?;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_93_41_100_8_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_93_8_100_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_93_8_100_8_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 103 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_103_8_106_8_if_stmt:
+        %tmp.48 = lgetv %currentPower;
+        symbol [ currentPower %tmp.48 103 12 24 ];
+        symbol [ baselineWatts %tmp.50 103 27 40 ];
+        %tmp.50 = getv ? :baselineWatts;
+        %tmp.51 = lt %tmp.48 %tmp.50;
+        bf %tmp.51 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_103_8_106_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_103_8_106_8_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_103_42_106_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 104 12 ]
+        %tmp.52 = self;
+        symbol [ abortTest %tmp.53 104 12 21 ];
+        %tmp.53 = getv function %tmp.52 :abortTest;
+        %tmp.54 = "POWER DROP";
+        invoke %tmp.52 %tmp.53(%tmp.54);
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 105 12 ]
+        ret ?;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_103_42_106_8_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_103_8_106_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_103_8_106_8_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 110 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_87_57_155_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_87_57_155_4_stop" ]
+        %smoothedHr.1 = local;
+        symbol [ smoothedHr %smoothedHr.1 110 12 22 ];
+        %tmp.55 = self;
+        symbol [ updateSmoothing %tmp.56 110 25 40 ];
+        %tmp.56 = getv function %tmp.55 :updateSmoothing;
+        %tmp.57 = lgetv %currentHr;
+        symbol [ currentHr %tmp.57 110 41 50 ];
+        symbol [ toFloat %tmp.58 110 51 58 ];
+        %tmp.58 = getv function %tmp.57 :toFloat;
+        %tmp.59 = invoke %tmp.57 %tmp.58();
+        %tmp.60 = invoke %tmp.55 %tmp.56(%tmp.59);
+        lputv %smoothedHr.1 %tmp.60;
+        symbol [ smoothedHr %smoothedHr.1 110 12 22 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 111 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_87_57_155_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_87_57_155_4_stop" ]
+        %relTime.2 = local;
+        symbol [ relTime %relTime.2 111 12 19 ];
+        %tmp.61 = lgetv %timerTime;
+        symbol [ timerTime %tmp.61 111 23 32 ];
+        symbol [ startTime %tmp.63 111 35 44 ];
+        %tmp.63 = getv ? :startTime;
+        %tmp.64 = sub %tmp.61 %tmp.63;
+        %tmp.65 = 1000.0;
+        %tmp.66 = div %tmp.64 %tmp.65;
+        lputv %relTime.2 %tmp.66;
+        symbol [ relTime %relTime.2 111 12 19 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 113 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_113_8_120_8_if_stmt:
+        symbol [ bufferIndex %tmp.68 113 12 23 ];
+        %tmp.68 = getv ? :bufferIndex;
+        symbol [ MAX_BUFFER_SIZE %tmp.70 113 26 41 ];
+        %tmp.70 = getv ? :MAX_BUFFER_SIZE;
+        %tmp.71 = lt %tmp.68 %tmp.70;
+        bf %tmp.71 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_113_8_120_8_if_else_false;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_113_8_120_8_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_113_43_117_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 114 12 ]
+        symbol [ hrBuffer %tmp.72 114 12 20 ];
+        %tmp.72 = getv self :hrBuffer;
+        %tmp.73 = lgetv %smoothedHr.1;
+        symbol [ smoothedHr %tmp.73 114 36 46 ];
+        symbol [ bufferIndex %tmp.75 114 21 32 ];
+        %tmp.75 = getv ? :bufferIndex;
+        aputv %tmp.72 %tmp.75 %tmp.73;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 115 12 ]
+        symbol [ timeBuffer %tmp.76 115 12 22 ];
+        %tmp.76 = getv self :timeBuffer;
+        %tmp.77 = lgetv %relTime.2;
+        symbol [ relTime %tmp.77 115 38 45 ];
+        symbol [ bufferIndex %tmp.79 115 23 34 ];
+        %tmp.79 = getv ? :bufferIndex;
+        aputv %tmp.76 %tmp.79 %tmp.77;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 116 12 ]
+        symbol [ bufferIndex %tmp.82 116 12 23 ];
+        %tmp.82 = getv ? :bufferIndex;
+        %tmp.83 = add %tmp.82 1;
+        symbol [ bufferIndex ? 116 12 23 ];
+        putv self :bufferIndex dup %tmp.83;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_113_43_117_8_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_113_8_120_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_113_8_120_8_if_else_false:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_117_15_120_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 118 12 ]
+        %tmp.84 = self;
+        symbol [ finalizeMeasurement %tmp.85 118 12 31 ];
+        %tmp.85 = getv function %tmp.84 :finalizeMeasurement;
+        invoke %tmp.84 %tmp.85();
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 119 12 ]
+        ret ?;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_117_15_120_8_stop:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_113_8_120_8_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 124 8 ]
+        %tmp.86 = self;
+        symbol [ calculateSlope %tmp.87 124 23 37 ];
+        %tmp.87 = getv function %tmp.86 :calculateSlope;
+        %tmp.88 = 15;
+        %tmp.89 = invoke %tmp.86 %tmp.87(%tmp.88);
+        symbol [ currentSlope ? 124 8 20 ];
+        putv self :currentSlope %tmp.89;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 126 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_126_8_151_8_if_stmt:
+        symbol [ currentState %tmp.91 126 12 24 ];
+        %tmp.91 = getv ? :currentState;
+        symbol [ STATE_RISING %tmp.93 126 28 40 ];
+        %tmp.93 = getv ? :STATE_RISING;
+        %tmp.94 = eq %tmp.91 %tmp.93;
+        bf %tmp.94 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_126_8_151_8_if_false;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_126_8_151_8_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_126_42_135_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 127 12 ]
+        %tmp.95 = "MEASURING (";
+        %tmp.96 = lgetv %relTime.2;
+        symbol [ relTime %tmp.96 127 45 52 ];
+        symbol [ format %tmp.97 127 53 59 ];
+        %tmp.97 = getv function %tmp.96 :format;
+        %tmp.98 = "%d";
+        %tmp.99 = invoke %tmp.96 %tmp.97(%tmp.98);
+        %tmp.100 = add %tmp.95 %tmp.99;
+        %tmp.101 = "s)";
+        %tmp.102 = add %tmp.100 %tmp.101;
+        symbol [ feedbackString ? 127 12 26 ];
+        putv self :feedbackString %tmp.102;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 128 12 ]
+        %tmp.103 = 0xFFA500;
+        symbol [ feedbackColor ? 128 12 25 ];
+        putv self :feedbackColor %tmp.103;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 131 12 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_131_12_134_12_if_stmt:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_131_16_131_62_begin:
+        %tmp.104 = lgetv %relTime.2;
+        symbol [ relTime %tmp.104 131 16 23 ];
+        symbol [ MIN_DURATION %tmp.106 131 26 38 ];
+        %tmp.106 = getv ? :MIN_DURATION;
+        %tmp.107 = gt %tmp.104 %tmp.106;
+        bf %tmp.107 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_131_12_134_12_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_131_42_131_62_true:
+        %tmp.108 = self;
+        symbol [ abs %tmp.109 131 42 45 ];
+        %tmp.109 = getv function %tmp.108 :abs;
+        symbol [ currentSlope %tmp.111 131 46 58 ];
+        %tmp.111 = getv ? :currentSlope;
+        %tmp.112 = invoke %tmp.108 %tmp.109(%tmp.111);
+        symbol [ PLATEAU_SLOPE_THRESH %tmp.114 131 62 82 ];
+        %tmp.114 = getv ? :PLATEAU_SLOPE_THRESH;
+        %tmp.115 = lt %tmp.112 %tmp.114;
+        push %tmp.115;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_131_42_131_62_end:
+        %tmp.116 = phi [%tmp.107 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_131_16_131_62_begin] [%tmp.115 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_131_42_131_62_true] [%tmp.116 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_131_42_131_62_end];
+        bf %tmp.116 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_131_12_134_12_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_131_12_134_12_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_131_84_134_12_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 132 16 ]
+        symbol [ STATE_CONFIRMING %tmp.118 132 31 47 ];
+        %tmp.118 = getv ? :STATE_CONFIRMING;
+        symbol [ currentState ? 132 16 28 ];
+        putv self :currentState %tmp.118;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 133 16 ]
+        %tmp.119 = 0;
+        symbol [ stabilityTimer ? 133 16 30 ];
+        putv self :stabilityTimer %tmp.119;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_131_84_134_12_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_131_12_134_12_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_131_12_134_12_if_end:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_126_42_135_8_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_126_8_151_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_126_8_151_8_if_false:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 136 13 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_136_13_151_8_if_stmt:
+        symbol [ currentState %tmp.121 136 17 29 ];
+        %tmp.121 = getv ? :currentState;
+        symbol [ STATE_CONFIRMING %tmp.123 136 33 49 ];
+        %tmp.123 = getv ? :STATE_CONFIRMING;
+        %tmp.124 = eq %tmp.121 %tmp.123;
+        bf %tmp.124 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_136_13_151_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_136_13_151_8_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_136_51_151_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 137 12 ]
+        symbol [ stabilityTimer %tmp.127 137 12 26 ];
+        %tmp.127 = getv ? :stabilityTimer;
+        %tmp.128 = add %tmp.127 1;
+        symbol [ stabilityTimer ? 137 12 26 ];
+        putv self :stabilityTimer dup %tmp.128;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 138 12 ]
+        %tmp.129 = "CONFIRM... ";
+        symbol [ CONFIRM_DURATION %tmp.131 138 46 62 ];
+        %tmp.131 = getv ? :CONFIRM_DURATION;
+        symbol [ stabilityTimer %tmp.133 138 65 79 ];
+        %tmp.133 = getv ? :stabilityTimer;
+        %tmp.134 = sub %tmp.131 %tmp.133;
+        %tmp.135 = add %tmp.129 %tmp.134;
+        %tmp.136 = "s";
+        %tmp.137 = add %tmp.135 %tmp.136;
+        symbol [ feedbackString ? 138 12 26 ];
+        putv self :feedbackString %tmp.137;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 139 12 ]
+        %tmp.138 = 0x00FF00;
+        symbol [ feedbackColor ? 139 12 25 ];
+        putv self :feedbackColor %tmp.138;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 142 12 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_142_12_146_12_if_stmt:
+        symbol [ currentSlope %tmp.140 142 16 28 ];
+        %tmp.140 = getv ? :currentSlope;
+        symbol [ PLATEAU_SLOPE_THRESH %tmp.142 142 32 52 ];
+        %tmp.142 = getv ? :PLATEAU_SLOPE_THRESH;
+        %tmp.143 = 2.0;
+        %tmp.144 = mul %tmp.142 %tmp.143;
+        %tmp.145 = gt %tmp.140 %tmp.144;
+        bf %tmp.145 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_142_12_146_12_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_142_12_146_12_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_142_61_146_12_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 143 16 ]
+        symbol [ STATE_RISING %tmp.147 143 31 43 ];
+        %tmp.147 = getv ? :STATE_RISING;
+        symbol [ currentState ? 143 16 28 ];
+        putv self :currentState %tmp.147;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 144 16 ]
+        %tmp.148 = 0;
+        symbol [ stabilityTimer ? 144 16 30 ];
+        putv self :stabilityTimer %tmp.148;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 145 16 ]
+        %tmp.149 = "DRIFT DETECTED";
+        symbol [ feedbackString ? 145 16 30 ];
+        putv self :feedbackString %tmp.149;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_142_61_146_12_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_142_12_146_12_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_142_12_146_12_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 148 12 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_148_12_150_12_if_stmt:
+        symbol [ stabilityTimer %tmp.151 148 16 30 ];
+        %tmp.151 = getv ? :stabilityTimer;
+        symbol [ CONFIRM_DURATION %tmp.153 148 34 50 ];
+        %tmp.153 = getv ? :CONFIRM_DURATION;
+        %tmp.154 = gte %tmp.151 %tmp.153;
+        bf %tmp.154 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_148_12_150_12_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_148_12_150_12_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_148_52_150_12_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 149 16 ]
+        %tmp.155 = self;
+        symbol [ finalizeMeasurement %tmp.156 149 16 35 ];
+        %tmp.156 = getv function %tmp.155 :finalizeMeasurement;
+        invoke %tmp.155 %tmp.156();
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_148_52_150_12_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_148_12_150_12_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_148_12_150_12_if_end:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_136_51_151_8_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_136_13_151_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_136_13_151_8_if_end:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_126_8_151_8_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 154 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_154_8_154_52_if_stmt:
+        %tmp.157 = lgetv %relTime.2;
+        symbol [ relTime %tmp.157 154 12 19 ];
+        %tmp.158 = 240;
+        %tmp.159 = gt %tmp.157 %tmp.158;
+        bf %tmp.159 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_154_8_154_52_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_154_8_154_52_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_154_27_154_52_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 154 29 ]
+        %tmp.160 = self;
+        symbol [ finalizeMeasurement %tmp.161 154 29 48 ];
+        %tmp.161 = getv function %tmp.160 :finalizeMeasurement;
+        invoke %tmp.160 %tmp.161();
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_154_27_154_52_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_154_8_154_52_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_154_8_154_52_if_end:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_87_57_155_4_stop:
+    }
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc"; @line = 159; @symbol_functiondef = [startTest,159,21,30]; @symbol_param<0> = [time,159,31,35]; @symbol_param<1> = [hr,159,37,39]; @symbol_param<2> = [pwr,159,41,44]; ]
+    private
+    function startTest(time, hr, pwr) {
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_159_46_177_4_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 160 8 ]
+        symbol [ STATE_RISING %tmp.2 160 23 35 ];
+        %tmp.2 = getv ? :STATE_RISING;
+        symbol [ currentState ? 160 8 20 ];
+        putv self :currentState %tmp.2;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 161 8 ]
+        %tmp.3 = lgetv %time;
+        symbol [ time %tmp.3 161 20 24 ];
+        symbol [ startTime ? 161 8 17 ];
+        putv self :startTime %tmp.3;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 164 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_164_8_166_8_if_stmt:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_164_12_164_44_begin:
+        %tmp.4 = lgetv %pwr;
+        symbol [ pwr %tmp.4 164 12 15 ];
+        %tmp.5 = null;
+        %tmp.6 = ne %tmp.4 %tmp.5;
+        bf %tmp.6 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_164_8_166_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_164_27_164_44_true:
+        symbol [ baselineWatts %tmp.8 164 27 40 ];
+        %tmp.8 = getv ? :baselineWatts;
+        %tmp.9 = null;
+        %tmp.10 = ne %tmp.8 %tmp.9;
+        push %tmp.10;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_164_27_164_44_end:
+        %tmp.11 = phi [%tmp.6 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_164_12_164_44_begin] [%tmp.10 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_164_27_164_44_true] [%tmp.11 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_164_27_164_44_end];
+        bf %tmp.11 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_164_8_166_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_164_8_166_8_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_164_50_166_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 165 12 ]
+        %tmp.12 = lgetv %pwr;
+        symbol [ pwr %tmp.12 165 29 32 ];
+        %tmp.13 = as %tmp.12 { (!Null) };
+        symbol [ baselineWatts %tmp.15 165 35 48 ];
+        %tmp.15 = getv ? :baselineWatts;
+        %tmp.16 = as %tmp.15 { (!Null) };
+        %tmp.17 = sub %tmp.13 %tmp.16;
+        symbol [ toFloat %tmp.18 165 50 57 ];
+        %tmp.18 = getv function %tmp.17 :toFloat;
+        %tmp.19 = invoke %tmp.17 %tmp.18();
+        symbol [ lastAmplitude ? 165 12 25 ];
+        putv self :lastAmplitude %tmp.19;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_164_50_166_8_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_164_8_166_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_164_8_166_8_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 168 8 ]
+        %tmp.20 = 0;
+        symbol [ bufferIndex ? 168 8 19 ];
+        putv self :bufferIndex %tmp.20;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 171 8 ]
+        for @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_171_8_171_76_for_test @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_171_8_171_76_for_incr @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_171_8_171_76_for_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_171_8_171_76_for_init:
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_171_8_171_76_for_begin" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_171_8_171_76_for_end" ]
+        %i.1 = local;
+        symbol [ i %i.1 171 16 17 ];
+        %tmp.21 = 0;
+        lputv %i.1 %tmp.21;
+        symbol [ i %i.1 171 16 17 ];
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_171_8_171_76_for_test:
+        %tmp.22 = lgetv %i.1;
+        symbol [ i %tmp.22 171 21 22 ];
+        symbol [ SMOOTH_WINDOW %tmp.24 171 23 36 ];
+        %tmp.24 = getv ? :SMOOTH_WINDOW;
+        %tmp.25 = lt %tmp.22 %tmp.24;
+        bf %tmp.25 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_171_8_171_76_for_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_171_8_171_76_for_begin:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_171_43_171_76_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 171 45 ]
+        symbol [ rawHrWindow %tmp.26 171 45 56 ];
+        %tmp.26 = getv self :rawHrWindow;
+        %tmp.27 = lgetv %hr;
+        symbol [ hr %tmp.27 171 62 64 ];
+        symbol [ toFloat %tmp.28 171 65 72 ];
+        %tmp.28 = getv function %tmp.27 :toFloat;
+        %tmp.29 = invoke %tmp.27 %tmp.28();
+        %tmp.30 = lgetv %i.1;
+        symbol [ i %tmp.30 171 57 58 ];
+        aputv %tmp.26 %tmp.30 %tmp.29;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_171_43_171_76_stop:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_171_8_171_76_for_incr:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 171 ]
+        %tmp.33 = lgetv %i.1;
+        symbol [ i %tmp.33 171 38 39 ];
+        %tmp.34 = add %tmp.33 1;
+        lputv %i.1 %tmp.34;
+        symbol [ i %i.1 171 38 39 ];
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_171_8_171_76_for_test;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_171_8_171_76_for_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 174 8 ]
+        symbol [ hrBuffer %tmp.35 174 8 16 ];
+        %tmp.35 = getv self :hrBuffer;
+        %tmp.36 = lgetv %hr;
+        symbol [ hr %tmp.36 174 22 24 ];
+        symbol [ toFloat %tmp.37 174 25 32 ];
+        %tmp.37 = getv function %tmp.36 :toFloat;
+        %tmp.38 = invoke %tmp.36 %tmp.37();
+        %tmp.39 = 0;
+        aputv %tmp.35 %tmp.39 %tmp.38;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 175 8 ]
+        symbol [ timeBuffer %tmp.40 175 8 18 ];
+        %tmp.40 = getv self :timeBuffer;
+        %tmp.41 = 0.0;
+        %tmp.42 = 0;
+        aputv %tmp.40 %tmp.42 %tmp.41;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 176 8 ]
+        symbol [ bufferIndex %tmp.45 176 8 19 ];
+        %tmp.45 = getv ? :bufferIndex;
+        %tmp.46 = add %tmp.45 1;
+        symbol [ bufferIndex ? 176 8 19 ];
+        putv self :bufferIndex dup %tmp.46;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_159_46_177_4_stop:
+    }
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc"; @line = 179; @symbol_functiondef = [updateSmoothing,179,21,36]; @symbol_param<0> = [newVal,179,37,43]; ]
+    private
+    function updateSmoothing(newVal) {
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_179_45_188_4_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 181 8 ]
+        symbol [ rawHrWindow %tmp.1 181 8 19 ];
+        %tmp.1 = getv self :rawHrWindow;
+        %tmp.2 = lgetv %newVal;
+        symbol [ newVal %tmp.2 181 36 42 ];
+        symbol [ rawWindowIdx %tmp.4 181 20 32 ];
+        %tmp.4 = getv ? :rawWindowIdx;
+        aputv %tmp.1 %tmp.4 %tmp.2;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 182 8 ]
+        symbol [ rawWindowIdx %tmp.6 182 24 36 ];
+        %tmp.6 = getv ? :rawWindowIdx;
+        %tmp.7 = 1;
+        %tmp.8 = add %tmp.6 %tmp.7;
+        symbol [ SMOOTH_WINDOW %tmp.10 182 44 57 ];
+        %tmp.10 = getv ? :SMOOTH_WINDOW;
+        %tmp.11 = mod %tmp.8 %tmp.10;
+        symbol [ rawWindowIdx ? 182 8 20 ];
+        putv self :rawWindowIdx %tmp.11;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 185 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_179_45_188_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_179_45_188_4_stop" ]
+        %sum.1 = local;
+        symbol [ sum %sum.1 185 12 15 ];
+        %tmp.12 = 0.0;
+        lputv %sum.1 %tmp.12;
+        symbol [ sum %sum.1 185 12 15 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 186 8 ]
+        for @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_186_8_186_68_for_test @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_186_8_186_68_for_incr @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_186_8_186_68_for_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_186_8_186_68_for_init:
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_186_8_186_68_for_begin" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_186_8_186_68_for_end" ]
+        %i.2 = local;
+        symbol [ i %i.2 186 16 17 ];
+        %tmp.13 = 0;
+        lputv %i.2 %tmp.13;
+        symbol [ i %i.2 186 16 17 ];
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_186_8_186_68_for_test:
+        %tmp.14 = lgetv %i.2;
+        symbol [ i %tmp.14 186 21 22 ];
+        symbol [ SMOOTH_WINDOW %tmp.16 186 23 36 ];
+        %tmp.16 = getv ? :SMOOTH_WINDOW;
+        %tmp.17 = lt %tmp.14 %tmp.16;
+        bf %tmp.17 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_186_8_186_68_for_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_186_8_186_68_for_begin:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_186_43_186_68_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 186 45 ]
+        %tmp.18 = lgetv %sum.1;
+        symbol [ sum %tmp.18 186 45 48 ];
+        symbol [ rawHrWindow %tmp.20 186 52 63 ];
+        %tmp.20 = getv ? :rawHrWindow;
+        %tmp.21 = lgetv %i.2;
+        symbol [ i %tmp.21 186 64 65 ];
+        %tmp.22 = agetv %tmp.20 %tmp.21;
+        %tmp.23 = add %tmp.18 %tmp.22;
+        lputv %sum.1 %tmp.23;
+        symbol [ sum %sum.1 186 45 48 ];
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_186_43_186_68_stop:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_186_8_186_68_for_incr:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 186 ]
+        %tmp.26 = lgetv %i.2;
+        symbol [ i %tmp.26 186 38 39 ];
+        %tmp.27 = add %tmp.26 1;
+        lputv %i.2 %tmp.27;
+        symbol [ i %i.2 186 38 39 ];
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_186_8_186_68_for_test;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_186_8_186_68_for_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 187 8 ]
+        %tmp.28 = lgetv %sum.1;
+        symbol [ sum %tmp.28 187 15 18 ];
+        symbol [ SMOOTH_WINDOW %tmp.30 187 21 34 ];
+        %tmp.30 = getv ? :SMOOTH_WINDOW;
+        %tmp.31 = div %tmp.28 %tmp.30;
+        ret %tmp.31;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_179_45_188_4_stop:
+    }
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc"; @line = 190; @symbol_functiondef = [abortTest,190,21,30]; @symbol_param<0> = [reason,190,31,37]; ]
+    private
+    function abortTest(reason) {
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_190_39_194_4_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 191 8 ]
+        symbol [ STATE_FINISHED %tmp.2 191 23 37 ];
+        %tmp.2 = getv ? :STATE_FINISHED;
+        symbol [ currentState ? 191 8 20 ];
+        putv self :currentState %tmp.2;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 192 8 ]
+        %tmp.3 = lgetv %reason;
+        symbol [ reason %tmp.3 192 25 31 ];
+        symbol [ feedbackString ? 192 8 22 ];
+        putv self :feedbackString %tmp.3;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 193 8 ]
+        %tmp.4 = 0xFF0000;
+        symbol [ feedbackColor ? 193 8 21 ];
+        putv self :feedbackColor %tmp.4;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_190_39_194_4_stop:
+    }
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc"; @line = 196; @symbol_functiondef = [calculateSlope,196,21,35]; @symbol_param<0> = [seconds,196,36,43]; ]
+    private
+    function calculateSlope(seconds) {
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_196_45_215_4_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 197 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_197_8_197_43_if_stmt:
+        symbol [ bufferIndex %tmp.2 197 12 23 ];
+        %tmp.2 = getv ? :bufferIndex;
+        %tmp.3 = 5;
+        %tmp.4 = lt %tmp.2 %tmp.3;
+        bf %tmp.4 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_197_8_197_43_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_197_8_197_43_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_197_29_197_43_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 197 31 ]
+        %tmp.5 = 1.0;
+        ret %tmp.5;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_197_29_197_43_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_197_8_197_43_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_197_8_197_43_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 198 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_196_45_215_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_196_45_215_4_stop" ]
+        %tNow.1 = local;
+        symbol [ tNow %tNow.1 198 12 16 ];
+        symbol [ timeBuffer %tmp.7 198 19 29 ];
+        %tmp.7 = getv ? :timeBuffer;
+        symbol [ bufferIndex %tmp.9 198 30 41 ];
+        %tmp.9 = getv ? :bufferIndex;
+        %tmp.10 = 1;
+        %tmp.11 = sub %tmp.9 %tmp.10;
+        %tmp.12 = agetv %tmp.7 %tmp.11;
+        lputv %tNow.1 %tmp.12;
+        symbol [ tNow %tNow.1 198 12 16 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 201 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_196_45_215_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_196_45_215_4_stop" ]
+        %idxOld.2 = local;
+        symbol [ idxOld %idxOld.2 201 12 18 ];
+        %tmp.13 = -1;
+        lputv %idxOld.2 %tmp.13;
+        symbol [ idxOld %idxOld.2 201 12 18 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 203 8 ]
+        for @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_203_8_208_8_for_test @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_203_8_208_8_for_incr @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_203_8_208_8_for_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_203_8_208_8_for_init:
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_203_8_208_8_for_begin" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_203_8_208_8_for_end" ]
+        %i.3 = local;
+        symbol [ i %i.3 203 16 17 ];
+        symbol [ bufferIndex %tmp.15 203 20 31 ];
+        %tmp.15 = getv ? :bufferIndex;
+        %tmp.16 = 2;
+        %tmp.17 = sub %tmp.15 %tmp.16;
+        lputv %i.3 %tmp.17;
+        symbol [ i %i.3 203 16 17 ];
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_203_8_208_8_for_test:
+        %tmp.18 = lgetv %i.3;
+        symbol [ i %tmp.18 203 35 36 ];
+        %tmp.19 = 0;
+        %tmp.20 = gte %tmp.18 %tmp.19;
+        bf %tmp.20 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_203_8_208_8_for_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_203_8_208_8_for_begin:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_203_48_208_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 204 12 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_204_12_207_12_if_stmt:
+        %tmp.21 = lgetv %tNow.1;
+        symbol [ tNow %tmp.21 204 17 21 ];
+        symbol [ timeBuffer %tmp.23 204 24 34 ];
+        %tmp.23 = getv ? :timeBuffer;
+        %tmp.24 = lgetv %i.3;
+        symbol [ i %tmp.24 204 35 36 ];
+        %tmp.25 = agetv %tmp.23 %tmp.24;
+        %tmp.26 = sub %tmp.21 %tmp.25;
+        %tmp.27 = lgetv %seconds;
+        symbol [ seconds %tmp.27 204 42 49 ];
+        %tmp.28 = gte %tmp.26 %tmp.27;
+        bf %tmp.28 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_204_12_207_12_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_204_12_207_12_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_204_51_207_12_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 205 16 ]
+        %tmp.29 = lgetv %i.3;
+        symbol [ i %tmp.29 205 25 26 ];
+        lputv %idxOld.2 %tmp.29;
+        symbol [ idxOld %idxOld.2 205 16 22 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 206 16 ]
+        goto break @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_203_8_208_8_for_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_204_51_207_12_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_204_12_207_12_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_204_12_207_12_if_end:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_203_48_208_8_stop:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_203_8_208_8_for_incr:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 203 ]
+        %tmp.32 = lgetv %i.3;
+        symbol [ i %tmp.32 203 43 44 ];
+        %tmp.33 = sub %tmp.32 1;
+        lputv %i.3 %tmp.33;
+        symbol [ i %i.3 203 43 44 ];
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_203_8_208_8_for_test;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_203_8_208_8_for_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 210 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_210_8_210_40_if_stmt:
+        %tmp.34 = lgetv %idxOld.2;
+        symbol [ idxOld %tmp.34 210 12 18 ];
+        %tmp.35 = -1;
+        %tmp.36 = eq %tmp.34 %tmp.35;
+        bf %tmp.36 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_210_8_210_40_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_210_8_210_40_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_210_26_210_40_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 210 28 ]
+        %tmp.37 = 1.0;
+        ret %tmp.37;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_210_26_210_40_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_210_8_210_40_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_210_8_210_40_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 212 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_196_45_215_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_196_45_215_4_stop" ]
+        %dy.4 = local;
+        symbol [ dy %dy.4 212 12 14 ];
+        symbol [ hrBuffer %tmp.39 212 17 25 ];
+        %tmp.39 = getv ? :hrBuffer;
+        symbol [ bufferIndex %tmp.41 212 26 37 ];
+        %tmp.41 = getv ? :bufferIndex;
+        %tmp.42 = 1;
+        %tmp.43 = sub %tmp.41 %tmp.42;
+        %tmp.44 = agetv %tmp.39 %tmp.43;
+        symbol [ hrBuffer %tmp.46 212 43 51 ];
+        %tmp.46 = getv ? :hrBuffer;
+        %tmp.47 = lgetv %idxOld.2;
+        symbol [ idxOld %tmp.47 212 52 58 ];
+        %tmp.48 = agetv %tmp.46 %tmp.47;
+        %tmp.49 = sub %tmp.44 %tmp.48;
+        lputv %dy.4 %tmp.49;
+        symbol [ dy %dy.4 212 12 14 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 213 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_196_45_215_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_196_45_215_4_stop" ]
+        %dt.5 = local;
+        symbol [ dt %dt.5 213 12 14 ];
+        %tmp.50 = lgetv %tNow.1;
+        symbol [ tNow %tmp.50 213 17 21 ];
+        symbol [ timeBuffer %tmp.52 213 24 34 ];
+        %tmp.52 = getv ? :timeBuffer;
+        %tmp.53 = lgetv %idxOld.2;
+        symbol [ idxOld %tmp.53 213 35 41 ];
+        %tmp.54 = agetv %tmp.52 %tmp.53;
+        %tmp.55 = sub %tmp.50 %tmp.54;
+        lputv %dt.5 %tmp.55;
+        symbol [ dt %dt.5 213 12 14 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 214 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_214_15_214_38_begin:
+        %tmp.56 = lgetv %dt.5;
+        symbol [ dt %tmp.56 214 16 18 ];
+        %tmp.57 = 0;
+        %tmp.58 = gt %tmp.56 %tmp.57;
+        bf %tmp.58 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_214_15_214_38_else_false;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_214_15_214_38_true:
+        %tmp.59 = lgetv %dy.4;
+        symbol [ dy %tmp.59 214 27 29 ];
+        %tmp.60 = lgetv %dt.5;
+        symbol [ dt %tmp.60 214 32 34 ];
+        %tmp.61 = div %tmp.59 %tmp.60;
+        push %tmp.61;
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_214_15_214_38_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_214_15_214_38_else_false:
+        %tmp.62 = 0.0;
+        push %tmp.62;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_214_15_214_38_end:
+        %tmp.63 = phi [%tmp.58 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_214_15_214_38_begin] [%tmp.61 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_214_15_214_38_true] [%tmp.62 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_214_15_214_38_else_false] [%tmp.63 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_214_15_214_38_end];
+        ret %tmp.63;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_196_45_215_4_stop:
+    }
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc"; @line = 219; @symbol_functiondef = [finalizeMeasurement,219,21,40]; ]
+    private
+    function finalizeMeasurement() {
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_219_43_317_4_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 220 8 ]
+        symbol [ STATE_FINISHED %tmp.2 220 23 37 ];
+        %tmp.2 = getv ? :STATE_FINISHED;
+        symbol [ currentState ? 220 8 20 ];
+        putv self :currentState %tmp.2;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 222 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_222_8_225_8_if_stmt:
+        symbol [ bufferIndex %tmp.4 222 12 23 ];
+        %tmp.4 = getv ? :bufferIndex;
+        %tmp.5 = 30;
+        %tmp.6 = lt %tmp.4 %tmp.5;
+        bf %tmp.6 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_222_8_225_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_222_8_225_8_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_222_30_225_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 223 12 ]
+        %tmp.7 = self;
+        symbol [ abortTest %tmp.8 223 12 21 ];
+        %tmp.8 = getv function %tmp.7 :abortTest;
+        %tmp.9 = "TOO SHORT";
+        invoke %tmp.7 %tmp.8(%tmp.9);
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 224 12 ]
+        ret ?;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_222_30_225_8_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_222_8_225_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_222_8_225_8_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 229 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_219_43_317_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_219_43_317_4_stop" ]
+        %searchIdxLimit.1 = local;
+        symbol [ searchIdxLimit %searchIdxLimit.1 229 12 26 ];
+        %tmp.10 = 15;
+        lputv %searchIdxLimit.1 %tmp.10;
+        symbol [ searchIdxLimit %searchIdxLimit.1 229 12 26 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 230 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_230_8_230_79_if_stmt:
+        %tmp.11 = lgetv %searchIdxLimit.1;
+        symbol [ searchIdxLimit %tmp.11 230 12 26 ];
+        symbol [ bufferIndex %tmp.13 230 30 41 ];
+        %tmp.13 = getv ? :bufferIndex;
+        %tmp.14 = gte %tmp.11 %tmp.13;
+        bf %tmp.14 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_230_8_230_79_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_230_8_230_79_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_230_43_230_79_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 230 45 ]
+        symbol [ bufferIndex %tmp.16 230 62 73 ];
+        %tmp.16 = getv ? :bufferIndex;
+        %tmp.17 = 1;
+        %tmp.18 = sub %tmp.16 %tmp.17;
+        lputv %searchIdxLimit.1 %tmp.18;
+        symbol [ searchIdxLimit %searchIdxLimit.1 230 45 59 ];
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_230_43_230_79_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_230_8_230_79_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_230_8_230_79_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 232 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_219_43_317_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_219_43_317_4_stop" ]
+        %minVal.2 = local;
+        symbol [ minVal %minVal.2 232 12 18 ];
+        %tmp.19 = 999.0;
+        lputv %minVal.2 %tmp.19;
+        symbol [ minVal %minVal.2 232 12 18 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 233 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_219_43_317_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_219_43_317_4_stop" ]
+        %minIdx.3 = local;
+        symbol [ minIdx %minIdx.3 233 12 18 ];
+        %tmp.20 = 0;
+        lputv %minIdx.3 %tmp.20;
+        symbol [ minIdx %minIdx.3 233 12 18 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 236 8 ]
+        for @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_236_8_241_8_for_test @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_236_8_241_8_for_incr @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_236_8_241_8_for_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_236_8_241_8_for_init:
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_236_8_241_8_for_begin" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_236_8_241_8_for_end" ]
+        %i.4 = local;
+        symbol [ i %i.4 236 16 17 ];
+        %tmp.21 = 0;
+        lputv %i.4 %tmp.21;
+        symbol [ i %i.4 236 16 17 ];
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_236_8_241_8_for_test:
+        %tmp.22 = lgetv %i.4;
+        symbol [ i %tmp.22 236 21 22 ];
+        %tmp.23 = lgetv %searchIdxLimit.1;
+        symbol [ searchIdxLimit %tmp.23 236 24 38 ];
+        %tmp.24 = lte %tmp.22 %tmp.23;
+        bf %tmp.24 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_236_8_241_8_for_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_236_8_241_8_for_begin:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_236_45_241_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 237 12 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_237_12_240_12_if_stmt:
+        symbol [ hrBuffer %tmp.26 237 16 24 ];
+        %tmp.26 = getv ? :hrBuffer;
+        %tmp.27 = lgetv %i.4;
+        symbol [ i %tmp.27 237 25 26 ];
+        %tmp.28 = agetv %tmp.26 %tmp.27;
+        %tmp.29 = lgetv %minVal.2;
+        symbol [ minVal %tmp.29 237 30 36 ];
+        %tmp.30 = lt %tmp.28 %tmp.29;
+        bf %tmp.30 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_237_12_240_12_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_237_12_240_12_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_237_38_240_12_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 238 16 ]
+        symbol [ hrBuffer %tmp.32 238 25 33 ];
+        %tmp.32 = getv ? :hrBuffer;
+        %tmp.33 = lgetv %i.4;
+        symbol [ i %tmp.33 238 34 35 ];
+        %tmp.34 = agetv %tmp.32 %tmp.33;
+        lputv %minVal.2 %tmp.34;
+        symbol [ minVal %minVal.2 238 16 22 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 239 16 ]
+        %tmp.35 = lgetv %i.4;
+        symbol [ i %tmp.35 239 25 26 ];
+        lputv %minIdx.3 %tmp.35;
+        symbol [ minIdx %minIdx.3 239 16 22 ];
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_237_38_240_12_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_237_12_240_12_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_237_12_240_12_if_end:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_236_45_241_8_stop:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_236_8_241_8_for_incr:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 236 ]
+        %tmp.38 = lgetv %i.4;
+        symbol [ i %tmp.38 236 40 41 ];
+        %tmp.39 = add %tmp.38 1;
+        lputv %i.4 %tmp.39;
+        symbol [ i %i.4 236 40 41 ];
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_236_8_241_8_for_test;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_236_8_241_8_for_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 244 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_219_43_317_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_219_43_317_4_stop" ]
+        %startThreshold.5 = local;
+        symbol [ startThreshold %startThreshold.5 244 12 26 ];
+        %tmp.40 = lgetv %minVal.2;
+        symbol [ minVal %tmp.40 244 29 35 ];
+        symbol [ START_DETECT_ADD %tmp.42 244 38 54 ];
+        %tmp.42 = getv ? :START_DETECT_ADD;
+        %tmp.43 = add %tmp.40 %tmp.42;
+        lputv %startThreshold.5 %tmp.43;
+        symbol [ startThreshold %startThreshold.5 244 12 26 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 245 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_219_43_317_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_219_43_317_4_stop" ]
+        %idxRise.6 = local;
+        symbol [ idxRise %idxRise.6 245 12 19 ];
+        %tmp.44 = -1;
+        lputv %idxRise.6 %tmp.44;
+        symbol [ idxRise %idxRise.6 245 12 19 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 247 8 ]
+        for @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_247_8_252_8_for_test @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_247_8_252_8_for_incr @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_247_8_252_8_for_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_247_8_252_8_for_init:
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_247_8_252_8_for_begin" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_247_8_252_8_for_end" ]
+        %i.7 = local;
+        symbol [ i %i.7 247 16 17 ];
+        %tmp.45 = lgetv %minIdx.3;
+        symbol [ minIdx %tmp.45 247 18 24 ];
+        lputv %i.7 %tmp.45;
+        symbol [ i %i.7 247 16 17 ];
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_247_8_252_8_for_test:
+        %tmp.46 = lgetv %i.7;
+        symbol [ i %tmp.46 247 26 27 ];
+        symbol [ bufferIndex %tmp.48 247 28 39 ];
+        %tmp.48 = getv ? :bufferIndex;
+        %tmp.49 = lt %tmp.46 %tmp.48;
+        bf %tmp.49 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_247_8_252_8_for_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_247_8_252_8_for_begin:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_247_46_252_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 248 12 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_248_12_251_12_if_stmt:
+        symbol [ hrBuffer %tmp.51 248 16 24 ];
+        %tmp.51 = getv ? :hrBuffer;
+        %tmp.52 = lgetv %i.7;
+        symbol [ i %tmp.52 248 25 26 ];
+        %tmp.53 = agetv %tmp.51 %tmp.52;
+        %tmp.54 = lgetv %startThreshold.5;
+        symbol [ startThreshold %tmp.54 248 31 45 ];
+        %tmp.55 = gte %tmp.53 %tmp.54;
+        bf %tmp.55 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_248_12_251_12_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_248_12_251_12_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_248_47_251_12_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 249 16 ]
+        %tmp.56 = lgetv %i.7;
+        symbol [ i %tmp.56 249 26 27 ];
+        lputv %idxRise.6 %tmp.56;
+        symbol [ idxRise %idxRise.6 249 16 23 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 250 16 ]
+        goto break @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_247_8_252_8_for_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_248_47_251_12_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_248_12_251_12_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_248_12_251_12_if_end:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_247_46_252_8_stop:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_247_8_252_8_for_incr:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 247 ]
+        %tmp.59 = lgetv %i.7;
+        symbol [ i %tmp.59 247 41 42 ];
+        %tmp.60 = add %tmp.59 1;
+        lputv %i.7 %tmp.60;
+        symbol [ i %i.7 247 41 42 ];
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_247_8_252_8_for_test;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_247_8_252_8_for_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 254 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_254_8_257_8_if_stmt:
+        %tmp.61 = lgetv %idxRise.6;
+        symbol [ idxRise %tmp.61 254 12 19 ];
+        %tmp.62 = -1;
+        %tmp.63 = eq %tmp.61 %tmp.62;
+        bf %tmp.63 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_254_8_257_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_254_8_257_8_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_254_27_257_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 255 12 ]
+        %tmp.64 = self;
+        symbol [ abortTest %tmp.65 255 12 21 ];
+        %tmp.65 = getv function %tmp.64 :abortTest;
+        %tmp.66 = "NO RISE";
+        invoke %tmp.64 %tmp.65(%tmp.66);
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 256 12 ]
+        ret ?;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_254_27_257_8_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_254_8_257_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_254_8_257_8_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 259 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_219_43_317_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_219_43_317_4_stop" ]
+        %tStart.8 = local;
+        symbol [ tStart %tStart.8 259 12 18 ];
+        symbol [ timeBuffer %tmp.68 259 21 31 ];
+        %tmp.68 = getv ? :timeBuffer;
+        %tmp.69 = lgetv %idxRise.6;
+        symbol [ idxRise %tmp.69 259 32 39 ];
+        %tmp.70 = agetv %tmp.68 %tmp.69;
+        lputv %tStart.8 %tmp.70;
+        symbol [ tStart %tStart.8 259 12 18 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 260 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_219_43_317_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_219_43_317_4_stop" ]
+        %hBase.9 = local;
+        symbol [ hBase %hBase.9 260 12 17 ];
+        symbol [ hrBuffer %tmp.72 260 20 28 ];
+        %tmp.72 = getv ? :hrBuffer;
+        %tmp.73 = lgetv %idxRise.6;
+        symbol [ idxRise %tmp.73 260 29 36 ];
+        %tmp.74 = agetv %tmp.72 %tmp.73;
+        lputv %hBase.9 %tmp.74;
+        symbol [ hBase %hBase.9 260 12 17 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 264 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_219_43_317_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_219_43_317_4_stop" ]
+        %winSize.10 = local;
+        symbol [ winSize %winSize.10 264 12 19 ];
+        %tmp.75 = 30;
+        lputv %winSize.10 %tmp.75;
+        symbol [ winSize %winSize.10 264 12 19 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 265 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_219_43_317_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_219_43_317_4_stop" ]
+        %sumPlat.11 = local;
+        symbol [ sumPlat %sumPlat.11 265 12 19 ];
+        %tmp.76 = 0.0;
+        lputv %sumPlat.11 %tmp.76;
+        symbol [ sumPlat %sumPlat.11 265 12 19 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 266 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_219_43_317_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_219_43_317_4_stop" ]
+        %cntPlat.12 = local;
+        symbol [ cntPlat %cntPlat.12 266 12 19 ];
+        %tmp.77 = 0;
+        lputv %cntPlat.12 %tmp.77;
+        symbol [ cntPlat %cntPlat.12 266 12 19 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 267 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_219_43_317_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_219_43_317_4_stop" ]
+        %tEnd.13 = local;
+        symbol [ tEnd %tEnd.13 267 12 16 ];
+        symbol [ timeBuffer %tmp.79 267 19 29 ];
+        %tmp.79 = getv ? :timeBuffer;
+        symbol [ bufferIndex %tmp.81 267 30 41 ];
+        %tmp.81 = getv ? :bufferIndex;
+        %tmp.82 = 1;
+        %tmp.83 = sub %tmp.81 %tmp.82;
+        %tmp.84 = agetv %tmp.79 %tmp.83;
+        lputv %tEnd.13 %tmp.84;
+        symbol [ tEnd %tEnd.13 267 12 16 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 269 8 ]
+        for @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_269_8_273_8_for_test @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_269_8_273_8_for_incr @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_269_8_273_8_for_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_269_8_273_8_for_init:
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_269_8_273_8_for_begin" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_269_8_273_8_for_end" ]
+        %i.14 = local;
+        symbol [ i %i.14 269 16 17 ];
+        symbol [ bufferIndex %tmp.86 269 18 29 ];
+        %tmp.86 = getv ? :bufferIndex;
+        %tmp.87 = 1;
+        %tmp.88 = sub %tmp.86 %tmp.87;
+        lputv %i.14 %tmp.88;
+        symbol [ i %i.14 269 16 17 ];
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_269_8_273_8_for_test:
+        %tmp.89 = lgetv %i.14;
+        symbol [ i %tmp.89 269 33 34 ];
+        %tmp.90 = 0;
+        %tmp.91 = gte %tmp.89 %tmp.90;
+        bf %tmp.91 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_269_8_273_8_for_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_269_8_273_8_for_begin:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_269_44_273_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 270 12 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_270_12_270_59_if_stmt:
+        %tmp.92 = lgetv %tEnd.13;
+        symbol [ tEnd %tmp.92 270 17 21 ];
+        symbol [ timeBuffer %tmp.94 270 24 34 ];
+        %tmp.94 = getv ? :timeBuffer;
+        %tmp.95 = lgetv %i.14;
+        symbol [ i %tmp.95 270 35 36 ];
+        %tmp.96 = agetv %tmp.94 %tmp.95;
+        %tmp.97 = sub %tmp.92 %tmp.96;
+        %tmp.98 = lgetv %winSize.10;
+        symbol [ winSize %tmp.98 270 41 48 ];
+        %tmp.99 = gt %tmp.97 %tmp.98;
+        bf %tmp.99 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_270_12_270_59_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_270_12_270_59_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_270_50_270_59_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 270 52 ]
+        goto break @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_269_8_273_8_for_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_270_50_270_59_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_270_12_270_59_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_270_12_270_59_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 271 12 ]
+        %tmp.100 = lgetv %sumPlat.11;
+        symbol [ sumPlat %tmp.100 271 12 19 ];
+        symbol [ hrBuffer %tmp.102 271 23 31 ];
+        %tmp.102 = getv ? :hrBuffer;
+        %tmp.103 = lgetv %i.14;
+        symbol [ i %tmp.103 271 32 33 ];
+        %tmp.104 = agetv %tmp.102 %tmp.103;
+        %tmp.105 = add %tmp.100 %tmp.104;
+        lputv %sumPlat.11 %tmp.105;
+        symbol [ sumPlat %sumPlat.11 271 12 19 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 272 12 ]
+        %tmp.108 = lgetv %cntPlat.12;
+        symbol [ cntPlat %tmp.108 272 12 19 ];
+        %tmp.109 = add %tmp.108 1;
+        lputv %cntPlat.12 %tmp.109;
+        symbol [ cntPlat %cntPlat.12 272 12 19 ];
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_269_44_273_8_stop:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_269_8_273_8_for_incr:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 269 ]
+        %tmp.112 = lgetv %i.14;
+        symbol [ i %tmp.112 269 39 40 ];
+        %tmp.113 = sub %tmp.112 1;
+        lputv %i.14 %tmp.113;
+        symbol [ i %i.14 269 39 40 ];
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_269_8_273_8_for_test;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_269_8_273_8_for_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 274 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_219_43_317_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_219_43_317_4_stop" ]
+        %hFinal.15 = local;
+        symbol [ hFinal %hFinal.15 274 12 18 ];
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_274_21_274_81_begin:
+        %tmp.114 = lgetv %cntPlat.12;
+        symbol [ cntPlat %tmp.114 274 22 29 ];
+        %tmp.115 = 0;
+        %tmp.116 = gt %tmp.114 %tmp.115;
+        bf %tmp.116 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_274_21_274_81_else_false;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_274_21_274_81_true:
+        %tmp.117 = lgetv %sumPlat.11;
+        symbol [ sumPlat %tmp.117 274 38 45 ];
+        %tmp.118 = lgetv %cntPlat.12;
+        symbol [ cntPlat %tmp.118 274 48 55 ];
+        %tmp.119 = div %tmp.117 %tmp.118;
+        push %tmp.119;
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_274_21_274_81_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_274_21_274_81_else_false:
+        symbol [ hrBuffer %tmp.121 274 59 67 ];
+        %tmp.121 = getv ? :hrBuffer;
+        symbol [ bufferIndex %tmp.123 274 68 79 ];
+        %tmp.123 = getv ? :bufferIndex;
+        %tmp.124 = 1;
+        %tmp.125 = sub %tmp.123 %tmp.124;
+        %tmp.126 = agetv %tmp.121 %tmp.125;
+        push %tmp.126;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_274_21_274_81_end:
+        %tmp.127 = phi [%tmp.116 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_274_21_274_81_begin] [%tmp.119 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_274_21_274_81_true] [%tmp.126 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_274_21_274_81_else_false] [%tmp.127 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_274_21_274_81_end];
+        lputv %hFinal.15 %tmp.127;
+        symbol [ hFinal %hFinal.15 274 12 18 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 278 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_219_43_317_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_219_43_317_4_stop" ]
+        %amplitude.16 = local;
+        symbol [ amplitude %amplitude.16 278 12 21 ];
+        %tmp.128 = lgetv %hFinal.15;
+        symbol [ hFinal %tmp.128 278 24 30 ];
+        %tmp.129 = lgetv %hBase.9;
+        symbol [ hBase %tmp.129 278 33 38 ];
+        %tmp.130 = sub %tmp.128 %tmp.129;
+        lputv %amplitude.16 %tmp.130;
+        symbol [ amplitude %amplitude.16 278 12 21 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 279 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_279_8_282_8_if_stmt:
+        %tmp.131 = lgetv %amplitude.16;
+        symbol [ amplitude %tmp.131 279 12 21 ];
+        %tmp.132 = 10.0;
+        %tmp.133 = lt %tmp.131 %tmp.132;
+        bf %tmp.133 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_279_8_282_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_279_8_282_8_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_279_30_282_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 280 12 ]
+        %tmp.134 = self;
+        symbol [ abortTest %tmp.135 280 12 21 ];
+        %tmp.135 = getv function %tmp.134 :abortTest;
+        %tmp.136 = "LOW AMP (";
+        %tmp.137 = lgetv %amplitude.16;
+        symbol [ amplitude %tmp.137 280 36 45 ];
+        symbol [ format %tmp.138 280 46 52 ];
+        %tmp.138 = getv function %tmp.137 :format;
+        %tmp.139 = "%.0f";
+        %tmp.140 = invoke %tmp.137 %tmp.138(%tmp.139);
+        %tmp.141 = add %tmp.136 %tmp.140;
+        %tmp.142 = ")";
+        %tmp.143 = add %tmp.141 %tmp.142;
+        invoke %tmp.134 %tmp.135(%tmp.143);
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 281 12 ]
+        ret ?;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_279_30_282_8_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_279_8_282_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_279_8_282_8_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 284 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_219_43_317_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_219_43_317_4_stop" ]
+        %targetHr.17 = local;
+        symbol [ targetHr %targetHr.17 284 12 20 ];
+        %tmp.144 = lgetv %hBase.9;
+        symbol [ hBase %tmp.144 284 23 28 ];
+        %tmp.145 = 0.632;
+        %tmp.146 = lgetv %amplitude.16;
+        symbol [ amplitude %tmp.146 284 40 49 ];
+        %tmp.147 = mul %tmp.145 %tmp.146;
+        %tmp.148 = add %tmp.144 %tmp.147;
+        lputv %targetHr.17 %tmp.148;
+        symbol [ targetHr %targetHr.17 284 12 20 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 287 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_219_43_317_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_219_43_317_4_stop" ]
+        %idx63.18 = local;
+        symbol [ idx63 %idx63.18 287 12 17 ];
+        %tmp.149 = -1;
+        lputv %idx63.18 %tmp.149;
+        symbol [ idx63 %idx63.18 287 12 17 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 288 8 ]
+        for @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_288_8_293_8_for_test @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_288_8_293_8_for_incr @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_288_8_293_8_for_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_288_8_293_8_for_init:
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_288_8_293_8_for_begin" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_288_8_293_8_for_end" ]
+        %i.19 = local;
+        symbol [ i %i.19 288 16 17 ];
+        %tmp.150 = lgetv %idxRise.6;
+        symbol [ idxRise %tmp.150 288 18 25 ];
+        lputv %i.19 %tmp.150;
+        symbol [ i %i.19 288 16 17 ];
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_288_8_293_8_for_test:
+        %tmp.151 = lgetv %i.19;
+        symbol [ i %tmp.151 288 27 28 ];
+        symbol [ bufferIndex %tmp.153 288 29 40 ];
+        %tmp.153 = getv ? :bufferIndex;
+        %tmp.154 = lt %tmp.151 %tmp.153;
+        bf %tmp.154 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_288_8_293_8_for_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_288_8_293_8_for_begin:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_288_47_293_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 289 12 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_289_12_292_12_if_stmt:
+        symbol [ hrBuffer %tmp.156 289 16 24 ];
+        %tmp.156 = getv ? :hrBuffer;
+        %tmp.157 = lgetv %i.19;
+        symbol [ i %tmp.157 289 25 26 ];
+        %tmp.158 = agetv %tmp.156 %tmp.157;
+        %tmp.159 = lgetv %targetHr.17;
+        symbol [ targetHr %tmp.159 289 31 39 ];
+        %tmp.160 = gte %tmp.158 %tmp.159;
+        bf %tmp.160 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_289_12_292_12_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_289_12_292_12_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_289_41_292_12_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 290 16 ]
+        %tmp.161 = lgetv %i.19;
+        symbol [ i %tmp.161 290 24 25 ];
+        lputv %idx63.18 %tmp.161;
+        symbol [ idx63 %idx63.18 290 16 21 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 291 16 ]
+        goto break @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_288_8_293_8_for_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_289_41_292_12_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_289_12_292_12_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_289_12_292_12_if_end:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_288_47_293_8_stop:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_288_8_293_8_for_incr:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 288 ]
+        %tmp.164 = lgetv %i.19;
+        symbol [ i %tmp.164 288 42 43 ];
+        %tmp.165 = add %tmp.164 1;
+        lputv %i.19 %tmp.165;
+        symbol [ i %i.19 288 42 43 ];
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_288_8_293_8_for_test;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_288_8_293_8_for_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 295 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_295_8_300_8_if_stmt:
+        %tmp.166 = lgetv %idx63.18;
+        symbol [ idx63 %tmp.166 295 12 17 ];
+        %tmp.167 = -1;
+        %tmp.168 = eq %tmp.166 %tmp.167;
+        bf %tmp.168 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_295_8_300_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_295_8_300_8_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_295_25_300_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 298 12 ]
+        symbol [ bufferIndex %tmp.170 298 20 31 ];
+        %tmp.170 = getv ? :bufferIndex;
+        %tmp.171 = 1;
+        %tmp.172 = sub %tmp.170 %tmp.171;
+        lputv %idx63.18 %tmp.172;
+        symbol [ idx63 %idx63.18 298 12 17 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 299 12 ]
+        %tmp.173 = 0;
+        symbol [ qualityScore ? 299 12 24 ];
+        putv self :qualityScore %tmp.173;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_295_25_300_8_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_295_8_300_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_295_8_300_8_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 302 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_219_43_317_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_219_43_317_4_stop" ]
+        %t63.20 = local;
+        symbol [ t63 %t63.20 302 12 15 ];
+        symbol [ timeBuffer %tmp.175 302 18 28 ];
+        %tmp.175 = getv ? :timeBuffer;
+        %tmp.176 = lgetv %idx63.18;
+        symbol [ idx63 %tmp.176 302 29 34 ];
+        %tmp.177 = agetv %tmp.175 %tmp.176;
+        lputv %t63.20 %tmp.177;
+        symbol [ t63 %t63.20 302 12 15 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 305 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_219_43_317_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_219_43_317_4_stop" ]
+        %tau.21 = local;
+        symbol [ tau %tau.21 305 12 15 ];
+        %tmp.178 = lgetv %t63.20;
+        symbol [ t63 %tmp.178 305 18 21 ];
+        %tmp.179 = lgetv %tStart.8;
+        symbol [ tStart %tmp.179 305 24 30 ];
+        %tmp.180 = sub %tmp.178 %tmp.179;
+        lputv %tau.21 %tmp.180;
+        symbol [ tau %tau.21 305 12 15 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 307 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_307_8_307_36_if_stmt:
+        %tmp.181 = lgetv %tau.21;
+        symbol [ tau %tmp.181 307 12 15 ];
+        %tmp.182 = 5.0;
+        %tmp.183 = lt %tmp.181 %tmp.182;
+        bf %tmp.183 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_307_8_307_36_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_307_8_307_36_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_307_23_307_36_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 307 25 ]
+        %tmp.184 = 0.0;
+        lputv %tau.21 %tmp.184;
+        symbol [ tau %tau.21 307 25 28 ];
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_307_23_307_36_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_307_8_307_36_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_307_8_307_36_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 309 8 ]
+        %tmp.185 = lgetv %tau.21;
+        symbol [ tau %tmp.185 309 18 21 ];
+        symbol [ lastTau ? 309 8 15 ];
+        putv self :lastTau %tmp.185;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 310 8 ]
+        %tmp.186 = true;
+        symbol [ hasNewTau ? 310 8 17 ];
+        putv self :hasNewTau %tmp.186;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 313 8 ]
+        %tmp.187 = self;
+        symbol [ calculateQualityScore %tmp.188 313 8 29 ];
+        %tmp.188 = getv function %tmp.187 :calculateQualityScore;
+        %tmp.189 = lgetv %tau.21;
+        symbol [ tau %tmp.189 313 30 33 ];
+        %tmp.190 = lgetv %amplitude.16;
+        symbol [ amplitude %tmp.190 313 35 44 ];
+        invoke %tmp.187 %tmp.188(%tmp.189, %tmp.190);
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 315 8 ]
+        %tmp.191 = "TAU: ";
+        symbol [ lastTau %tmp.193 315 35 42 ];
+        %tmp.193 = getv ? :lastTau;
+        symbol [ format %tmp.194 315 43 49 ];
+        %tmp.194 = getv function %tmp.193 :format;
+        %tmp.195 = "%.1f";
+        %tmp.196 = invoke %tmp.193 %tmp.194(%tmp.195);
+        %tmp.197 = add %tmp.191 %tmp.196;
+        %tmp.198 = "s";
+        %tmp.199 = add %tmp.197 %tmp.198;
+        symbol [ feedbackString ? 315 8 22 ];
+        putv self :feedbackString %tmp.199;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 316 8 ]
+        %tmp.200 = 0x00AAFF;
+        symbol [ feedbackColor ? 316 8 21 ];
+        putv self :feedbackColor %tmp.200;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_219_43_317_4_stop:
+    }
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc"; @line = 319; @symbol_functiondef = [calculateQualityScore,319,21,42]; @symbol_param<0> = [tau,319,43,46]; @symbol_param<1> = [amp,319,48,51]; ]
+    private
+    function calculateQualityScore(tau, amp) {
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_319_53_325_4_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 320 8 ]
+        %tmp.1 = 100;
+        symbol [ qualityScore ? 320 8 20 ];
+        putv self :qualityScore %tmp.1;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 322 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_322_8_322_45_if_stmt:
+        %tmp.2 = lgetv %amp;
+        symbol [ amp %tmp.2 322 12 15 ];
+        %tmp.3 = 5.0;
+        %tmp.4 = lt %tmp.2 %tmp.3;
+        bf %tmp.4 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_322_8_322_45_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_322_8_322_45_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_322_23_322_45_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 322 25 ]
+        symbol [ qualityScore %tmp.5 322 25 37 ];
+        %tmp.5 = getv self :qualityScore;
+        %tmp.6 = 30;
+        %tmp.7 = sub %tmp.5 %tmp.6;
+        symbol [ qualityScore ? 322 25 37 ];
+        putv self :qualityScore dup %tmp.7;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_322_23_322_45_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_322_8_322_45_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_322_8_322_45_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 323 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_323_8_323_56_if_stmt:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_323_12_323_30_begin:
+        %tmp.8 = lgetv %tau;
+        symbol [ tau %tmp.8 323 12 15 ];
+        %tmp.9 = 15;
+        %tmp.10 = lt %tmp.8 %tmp.9;
+        bt %tmp.10 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_323_8_323_56_if_true;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_323_24_323_30_false:
+        %tmp.11 = lgetv %tau;
+        symbol [ tau %tmp.11 323 24 27 ];
+        %tmp.12 = 90;
+        %tmp.13 = gt %tmp.11 %tmp.12;
+        push %tmp.13;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_323_24_323_30_end:
+        %tmp.14 = phi [%tmp.10 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_323_12_323_30_begin] [%tmp.13 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_323_24_323_30_false] [%tmp.14 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_323_24_323_30_end];
+        bf %tmp.14 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_323_8_323_56_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_323_8_323_56_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_323_34_323_56_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 323 36 ]
+        symbol [ qualityScore %tmp.15 323 36 48 ];
+        %tmp.15 = getv self :qualityScore;
+        %tmp.16 = 20;
+        %tmp.17 = sub %tmp.15 %tmp.16;
+        symbol [ qualityScore ? 323 36 48 ];
+        putv self :qualityScore dup %tmp.17;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_323_34_323_56_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_323_8_323_56_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_323_8_323_56_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 324 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_324_8_324_50_if_stmt:
+        symbol [ qualityScore %tmp.19 324 12 24 ];
+        %tmp.19 = getv ? :qualityScore;
+        %tmp.20 = 0;
+        %tmp.21 = lt %tmp.19 %tmp.20;
+        bf %tmp.21 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_324_8_324_50_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_324_8_324_50_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_324_30_324_50_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 324 32 ]
+        %tmp.22 = 0;
+        symbol [ qualityScore ? 324 32 44 ];
+        putv self :qualityScore %tmp.22;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_324_30_324_50_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_324_8_324_50_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_324_8_324_50_if_end:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_319_53_325_4_stop:
+    }
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc"; @line = 327; @symbol_functiondef = [abs,327,21,24]; @symbol_param<0> = [val,327,25,28]; ]
+    private
+    function abs(val) {
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_327_30_329_4_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc" 328 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_328_15_328_34_begin:
+        %tmp.1 = lgetv %val;
+        symbol [ val %tmp.1 328 16 19 ];
+        %tmp.2 = 0;
+        %tmp.3 = lt %tmp.1 %tmp.2;
+        bf %tmp.3 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_328_15_328_34_else_false;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_328_15_328_34_true:
+        %tmp.4 = lgetv %val;
+        symbol [ val %tmp.4 328 28 31 ];
+        %tmp.5 = sub 0 %tmp.4;
+        push %tmp.5;
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_328_15_328_34_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_328_15_328_34_else_false:
+        %tmp.6 = lgetv %val;
+        symbol [ val %tmp.6 328 34 37 ];
+        push %tmp.6;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_328_15_328_34_end:
+        %tmp.7 = phi [%tmp.3 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_328_15_328_34_begin] [%tmp.5 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_328_15_328_34_true] [%tmp.6 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_328_15_328_34_else_false] [%tmp.7 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_328_15_328_34_end];
+        ret %tmp.7;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrKineticsPro_mc_327_30_329_4_stop:
+    }
+}
+[ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrKineticsPro.mc"; @line = 1; ]
+<init> {
+}

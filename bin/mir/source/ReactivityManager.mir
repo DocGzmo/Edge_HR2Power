@@ -34,436 +34,474 @@ class ReactivityManager {
     [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc"; @line = 18; @position = 18; @symbol_constdef = [HISTORY_WEIGHT,18,18,32]; ]
     private
     const HISTORY_WEIGHT = 0.85;
-    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc"; @line = 21; @position = 15; @symbol_vardef = [currentSessionSlopeNormalized,21,15,44]; @symbol_type<0> = [Float,21,48,53]; ]
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc"; @line = 22; @position = 18; @symbol_constdef = [KEY_AEROBIC_BASE_SCORE,22,18,40]; ]
+    private
+    const KEY_AEROBIC_BASE_SCORE = "k_abs_z2";
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc"; @line = 25; @position = 18; @symbol_constdef = [Z2_MIN_PCT,25,18,28]; ]
+    private
+    const Z2_MIN_PCT = 0.55;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc"; @line = 26; @position = 18; @symbol_constdef = [Z2_MAX_PCT,26,18,28]; ]
+    private
+    const Z2_MAX_PCT = 0.75;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc"; @line = 27; @position = 18; @symbol_constdef = [MIN_DURATION_SAMPLES,27,18,38]; ]
+    private
+    const MIN_DURATION_SAMPLES = 3600;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc"; @line = 30; @position = 16; @symbol_vardef = [z2PowerSum,30,16,26]; @symbol_type<0> = [Float,30,30,35]; ]
+    private
+    var z2PowerSum as Float = 0.0;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc"; @line = 31; @position = 16; @symbol_vardef = [z2HrSum,31,16,23]; @symbol_type<0> = [Float,31,27,32]; ]
+    private
+    var z2HrSum as Float = 0.0;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc"; @line = 32; @position = 16; @symbol_vardef = [z2SampleCount,32,16,29]; @symbol_type<0> = [Number,32,33,39]; ]
+    private
+    var z2SampleCount as Number = 0;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc"; @line = 33; @position = 16; @symbol_vardef = [totalSessionSamples,33,16,35]; @symbol_type<0> = [Number,33,39,45]; ]
+    private
+    var totalSessionSamples as Number = 0;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc"; @line = 36; @position = 15; @symbol_vardef = [currentAerobicBaseScore,36,15,38]; @symbol_type<0> = [Float,36,42,47]; ]
+    public
+    var currentAerobicBaseScore as Float = 0.0;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc"; @line = 41; @position = 15; @symbol_vardef = [currentSessionSlopeNormalized,41,15,44]; @symbol_type<0> = [Float,41,48,53]; ]
     public
     var currentSessionSlopeNormalized as Float = 0.0;
-    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc"; @line = 22; @position = 15; @symbol_vardef = [isDataValid,22,15,26]; @symbol_type<0> = [Boolean,22,30,37]; ]
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc"; @line = 42; @position = 15; @symbol_vardef = [isDataValid,42,15,26]; @symbol_type<0> = [Boolean,42,30,37]; ]
     public
     var isDataValid as Boolean = false;
-    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc"; @line = 24; @position = 16; @symbol_vardef = [pMaxHr,24,16,22]; @symbol_type<0> = [Number,24,26,32]; ]
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc"; @line = 44; @position = 16; @symbol_vardef = [pMaxHr,44,16,22]; @symbol_type<0> = [Number,44,26,32]; ]
     private
     var pMaxHr as Number = 190;
-    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc"; @line = 25; @position = 16; @symbol_vardef = [pRestHr,25,16,23]; @symbol_type<0> = [Number,25,27,33]; ]
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc"; @line = 45; @position = 16; @symbol_vardef = [pRestHr,45,16,23]; @symbol_type<0> = [Number,45,27,33]; ]
     private
     var pRestHr as Number = 60;
-    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc"; @line = 28; @position = 18; @symbol_constdef = [WORK_THRESHOLD_PCT,28,18,36]; ]
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc"; @line = 48; @position = 18; @symbol_constdef = [WORK_THRESHOLD_PCT,48,18,36]; ]
     private
     const WORK_THRESHOLD_PCT = 0.85;
-    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc"; @line = 29; @position = 18; @symbol_constdef = [RECOVERY_ZONE_PCT,29,18,35]; ]
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc"; @line = 49; @position = 18; @symbol_constdef = [RECOVERY_ZONE_PCT,49,18,35]; ]
     private
     const RECOVERY_ZONE_PCT = 0.55;
-    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc"; @line = 30; @position = 18; @symbol_constdef = [CANCEL_THRESHOLD_PCT,30,18,38]; ]
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc"; @line = 50; @position = 18; @symbol_constdef = [CANCEL_THRESHOLD_PCT,50,18,38]; ]
     private
     const CANCEL_THRESHOLD_PCT = 0.65;
-    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc"; @line = 33; @position = 16; @symbol_vardef = [userFTP,33,16,23]; @symbol_type<0> = [Number,33,27,33]; ]
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc"; @line = 53; @position = 16; @symbol_vardef = [userFTP,53,16,23]; @symbol_type<0> = [Number,53,27,33]; ]
     private
     var userFTP as Number = 250;
-    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc"; @line = 34; @position = 16; @symbol_vardef = [isSystemArmed,34,16,29]; ]
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc"; @line = 54; @position = 16; @symbol_vardef = [isSystemArmed,54,16,29]; ]
     private
     var isSystemArmed = false;
-    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc"; @line = 35; @position = 16; @symbol_vardef = [isRecovering,35,16,28]; ]
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc"; @line = 55; @position = 16; @symbol_vardef = [isRecovering,55,16,28]; ]
     private
     var isRecovering = false;
-    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc"; @line = 36; @position = 16; @symbol_vardef = [recoveryStartTime,36,16,33]; ]
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc"; @line = 56; @position = 16; @symbol_vardef = [recoveryStartTime,56,16,33]; ]
     private
     var recoveryStartTime = 0;
-    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc"; @line = 37; @position = 16; @symbol_vardef = [hrAtStart,37,16,25]; ]
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc"; @line = 57; @position = 16; @symbol_vardef = [hrAtStart,57,16,25]; ]
     private
     var hrAtStart = 0;
-    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc"; @line = 39; @position = 15; @symbol_vardef = [lastRecoveryScore,39,15,32]; ]
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc"; @line = 59; @position = 15; @symbol_vardef = [lastRecoveryScore,59,15,32]; ]
     public
     var lastRecoveryScore = 0;
-    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc"; @line = 42; @symbol_functiondef = [initialize,42,13,23]; @symbol_param<0> = [maxHr,42,24,29]; @symbol_param<0>_type<0> = [Number,42,33,39]; @symbol_param<1> = [restHr,42,41,47]; @symbol_param<1>_type<0> = [Number,42,51,57]; @symbol_param<2> = [ftp,42,59,62]; @symbol_param<2>_type<0> = [Number,42,66,72]; ]
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc"; @line = 62; @symbol_functiondef = [initialize,62,13,23]; @symbol_param<0> = [maxHr,62,24,29]; @symbol_param<0>_type<0> = [Number,62,33,39]; @symbol_param<1> = [restHr,62,41,47]; @symbol_param<1>_type<0> = [Number,62,51,57]; @symbol_param<2> = [ftp,62,59,62]; @symbol_param<2>_type<0> = [Number,62,66,72]; ]
     function initialize(maxHr as Number, restHr as Number, ftp as Number) as Void {
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_42_74_44_4_start:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 43 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_62_74_69_4_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 63 8 ]
         %tmp.1 = self;
-        symbol [ updateProfile %tmp.2 43 8 21 ];
+        symbol [ updateProfile %tmp.2 63 8 21 ];
         %tmp.2 = getv function %tmp.1 :updateProfile;
         %tmp.3 = lgetv %maxHr;
-        symbol [ maxHr %tmp.3 43 22 27 ];
+        symbol [ maxHr %tmp.3 63 22 27 ];
         %tmp.4 = lgetv %restHr;
-        symbol [ restHr %tmp.4 43 29 35 ];
+        symbol [ restHr %tmp.4 63 29 35 ];
         %tmp.5 = lgetv %ftp;
-        symbol [ ftp %tmp.5 43 37 40 ];
+        symbol [ ftp %tmp.5 63 37 40 ];
         invoke %tmp.1 %tmp.2(%tmp.3, %tmp.4, %tmp.5);
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_42_74_44_4_stop:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 65 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_62_74_69_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_62_74_69_4_stop" ]
+        %stored.1 = local;
+        symbol [ stored %stored.1 65 12 18 ];
+        symbol [ Storage %tmp.6 65 21 28 ];
+        %tmp.6 = getm $.Toybox.Application.Storage;
+        symbol [ getValue %tmp.7 65 29 37 ];
+        %tmp.7 = getv function %tmp.6 :getValue;
+        symbol [ KEY_AEROBIC_BASE_SCORE %tmp.9 65 38 60 ];
+        %tmp.9 = getv ? :KEY_AEROBIC_BASE_SCORE;
+        %tmp.10 = invoke %tmp.6 %tmp.7(%tmp.9);
+        lputv %stored.1 %tmp.10;
+        symbol [ stored %stored.1 65 12 18 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 66 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_66_8_68_8_if_stmt:
+        %tmp.11 = lgetv %stored.1;
+        symbol [ stored %tmp.11 66 12 18 ];
+        %tmp.12 = null;
+        %tmp.13 = ne %tmp.11 %tmp.12;
+        bf %tmp.13 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_66_8_68_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_66_8_68_8_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_66_28_68_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 67 12 ]
+        %tmp.14 = lgetv %stored.1;
+        symbol [ stored %tmp.14 67 38 44 ];
+        %tmp.15 = as %tmp.14 { (!Null) };
+        symbol [ currentAerobicBaseScore ? 67 12 35 ];
+        putv self :currentAerobicBaseScore %tmp.15;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_66_28_68_8_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_66_8_68_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_66_8_68_8_if_end:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_62_74_69_4_stop:
     }
-    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc"; @line = 47; @symbol_functiondef = [updateProfile,47,20,33]; @symbol_param<0> = [maxHr,47,34,39]; @symbol_param<0>_type<0> = [Number,47,43,49]; @symbol_param<1> = [restHr,47,51,57]; @symbol_param<1>_type<0> = [Number,47,61,67]; @symbol_param<2> = [ftp,47,69,72]; @symbol_param<2>_type<0> = [Number,47,76,82]; ]
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc"; @line = 72; @symbol_functiondef = [updateProfile,72,20,33]; @symbol_param<0> = [maxHr,72,34,39]; @symbol_param<0>_type<0> = [Number,72,43,49]; @symbol_param<1> = [restHr,72,51,57]; @symbol_param<1>_type<0> = [Number,72,61,67]; @symbol_param<2> = [ftp,72,69,72]; @symbol_param<2>_type<0> = [Number,72,76,82]; ]
     public
     function updateProfile(maxHr as Number, restHr as Number, ftp as Number) as Void {
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_47_92_51_4_start:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 48 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_72_92_76_4_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 73 8 ]
         %tmp.1 = lgetv %maxHr;
-        symbol [ maxHr %tmp.1 48 17 22 ];
-        symbol [ pMaxHr ? 48 8 14 ];
+        symbol [ maxHr %tmp.1 73 17 22 ];
+        symbol [ pMaxHr ? 73 8 14 ];
         putv self :pMaxHr %tmp.1;
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 49 8 ]
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 74 8 ]
         %tmp.2 = lgetv %restHr;
-        symbol [ restHr %tmp.2 49 18 24 ];
-        symbol [ pRestHr ? 49 8 15 ];
+        symbol [ restHr %tmp.2 74 18 24 ];
+        symbol [ pRestHr ? 74 8 15 ];
         putv self :pRestHr %tmp.2;
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 50 8 ]
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 75 8 ]
         %tmp.3 = lgetv %ftp;
-        symbol [ ftp %tmp.3 50 18 21 ];
-        symbol [ userFTP ? 50 8 15 ];
+        symbol [ ftp %tmp.3 75 18 21 ];
+        symbol [ userFTP ? 75 8 15 ];
         putv self :userFTP %tmp.3;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_47_92_51_4_stop:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_72_92_76_4_stop:
     }
-    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc"; @line = 54; @symbol_functiondef = [getHeartRateReserve,54,21,40]; @symbol_return<0> = [Float,54,46,51]; ]
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc"; @line = 79; @symbol_functiondef = [getHeartRateReserve,79,21,40]; @symbol_return<0> = [Float,79,46,51]; ]
     private
     function getHeartRateReserve() as Float {
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_54_52_57_4_start:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 56 8 ]
-        symbol [ pMaxHr %tmp.2 56 16 22 ];
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_79_52_82_4_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 81 8 ]
+        symbol [ pMaxHr %tmp.2 81 16 22 ];
         %tmp.2 = getv ? :pMaxHr;
-        symbol [ pRestHr %tmp.4 56 25 32 ];
+        symbol [ pRestHr %tmp.4 81 25 32 ];
         %tmp.4 = getv ? :pRestHr;
         %tmp.5 = sub %tmp.2 %tmp.4;
-        symbol [ toFloat %tmp.6 56 34 41 ];
+        symbol [ toFloat %tmp.6 81 34 41 ];
         %tmp.6 = getv function %tmp.5 :toFloat;
         %tmp.7 = invoke %tmp.5 %tmp.6();
         ret %tmp.7;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_54_52_57_4_stop:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_79_52_82_4_stop:
     }
-    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc"; @line = 61; @symbol_functiondef = [processNewMeasurement,61,20,41]; @symbol_param<0> = [rawSlopeBpmPerSecond,61,42,62]; @symbol_param<0>_type<0> = [Float,61,66,71]; ]
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc"; @line = 86; @symbol_functiondef = [processNewMeasurement,86,20,41]; @symbol_param<0> = [rawSlopeBpmPerSecond,86,42,62]; @symbol_param<0>_type<0> = [Float,86,66,71]; ]
     public
     function processNewMeasurement(rawSlopeBpmPerSecond as Float) as Void {
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_61_81_75_4_start:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 62 8 ]
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_62_8_62_49_if_stmt:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_86_81_100_4_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 87 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_87_8_87_49_if_stmt:
         %tmp.1 = lgetv %rawSlopeBpmPerSecond;
-        symbol [ rawSlopeBpmPerSecond %tmp.1 62 12 32 ];
+        symbol [ rawSlopeBpmPerSecond %tmp.1 87 12 32 ];
         %tmp.2 = 0;
         %tmp.3 = lte %tmp.1 %tmp.2;
-        bf %tmp.3 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_62_8_62_49_if_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_62_8_62_49_if_true:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_62_39_62_49_start:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 62 41 ]
+        bf %tmp.3 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_87_8_87_49_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_87_8_87_49_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_87_39_87_49_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 87 41 ]
         ret ?;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_62_39_62_49_stop:
-        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_62_8_62_49_if_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_62_8_62_49_if_end:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 64 8 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_61_81_75_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_61_81_75_4_stop" ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_87_39_87_49_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_87_8_87_49_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_87_8_87_49_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 89 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_86_81_100_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_86_81_100_4_stop" ]
         %hrr.1 = local;
-        symbol [ hrr %hrr.1 64 12 15 ];
+        symbol [ hrr %hrr.1 89 12 15 ];
         %tmp.4 = self;
-        symbol [ getHeartRateReserve %tmp.5 64 18 37 ];
+        symbol [ getHeartRateReserve %tmp.5 89 18 37 ];
         %tmp.5 = getv function %tmp.4 :getHeartRateReserve;
         %tmp.6 = invoke %tmp.4 %tmp.5();
         lputv %hrr.1 %tmp.6;
-        symbol [ hrr %hrr.1 64 12 15 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 68 8 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_61_81_75_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_61_81_75_4_stop" ]
+        symbol [ hrr %hrr.1 89 12 15 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 93 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_86_81_100_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_86_81_100_4_stop" ]
         %normalizedSlope.2 = local;
-        symbol [ normalizedSlope %normalizedSlope.2 68 12 27 ];
+        symbol [ normalizedSlope %normalizedSlope.2 93 12 27 ];
         %tmp.7 = lgetv %rawSlopeBpmPerSecond;
-        symbol [ rawSlopeBpmPerSecond %tmp.7 68 31 51 ];
+        symbol [ rawSlopeBpmPerSecond %tmp.7 93 31 51 ];
         %tmp.8 = lgetv %hrr.1;
-        symbol [ hrr %tmp.8 68 54 57 ];
+        symbol [ hrr %tmp.8 93 54 57 ];
         %tmp.9 = div %tmp.7 %tmp.8;
         %tmp.10 = 100.0;
         %tmp.11 = mul %tmp.9 %tmp.10;
         lputv %normalizedSlope.2 %tmp.11;
-        symbol [ normalizedSlope %normalizedSlope.2 68 12 27 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 70 8 ]
-        symbol [ self %self 70 8 12 ];
+        symbol [ normalizedSlope %normalizedSlope.2 93 12 27 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 95 8 ]
+        symbol [ self %self 95 8 12 ];
         %tmp.12 = lgetv %normalizedSlope.2;
-        symbol [ normalizedSlope %tmp.12 70 45 60 ];
-        symbol [ currentSessionSlopeNormalized ? 70 13 42 ];
+        symbol [ normalizedSlope %tmp.12 95 45 60 ];
+        symbol [ currentSessionSlopeNormalized ? 95 13 42 ];
         putv self :currentSessionSlopeNormalized %tmp.12;
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 71 8 ]
-        symbol [ self %self 71 8 12 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 96 8 ]
+        symbol [ self %self 96 8 12 ];
         %tmp.13 = true;
-        symbol [ isDataValid ? 71 13 24 ];
+        symbol [ isDataValid ? 96 13 24 ];
         putv self :isDataValid %tmp.13;
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 74 8 ]
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 99 8 ]
         %tmp.14 = self;
-        symbol [ updateBaseline %tmp.15 74 8 22 ];
+        symbol [ updateBaseline %tmp.15 99 8 22 ];
         %tmp.15 = getv function %tmp.14 :updateBaseline;
         %tmp.16 = lgetv %normalizedSlope.2;
-        symbol [ normalizedSlope %tmp.16 74 23 38 ];
+        symbol [ normalizedSlope %tmp.16 99 23 38 ];
         invoke %tmp.14 %tmp.15(%tmp.16);
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_61_81_75_4_stop:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_86_81_100_4_stop:
     }
-    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc"; @line = 78; @symbol_functiondef = [updateBaseline,78,21,35]; @symbol_param<0> = [newValue,78,36,44]; @symbol_param<0>_type<0> = [Float,78,48,53]; ]
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc"; @line = 103; @symbol_functiondef = [updateBaseline,103,21,35]; @symbol_param<0> = [newValue,103,36,44]; @symbol_param<0>_type<0> = [Float,103,48,53]; ]
     private
     function updateBaseline(newValue as Float) as Void {
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_78_63_117_4_start:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 79 8 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_78_63_117_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_78_63_117_4_stop" ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_103_63_142_4_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 104 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_103_63_142_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_103_63_142_4_stop" ]
         %app.1 = local;
-        symbol [ app %app.1 79 12 15 ];
-        symbol [ Application %tmp.1 79 18 29 ];
+        symbol [ app %app.1 104 12 15 ];
+        symbol [ Application %tmp.1 104 18 29 ];
         %tmp.1 = getm $.Toybox.Application;
-        symbol [ getApp %tmp.2 79 30 36 ];
+        symbol [ getApp %tmp.2 104 30 36 ];
         %tmp.2 = getv function %tmp.1 :getApp;
         %tmp.3 = invoke %tmp.1 %tmp.2();
         lputv %app.1 %tmp.3;
-        symbol [ app %app.1 79 12 15 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 81 8 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_78_63_117_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_78_63_117_4_stop" ]
+        symbol [ app %app.1 104 12 15 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 106 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_103_63_142_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_103_63_142_4_stop" ]
         %baseline.2 = local;
-        symbol [ baseline %baseline.2 81 12 20 ];
-        symbol [ Storage %tmp.4 81 23 30 ];
+        symbol [ baseline %baseline.2 106 12 20 ];
+        symbol [ Storage %tmp.4 106 23 30 ];
         %tmp.4 = getm $.Toybox.Application.Storage;
-        symbol [ getValue %tmp.5 81 31 39 ];
+        symbol [ getValue %tmp.5 106 31 39 ];
         %tmp.5 = getv function %tmp.4 :getValue;
-        symbol [ KEY_BASELINE_SLOPE %tmp.7 81 40 58 ];
+        symbol [ KEY_BASELINE_SLOPE %tmp.7 106 40 58 ];
         %tmp.7 = getv ? :KEY_BASELINE_SLOPE;
         %tmp.8 = invoke %tmp.4 %tmp.5(%tmp.7);
         lputv %baseline.2 %tmp.8;
-        symbol [ baseline %baseline.2 81 12 20 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 82 8 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_78_63_117_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_78_63_117_4_stop" ]
+        symbol [ baseline %baseline.2 106 12 20 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 107 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_103_63_142_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_103_63_142_4_stop" ]
         %count.3 = local;
-        symbol [ count %count.3 82 12 17 ];
-        symbol [ Storage %tmp.9 82 20 27 ];
+        symbol [ count %count.3 107 12 17 ];
+        symbol [ Storage %tmp.9 107 20 27 ];
         %tmp.9 = getm $.Toybox.Application.Storage;
-        symbol [ getValue %tmp.10 82 28 36 ];
+        symbol [ getValue %tmp.10 107 28 36 ];
         %tmp.10 = getv function %tmp.9 :getValue;
-        symbol [ KEY_SAMPLES_COUNT %tmp.12 82 37 54 ];
+        symbol [ KEY_SAMPLES_COUNT %tmp.12 107 37 54 ];
         %tmp.12 = getv ? :KEY_SAMPLES_COUNT;
         %tmp.13 = invoke %tmp.9 %tmp.10(%tmp.12);
         lputv %count.3 %tmp.13;
-        symbol [ count %count.3 82 12 17 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 85 8 ]
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_85_8_109_8_if_stmt:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_85_12_85_41_begin:
+        symbol [ count %count.3 107 12 17 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 110 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_110_8_134_8_if_stmt:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_110_12_110_41_begin:
         %tmp.14 = lgetv %baseline.2;
-        symbol [ baseline %tmp.14 85 12 20 ];
+        symbol [ baseline %tmp.14 110 12 20 ];
         %tmp.15 = null;
         %tmp.16 = eq %tmp.14 %tmp.15;
-        bt %tmp.16 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_85_8_109_8_if_true;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_85_32_85_41_false:
+        bt %tmp.16 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_110_8_134_8_if_true;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_110_32_110_41_false:
         %tmp.17 = lgetv %count.3;
-        symbol [ count %tmp.17 85 32 37 ];
+        symbol [ count %tmp.17 110 32 37 ];
         %tmp.18 = null;
         %tmp.19 = eq %tmp.17 %tmp.18;
         push %tmp.19;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_85_32_85_41_end:
-        %tmp.20 = phi [%tmp.16 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_85_12_85_41_begin] [%tmp.19 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_85_32_85_41_false] [%tmp.20 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_85_32_85_41_end];
-        bf %tmp.20 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_85_8_109_8_if_else_false;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_85_8_109_8_if_true:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_85_47_88_8_start:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 86 12 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_110_32_110_41_end:
+        %tmp.20 = phi [%tmp.16 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_110_12_110_41_begin] [%tmp.19 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_110_32_110_41_false] [%tmp.20 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_110_32_110_41_end];
+        bf %tmp.20 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_110_8_134_8_if_else_false;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_110_8_134_8_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_110_47_113_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 111 12 ]
         %tmp.21 = lgetv %newValue;
-        symbol [ newValue %tmp.21 86 23 31 ];
+        symbol [ newValue %tmp.21 111 23 31 ];
         lputv %baseline.2 %tmp.21;
-        symbol [ baseline %baseline.2 86 12 20 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 87 12 ]
+        symbol [ baseline %baseline.2 111 12 20 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 112 12 ]
         %tmp.22 = 1;
         lputv %count.3 %tmp.22;
-        symbol [ count %count.3 87 12 17 ];
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_85_47_88_8_stop:
-        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_85_8_109_8_if_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_85_8_109_8_if_else_false:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_88_15_109_8_start:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 91 12 ]
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_91_12_106_12_if_stmt:
+        symbol [ count %count.3 112 12 17 ];
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_110_47_113_8_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_110_8_134_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_110_8_134_8_if_else_false:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_113_15_134_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 116 12 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_116_12_131_12_if_stmt:
         %tmp.23 = lgetv %count.3;
-        symbol [ count %tmp.23 91 16 21 ];
+        symbol [ count %tmp.23 116 16 21 ];
         %tmp.24 = as %tmp.23 { (!Null) };
-        symbol [ LEARNING_PHASE_SAMPLES %tmp.26 91 24 46 ];
+        symbol [ LEARNING_PHASE_SAMPLES %tmp.26 116 24 46 ];
         %tmp.26 = getv ? :LEARNING_PHASE_SAMPLES;
         %tmp.27 = lt %tmp.24 %tmp.26;
-        bf %tmp.27 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_91_12_106_12_if_else_false;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_91_12_106_12_if_true:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_91_48_100_12_start:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 97 16 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_91_48_100_12_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_91_48_100_12_stop" ]
+        bf %tmp.27 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_116_12_131_12_if_else_false;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_116_12_131_12_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_116_48_125_12_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 122 16 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_116_48_125_12_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_116_48_125_12_stop" ]
         %currentSum.4 = local;
-        symbol [ currentSum %currentSum.4 97 20 30 ];
+        symbol [ currentSum %currentSum.4 122 20 30 ];
         %tmp.28 = lgetv %baseline.2;
-        symbol [ baseline %tmp.28 97 33 41 ];
+        symbol [ baseline %tmp.28 122 33 41 ];
         %tmp.29 = as %tmp.28 { (!Null) };
         %tmp.30 = lgetv %count.3;
-        symbol [ count %tmp.30 97 44 49 ];
+        symbol [ count %tmp.30 122 44 49 ];
         %tmp.31 = as %tmp.30 { (!Null) };
         %tmp.32 = mul %tmp.29 %tmp.31;
         lputv %currentSum.4 %tmp.32;
-        symbol [ currentSum %currentSum.4 97 20 30 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 98 16 ]
+        symbol [ currentSum %currentSum.4 122 20 30 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 123 16 ]
         %tmp.33 = lgetv %currentSum.4;
-        symbol [ currentSum %tmp.33 98 28 38 ];
+        symbol [ currentSum %tmp.33 123 28 38 ];
         %tmp.34 = lgetv %newValue;
-        symbol [ newValue %tmp.34 98 41 49 ];
+        symbol [ newValue %tmp.34 123 41 49 ];
         %tmp.35 = add %tmp.33 %tmp.34;
         %tmp.36 = lgetv %count.3;
-        symbol [ count %tmp.36 98 54 59 ];
+        symbol [ count %tmp.36 123 54 59 ];
         %tmp.37 = as %tmp.36 { (!Null) };
         %tmp.38 = 1;
         %tmp.39 = add %tmp.37 %tmp.38;
         %tmp.40 = div %tmp.35 %tmp.39;
         lputv %baseline.2 %tmp.40;
-        symbol [ baseline %baseline.2 98 16 24 ];
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_91_48_100_12_stop:
-        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_91_12_106_12_if_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_91_12_106_12_if_else_false:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_100_19_106_12_start:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 105 16 ]
+        symbol [ baseline %baseline.2 123 16 24 ];
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_116_48_125_12_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_116_12_131_12_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_116_12_131_12_if_else_false:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_125_19_131_12_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 130 16 ]
         %tmp.41 = lgetv %baseline.2;
-        symbol [ baseline %tmp.41 105 28 36 ];
-        symbol [ HISTORY_WEIGHT %tmp.43 105 39 53 ];
+        symbol [ baseline %tmp.41 130 28 36 ];
+        symbol [ HISTORY_WEIGHT %tmp.43 130 39 53 ];
         %tmp.43 = getv ? :HISTORY_WEIGHT;
         %tmp.44 = mul %tmp.41 %tmp.43;
         %tmp.45 = lgetv %newValue;
-        symbol [ newValue %tmp.45 105 58 66 ];
+        symbol [ newValue %tmp.45 130 58 66 ];
         %tmp.46 = 1.0;
-        symbol [ HISTORY_WEIGHT %tmp.48 105 76 90 ];
+        symbol [ HISTORY_WEIGHT %tmp.48 130 76 90 ];
         %tmp.48 = getv ? :HISTORY_WEIGHT;
         %tmp.49 = sub %tmp.46 %tmp.48;
         %tmp.50 = mul %tmp.45 %tmp.49;
         %tmp.51 = add %tmp.44 %tmp.50;
         lputv %baseline.2 %tmp.51;
-        symbol [ baseline %baseline.2 105 16 24 ];
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_100_19_106_12_stop:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_91_12_106_12_if_end:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 108 12 ]
+        symbol [ baseline %baseline.2 130 16 24 ];
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_125_19_131_12_stop:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_116_12_131_12_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 133 12 ]
         %tmp.52 = lgetv %count.3;
-        symbol [ count %tmp.52 108 20 25 ];
+        symbol [ count %tmp.52 133 20 25 ];
         %tmp.53 = as %tmp.52 { (!Null) };
         %tmp.54 = 1;
         %tmp.55 = add %tmp.53 %tmp.54;
         lputv %count.3 %tmp.55;
-        symbol [ count %count.3 108 12 17 ];
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_88_15_109_8_stop:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_85_8_109_8_if_end:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 111 8 ]
-        symbol [ Storage %tmp.56 111 8 15 ];
+        symbol [ count %count.3 133 12 17 ];
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_113_15_134_8_stop:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_110_8_134_8_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 136 8 ]
+        symbol [ Storage %tmp.56 136 8 15 ];
         %tmp.56 = getm $.Toybox.Application.Storage;
-        symbol [ setValue %tmp.57 111 16 24 ];
+        symbol [ setValue %tmp.57 136 16 24 ];
         %tmp.57 = getv function %tmp.56 :setValue;
-        symbol [ KEY_BASELINE_SLOPE %tmp.59 111 25 43 ];
+        symbol [ KEY_BASELINE_SLOPE %tmp.59 136 25 43 ];
         %tmp.59 = getv ? :KEY_BASELINE_SLOPE;
         %tmp.60 = lgetv %baseline.2;
-        symbol [ baseline %tmp.60 111 45 53 ];
+        symbol [ baseline %tmp.60 136 45 53 ];
         invoke %tmp.56 %tmp.57(%tmp.59, %tmp.60);
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 112 8 ]
-        symbol [ Storage %tmp.61 112 8 15 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 137 8 ]
+        symbol [ Storage %tmp.61 137 8 15 ];
         %tmp.61 = getm $.Toybox.Application.Storage;
-        symbol [ setValue %tmp.62 112 16 24 ];
+        symbol [ setValue %tmp.62 137 16 24 ];
         %tmp.62 = getv function %tmp.61 :setValue;
-        symbol [ KEY_SAMPLES_COUNT %tmp.64 112 25 42 ];
+        symbol [ KEY_SAMPLES_COUNT %tmp.64 137 25 42 ];
         %tmp.64 = getv ? :KEY_SAMPLES_COUNT;
         %tmp.65 = lgetv %count.3;
-        symbol [ count %tmp.65 112 44 49 ];
+        symbol [ count %tmp.65 137 44 49 ];
         invoke %tmp.61 %tmp.62(%tmp.64, %tmp.65);
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 115 8 ]
-        symbol [ System %tmp.66 115 8 14 ];
-        %tmp.66 = getm $.Toybox.System;
-        symbol [ println %tmp.67 115 15 22 ];
-        %tmp.67 = getv function %tmp.66 :println;
-        %tmp.68 = "Neuer Baseline Score: ";
-        %tmp.69 = lgetv %baseline.2;
-        symbol [ baseline %tmp.69 115 50 58 ];
-        %tmp.70 = add %tmp.68 %tmp.69;
-        invoke %tmp.66 %tmp.67(%tmp.70);
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 116 8 ]
-        symbol [ System %tmp.71 116 8 14 ];
-        %tmp.71 = getm $.Toybox.System;
-        symbol [ println %tmp.72 116 15 22 ];
-        %tmp.72 = getv function %tmp.71 :println;
-        %tmp.73 = "Anzahl Samples: ";
-        %tmp.74 = lgetv %count.3;
-        symbol [ count %tmp.74 116 44 49 ];
-        %tmp.75 = add %tmp.73 %tmp.74;
-        invoke %tmp.71 %tmp.72(%tmp.75);
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_78_63_117_4_stop:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_103_63_142_4_stop:
     }
-    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc"; @line = 121; @symbol_functiondef = [getUserStatus,121,20,33]; @symbol_return<0> = [Dictionary,121,39,49]; ]
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc"; @line = 146; @symbol_functiondef = [getUserStatus,146,20,33]; @symbol_return<0> = [Dictionary,146,39,49]; ]
     public
     function getUserStatus() as Dictionary {
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_121_50_177_4_start:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 122 8 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_121_50_177_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_121_50_177_4_stop" ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_146_50_202_4_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 147 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_146_50_202_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_146_50_202_4_stop" ]
         %app.1 = local;
-        symbol [ app %app.1 122 12 15 ];
-        symbol [ Application %tmp.1 122 18 29 ];
+        symbol [ app %app.1 147 12 15 ];
+        symbol [ Application %tmp.1 147 18 29 ];
         %tmp.1 = getm $.Toybox.Application;
-        symbol [ getApp %tmp.2 122 30 36 ];
+        symbol [ getApp %tmp.2 147 30 36 ];
         %tmp.2 = getv function %tmp.1 :getApp;
         %tmp.3 = invoke %tmp.1 %tmp.2();
         lputv %app.1 %tmp.3;
-        symbol [ app %app.1 122 12 15 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 124 8 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_121_50_177_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_121_50_177_4_stop" ]
+        symbol [ app %app.1 147 12 15 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 149 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_146_50_202_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_146_50_202_4_stop" ]
         %baseline.2 = local;
-        symbol [ baseline %baseline.2 124 12 20 ];
-        symbol [ Storage %tmp.4 124 23 30 ];
+        symbol [ baseline %baseline.2 149 12 20 ];
+        symbol [ Storage %tmp.4 149 23 30 ];
         %tmp.4 = getm $.Toybox.Application.Storage;
-        symbol [ getValue %tmp.5 124 31 39 ];
+        symbol [ getValue %tmp.5 149 31 39 ];
         %tmp.5 = getv function %tmp.4 :getValue;
-        symbol [ KEY_BASELINE_SLOPE %tmp.7 124 40 58 ];
+        symbol [ KEY_BASELINE_SLOPE %tmp.7 149 40 58 ];
         %tmp.7 = getv ? :KEY_BASELINE_SLOPE;
         %tmp.8 = invoke %tmp.4 %tmp.5(%tmp.7);
         lputv %baseline.2 %tmp.8;
-        symbol [ baseline %baseline.2 124 12 20 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 125 8 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_121_50_177_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_121_50_177_4_stop" ]
+        symbol [ baseline %baseline.2 149 12 20 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 150 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_146_50_202_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_146_50_202_4_stop" ]
         %count.3 = local;
-        symbol [ count %count.3 125 12 17 ];
-        symbol [ Storage %tmp.9 125 20 27 ];
+        symbol [ count %count.3 150 12 17 ];
+        symbol [ Storage %tmp.9 150 20 27 ];
         %tmp.9 = getm $.Toybox.Application.Storage;
-        symbol [ getValue %tmp.10 125 28 36 ];
+        symbol [ getValue %tmp.10 150 28 36 ];
         %tmp.10 = getv function %tmp.9 :getValue;
-        symbol [ KEY_SAMPLES_COUNT %tmp.12 125 37 54 ];
+        symbol [ KEY_SAMPLES_COUNT %tmp.12 150 37 54 ];
         %tmp.12 = getv ? :KEY_SAMPLES_COUNT;
         %tmp.13 = invoke %tmp.9 %tmp.10(%tmp.12);
         lputv %count.3 %tmp.13;
-        symbol [ count %count.3 125 12 17 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 128 8 ]
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_128_8_138_8_if_stmt:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_128_12_128_37_begin:
+        symbol [ count %count.3 150 12 17 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 153 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_153_8_163_8_if_stmt:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_153_12_153_37_begin:
         %tmp.14 = lgetv %count.3;
-        symbol [ count %tmp.14 128 12 17 ];
+        symbol [ count %tmp.14 153 12 17 ];
         %tmp.15 = null;
         %tmp.16 = eq %tmp.14 %tmp.15;
-        bt %tmp.16 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_128_8_138_8_if_true;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_128_29_128_37_false:
+        bt %tmp.16 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_153_8_163_8_if_true;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_153_29_153_37_false:
         %tmp.17 = lgetv %count.3;
-        symbol [ count %tmp.17 128 29 34 ];
+        symbol [ count %tmp.17 153 29 34 ];
         %tmp.18 = as %tmp.17 { (!Null) };
-        symbol [ LEARNING_PHASE_SAMPLES %tmp.20 128 37 59 ];
+        symbol [ LEARNING_PHASE_SAMPLES %tmp.20 153 37 59 ];
         %tmp.20 = getv ? :LEARNING_PHASE_SAMPLES;
         %tmp.21 = lt %tmp.18 %tmp.20;
         push %tmp.21;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_128_29_128_37_end:
-        %tmp.22 = phi [%tmp.16 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_128_12_128_37_begin] [%tmp.21 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_128_29_128_37_false] [%tmp.22 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_128_29_128_37_end];
-        bf %tmp.22 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_128_8_138_8_if_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_128_8_138_8_if_true:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_128_61_138_8_start:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 129 12 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_128_61_138_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_128_61_138_8_stop" ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_153_29_153_37_end:
+        %tmp.22 = phi [%tmp.16 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_153_12_153_37_begin] [%tmp.21 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_153_29_153_37_false] [%tmp.22 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_153_29_153_37_end];
+        bf %tmp.22 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_153_8_163_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_153_8_163_8_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_153_61_163_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 154 12 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_153_61_163_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_153_61_163_8_stop" ]
         %remaining.4 = local;
-        symbol [ remaining %remaining.4 129 16 25 ];
-        symbol [ LEARNING_PHASE_SAMPLES %tmp.24 129 28 50 ];
+        symbol [ remaining %remaining.4 154 16 25 ];
+        symbol [ LEARNING_PHASE_SAMPLES %tmp.24 154 28 50 ];
         %tmp.24 = getv ? :LEARNING_PHASE_SAMPLES;
         lputv %remaining.4 %tmp.24;
-        symbol [ remaining %remaining.4 129 16 25 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 130 12 ]
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_130_12_130_77_if_stmt:
+        symbol [ remaining %remaining.4 154 16 25 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 155 12 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_155_12_155_77_if_stmt:
         %tmp.25 = lgetv %count.3;
-        symbol [ count %tmp.25 130 16 21 ];
+        symbol [ count %tmp.25 155 16 21 ];
         %tmp.26 = null;
         %tmp.27 = ne %tmp.25 %tmp.26;
-        bf %tmp.27 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_130_12_130_77_if_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_130_12_130_77_if_true:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_130_31_130_77_start:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 130 33 ]
-        symbol [ LEARNING_PHASE_SAMPLES %tmp.29 130 45 67 ];
+        bf %tmp.27 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_155_12_155_77_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_155_12_155_77_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_155_31_155_77_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 155 33 ]
+        symbol [ LEARNING_PHASE_SAMPLES %tmp.29 155 45 67 ];
         %tmp.29 = getv ? :LEARNING_PHASE_SAMPLES;
         %tmp.30 = lgetv %count.3;
-        symbol [ count %tmp.30 130 70 75 ];
+        symbol [ count %tmp.30 155 70 75 ];
         %tmp.31 = as %tmp.30 { (!Null) };
         %tmp.32 = sub %tmp.29 %tmp.31;
         lputv %remaining.4 %tmp.32;
-        symbol [ remaining %remaining.4 130 33 42 ];
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_130_31_130_77_stop:
-        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_130_12_130_77_if_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_130_12_130_77_if_end:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 132 12 ]
+        symbol [ remaining %remaining.4 155 33 42 ];
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_155_31_155_77_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_155_12_155_77_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_155_12_155_77_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 157 12 ]
         %tmp.33 = newd 4;
         %tmp.34 = "state";
         %tmp.35 = "LEARNING";
@@ -475,7 +513,7 @@ _Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityM
         %tmp.41 = aputv %tmp.40 %tmp.38 %tmp.39;
         %tmp.42 = "subMessage";
         %tmp.43 = lgetv %remaining.4;
-        symbol [ remaining %tmp.43 135 32 41 ];
+        symbol [ remaining %tmp.43 160 32 41 ];
         %tmp.44 = " Fahrten nötig";
         %tmp.45 = add %tmp.43 %tmp.44;
         %tmp.46 = dup %tmp.41;
@@ -485,18 +523,18 @@ _Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityM
         %tmp.50 = dup %tmp.47;
         %tmp.51 = aputv %tmp.50 %tmp.48 %tmp.49;
         ret %tmp.51;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_128_61_138_8_stop:
-        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_128_8_138_8_if_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_128_8_138_8_if_end:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 141 8 ]
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_141_8_148_8_if_stmt:
-        symbol [ isDataValid %tmp.53 141 13 24 ];
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_153_61_163_8_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_153_8_163_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_153_8_163_8_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 166 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_166_8_173_8_if_stmt:
+        symbol [ isDataValid %tmp.53 166 13 24 ];
         %tmp.53 = getv ? :isDataValid;
         %tmp.54 = not %tmp.53;
-        bf %tmp.54 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_141_8_148_8_if_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_141_8_148_8_if_true:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_141_26_148_8_start:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 142 12 ]
+        bf %tmp.54 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_166_8_173_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_166_8_173_8_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_166_26_173_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 167 12 ]
         %tmp.55 = newd 4;
         %tmp.56 = "state";
         %tmp.57 = "WAITING";
@@ -515,33 +553,33 @@ _Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityM
         %tmp.70 = dup %tmp.67;
         %tmp.71 = aputv %tmp.70 %tmp.68 %tmp.69;
         ret %tmp.71;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_141_26_148_8_stop:
-        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_141_8_148_8_if_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_141_8_148_8_if_end:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 152 8 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_121_50_177_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_121_50_177_4_stop" ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_166_26_173_8_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_166_8_173_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_166_8_173_8_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 177 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_146_50_202_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_146_50_202_4_stop" ]
         %deviation.5 = local;
-        symbol [ deviation %deviation.5 152 12 21 ];
-        symbol [ currentSessionSlopeNormalized %tmp.73 152 25 54 ];
+        symbol [ deviation %deviation.5 177 12 21 ];
+        symbol [ currentSessionSlopeNormalized %tmp.73 177 25 54 ];
         %tmp.73 = getv ? :currentSessionSlopeNormalized;
         %tmp.74 = lgetv %baseline.2;
-        symbol [ baseline %tmp.74 152 57 65 ];
+        symbol [ baseline %tmp.74 177 57 65 ];
         %tmp.75 = sub %tmp.73 %tmp.74;
         %tmp.76 = lgetv %baseline.2;
-        symbol [ baseline %tmp.76 152 69 77 ];
+        symbol [ baseline %tmp.76 177 69 77 ];
         %tmp.77 = div %tmp.75 %tmp.76;
         lputv %deviation.5 %tmp.77;
-        symbol [ deviation %deviation.5 152 12 21 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 155 8 ]
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_155_8_176_8_if_stmt:
+        symbol [ deviation %deviation.5 177 12 21 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 180 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_180_8_201_8_if_stmt:
         %tmp.78 = lgetv %deviation.5;
-        symbol [ deviation %tmp.78 155 12 21 ];
+        symbol [ deviation %tmp.78 180 12 21 ];
         %tmp.79 = 0.10;
         %tmp.80 = gt %tmp.78 %tmp.79;
-        bf %tmp.80 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_155_8_176_8_if_false;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_155_8_176_8_if_true:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_155_30_162_8_start:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 156 12 ]
+        bf %tmp.80 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_180_8_201_8_if_false;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_180_8_201_8_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_180_30_187_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 181 12 ]
         %tmp.81 = newd 4;
         %tmp.82 = "state";
         %tmp.83 = "FRESH";
@@ -560,19 +598,19 @@ _Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityM
         %tmp.96 = dup %tmp.93;
         %tmp.97 = aputv %tmp.96 %tmp.94 %tmp.95;
         ret %tmp.97;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_155_30_162_8_stop:
-        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_155_8_176_8_if_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_155_8_176_8_if_false:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 162 15 ]
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_162_15_176_8_if_stmt:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_180_30_187_8_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_180_8_201_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_180_8_201_8_if_false:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 187 15 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_187_15_201_8_if_stmt:
         %tmp.98 = lgetv %deviation.5;
-        symbol [ deviation %tmp.98 162 19 28 ];
+        symbol [ deviation %tmp.98 187 19 28 ];
         %tmp.99 = -0.10;
         %tmp.100 = lt %tmp.98 %tmp.99;
-        bf %tmp.100 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_162_15_176_8_if_else_false;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_162_15_176_8_if_true:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_162_38_169_8_start:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 163 12 ]
+        bf %tmp.100 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_187_15_201_8_if_else_false;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_187_15_201_8_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_187_38_194_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 188 12 ]
         %tmp.101 = newd 4;
         %tmp.102 = "state";
         %tmp.103 = "TIRED";
@@ -591,11 +629,11 @@ _Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityM
         %tmp.116 = dup %tmp.113;
         %tmp.117 = aputv %tmp.116 %tmp.114 %tmp.115;
         ret %tmp.117;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_162_38_169_8_stop:
-        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_162_15_176_8_if_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_162_15_176_8_if_else_false:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_169_15_176_8_start:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 170 13 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_187_38_194_8_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_187_15_201_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_187_15_201_8_if_else_false:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_194_15_201_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 195 13 ]
         %tmp.118 = newd 4;
         %tmp.119 = "state";
         %tmp.120 = "NORMAL";
@@ -614,201 +652,481 @@ _Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityM
         %tmp.133 = dup %tmp.130;
         %tmp.134 = aputv %tmp.133 %tmp.131 %tmp.132;
         ret %tmp.134;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_169_15_176_8_stop:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_162_15_176_8_if_end:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_155_8_176_8_if_end:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_121_50_177_4_stop:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_194_15_201_8_stop:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_187_15_201_8_if_end:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_180_8_201_8_if_end:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_146_50_202_4_stop:
     }
-    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc"; @line = 179; @symbol_functiondef = [checkRecovery,179,20,33]; @symbol_param<0> = [pwr,179,34,37]; @symbol_param<0>_type<0> = [Number,179,41,47]; @symbol_param<1> = [hr,179,49,51]; @symbol_param<1>_type<0> = [Number,179,55,61]; @symbol_param<2> = [time,179,63,67]; @symbol_param<2>_type<0> = [Number,179,71,77]; ]
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc"; @line = 204; @symbol_functiondef = [checkRecovery,204,20,33]; @symbol_param<0> = [pwr,204,34,37]; @symbol_param<0>_type<0> = [Number,204,41,47]; @symbol_param<1> = [hr,204,49,51]; @symbol_param<1>_type<0> = [Number,204,55,61]; @symbol_param<2> = [time,204,63,67]; @symbol_param<2>_type<0> = [Number,204,71,77]; ]
     public
     function checkRecovery(pwr as Number, hr as Number, time as Number) as Void {
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_179_87_206_4_start:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 180 8 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_179_87_206_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_179_87_206_4_stop" ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_204_87_231_4_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 205 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_204_87_231_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_204_87_231_4_stop" ]
         %workWatts.1 = local;
-        symbol [ workWatts %workWatts.1 180 12 21 ];
-        symbol [ userFTP %tmp.2 180 24 31 ];
+        symbol [ workWatts %workWatts.1 205 12 21 ];
+        symbol [ userFTP %tmp.2 205 24 31 ];
         %tmp.2 = getv ? :userFTP;
-        symbol [ WORK_THRESHOLD_PCT %tmp.4 180 34 52 ];
+        symbol [ WORK_THRESHOLD_PCT %tmp.4 205 34 52 ];
         %tmp.4 = getv ? :WORK_THRESHOLD_PCT;
         %tmp.5 = mul %tmp.2 %tmp.4;
         lputv %workWatts.1 %tmp.5;
-        symbol [ workWatts %workWatts.1 180 12 21 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 181 8 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_179_87_206_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_179_87_206_4_stop" ]
+        symbol [ workWatts %workWatts.1 205 12 21 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 206 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_204_87_231_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_204_87_231_4_stop" ]
         %recWatts.2 = local;
-        symbol [ recWatts %recWatts.2 181 12 20 ];
-        symbol [ userFTP %tmp.7 181 23 30 ];
+        symbol [ recWatts %recWatts.2 206 12 20 ];
+        symbol [ userFTP %tmp.7 206 23 30 ];
         %tmp.7 = getv ? :userFTP;
-        symbol [ RECOVERY_ZONE_PCT %tmp.9 181 33 50 ];
+        symbol [ RECOVERY_ZONE_PCT %tmp.9 206 33 50 ];
         %tmp.9 = getv ? :RECOVERY_ZONE_PCT;
         %tmp.10 = mul %tmp.7 %tmp.9;
         lputv %recWatts.2 %tmp.10;
-        symbol [ recWatts %recWatts.2 181 12 20 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 182 8 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_179_87_206_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_179_87_206_4_stop" ]
+        symbol [ recWatts %recWatts.2 206 12 20 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 207 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_204_87_231_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_204_87_231_4_stop" ]
         %cancelWatts.3 = local;
-        symbol [ cancelWatts %cancelWatts.3 182 12 23 ];
-        symbol [ userFTP %tmp.12 182 26 33 ];
+        symbol [ cancelWatts %cancelWatts.3 207 12 23 ];
+        symbol [ userFTP %tmp.12 207 26 33 ];
         %tmp.12 = getv ? :userFTP;
-        symbol [ CANCEL_THRESHOLD_PCT %tmp.14 182 36 56 ];
+        symbol [ CANCEL_THRESHOLD_PCT %tmp.14 207 36 56 ];
         %tmp.14 = getv ? :CANCEL_THRESHOLD_PCT;
         %tmp.15 = mul %tmp.12 %tmp.14;
         lputv %cancelWatts.3 %tmp.15;
-        symbol [ cancelWatts %cancelWatts.3 182 12 23 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 185 8 ]
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_185_8_205_8_if_stmt:
-        symbol [ isRecovering %tmp.17 185 12 24 ];
+        symbol [ cancelWatts %cancelWatts.3 207 12 23 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 210 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_210_8_230_8_if_stmt:
+        symbol [ isRecovering %tmp.17 210 12 24 ];
         %tmp.17 = getv ? :isRecovering;
-        bf %tmp.17 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_185_8_205_8_if_false;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_185_8_205_8_if_true:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_185_26_193_8_start:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 186 12 ]
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_186_12_186_90_if_stmt:
+        bf %tmp.17 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_210_8_230_8_if_false;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_210_8_230_8_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_210_26_218_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 211 12 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_211_12_211_90_if_stmt:
         %tmp.18 = lgetv %pwr;
-        symbol [ pwr %tmp.18 186 16 19 ];
+        symbol [ pwr %tmp.18 211 16 19 ];
         %tmp.19 = lgetv %cancelWatts.3;
-        symbol [ cancelWatts %tmp.19 186 22 33 ];
+        symbol [ cancelWatts %tmp.19 211 22 33 ];
         %tmp.20 = gt %tmp.18 %tmp.19;
-        bf %tmp.20 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_186_12_186_90_if_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_186_12_186_90_if_true:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_186_35_186_90_start:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 186 37 ]
+        bf %tmp.20 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_211_12_211_90_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_211_12_211_90_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_211_35_211_90_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 211 37 ]
         %tmp.21 = false;
-        symbol [ isRecovering ? 186 37 49 ];
+        symbol [ isRecovering ? 211 37 49 ];
         putv self :isRecovering %tmp.21;
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 186 59 ]
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 211 59 ]
         %tmp.22 = false;
-        symbol [ isSystemArmed ? 186 59 72 ];
+        symbol [ isSystemArmed ? 211 59 72 ];
         putv self :isSystemArmed %tmp.22;
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 186 82 ]
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 211 82 ]
         ret ?;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_186_35_186_90_stop:
-        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_186_12_186_90_if_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_186_12_186_90_if_end:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 188 12 ]
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_188_12_192_12_if_stmt:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_211_35_211_90_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_211_12_211_90_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_211_12_211_90_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 213 12 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_213_12_217_12_if_stmt:
         %tmp.23 = lgetv %time;
-        symbol [ time %tmp.23 188 17 21 ];
-        symbol [ recoveryStartTime %tmp.25 188 24 41 ];
+        symbol [ time %tmp.23 213 17 21 ];
+        symbol [ recoveryStartTime %tmp.25 213 24 41 ];
         %tmp.25 = getv ? :recoveryStartTime;
         %tmp.26 = sub %tmp.23 %tmp.25;
         %tmp.27 = 60;
         %tmp.28 = gte %tmp.26 %tmp.27;
-        bf %tmp.28 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_188_12_192_12_if_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_188_12_192_12_if_true:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_188_50_192_12_start:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 189 16 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_188_50_192_12_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_188_50_192_12_stop" ]
+        bf %tmp.28 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_213_12_217_12_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_213_12_217_12_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_213_50_217_12_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 214 16 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_213_50_217_12_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_213_50_217_12_stop" ]
         %diff.4 = local;
-        symbol [ diff %diff.4 189 20 24 ];
-        symbol [ hrAtStart %tmp.30 189 27 36 ];
+        symbol [ diff %diff.4 214 20 24 ];
+        symbol [ hrAtStart %tmp.30 214 27 36 ];
         %tmp.30 = getv ? :hrAtStart;
         %tmp.31 = lgetv %hr;
-        symbol [ hr %tmp.31 189 39 41 ];
+        symbol [ hr %tmp.31 214 39 41 ];
         %tmp.32 = sub %tmp.30 %tmp.31;
         lputv %diff.4 %tmp.32;
-        symbol [ diff %diff.4 189 20 24 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 190 16 ]
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_190_16_190_58_if_stmt:
+        symbol [ diff %diff.4 214 20 24 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 215 16 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_215_16_215_58_if_stmt:
         %tmp.33 = lgetv %diff.4;
-        symbol [ diff %tmp.33 190 20 24 ];
+        symbol [ diff %tmp.33 215 20 24 ];
         %tmp.34 = 0;
         %tmp.35 = gt %tmp.33 %tmp.34;
-        bf %tmp.35 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_190_16_190_58_if_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_190_16_190_58_if_true:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_190_30_190_58_start:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 190 32 ]
+        bf %tmp.35 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_215_16_215_58_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_215_16_215_58_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_215_30_215_58_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 215 32 ]
         %tmp.36 = lgetv %diff.4;
-        symbol [ diff %tmp.36 190 52 56 ];
-        symbol [ lastRecoveryScore ? 190 32 49 ];
+        symbol [ diff %tmp.36 215 52 56 ];
+        symbol [ lastRecoveryScore ? 215 32 49 ];
         putv self :lastRecoveryScore %tmp.36;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_190_30_190_58_stop:
-        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_190_16_190_58_if_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_190_16_190_58_if_end:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 191 16 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_215_30_215_58_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_215_16_215_58_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_215_16_215_58_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 216 16 ]
         %tmp.37 = false;
-        symbol [ isRecovering ? 191 16 28 ];
+        symbol [ isRecovering ? 216 16 28 ];
         putv self :isRecovering %tmp.37;
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 191 38 ]
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 216 38 ]
         %tmp.38 = false;
-        symbol [ isSystemArmed ? 191 38 51 ];
+        symbol [ isSystemArmed ? 216 38 51 ];
         putv self :isSystemArmed %tmp.38;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_188_50_192_12_stop:
-        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_188_12_192_12_if_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_188_12_192_12_if_end:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_185_26_193_8_stop:
-        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_185_8_205_8_if_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_185_8_205_8_if_false:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 195 13 ]
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_195_13_205_8_if_stmt:
-        symbol [ isSystemArmed %tmp.40 195 17 30 ];
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_213_50_217_12_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_213_12_217_12_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_213_12_217_12_if_end:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_210_26_218_8_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_210_8_230_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_210_8_230_8_if_false:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 220 13 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_220_13_230_8_if_stmt:
+        symbol [ isSystemArmed %tmp.40 220 17 30 ];
         %tmp.40 = getv ? :isSystemArmed;
-        bf %tmp.40 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_195_13_205_8_if_else_false;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_195_13_205_8_if_true:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_195_32_201_8_start:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 196 12 ]
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_196_12_200_12_if_stmt:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_196_16_196_39_begin:
+        bf %tmp.40 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_220_13_230_8_if_else_false;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_220_13_230_8_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_220_32_226_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 221 12 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_221_12_225_12_if_stmt:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_221_16_221_39_begin:
         %tmp.41 = lgetv %pwr;
-        symbol [ pwr %tmp.41 196 16 19 ];
+        symbol [ pwr %tmp.41 221 16 19 ];
         %tmp.42 = lgetv %recWatts.2;
-        symbol [ recWatts %tmp.42 196 22 30 ];
+        symbol [ recWatts %tmp.42 221 22 30 ];
         %tmp.43 = lt %tmp.41 %tmp.42;
-        bf %tmp.43 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_196_12_200_12_if_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_196_34_196_39_true:
+        bf %tmp.43 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_221_12_225_12_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_221_34_221_39_true:
         %tmp.44 = lgetv %hr;
-        symbol [ hr %tmp.44 196 34 36 ];
+        symbol [ hr %tmp.44 221 34 36 ];
         %tmp.45 = 120;
         %tmp.46 = gt %tmp.44 %tmp.45;
         push %tmp.46;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_196_34_196_39_end:
-        %tmp.47 = phi [%tmp.43 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_196_16_196_39_begin] [%tmp.46 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_196_34_196_39_true] [%tmp.47 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_196_34_196_39_end];
-        bf %tmp.47 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_196_12_200_12_if_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_196_12_200_12_if_true:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_196_44_200_12_start:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 197 16 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_221_34_221_39_end:
+        %tmp.47 = phi [%tmp.43 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_221_16_221_39_begin] [%tmp.46 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_221_34_221_39_true] [%tmp.47 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_221_34_221_39_end];
+        bf %tmp.47 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_221_12_225_12_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_221_12_225_12_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_221_44_225_12_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 222 16 ]
         %tmp.48 = true;
-        symbol [ isRecovering ? 197 16 28 ];
+        symbol [ isRecovering ? 222 16 28 ];
         putv self :isRecovering %tmp.48;
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 198 16 ]
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 223 16 ]
         %tmp.49 = lgetv %time;
-        symbol [ time %tmp.49 198 36 40 ];
-        symbol [ recoveryStartTime ? 198 16 33 ];
+        symbol [ time %tmp.49 223 36 40 ];
+        symbol [ recoveryStartTime ? 223 16 33 ];
         putv self :recoveryStartTime %tmp.49;
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 199 16 ]
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 224 16 ]
         %tmp.50 = lgetv %hr;
-        symbol [ hr %tmp.50 199 28 30 ];
-        symbol [ hrAtStart ? 199 16 25 ];
+        symbol [ hr %tmp.50 224 28 30 ];
+        symbol [ hrAtStart ? 224 16 25 ];
         putv self :hrAtStart %tmp.50;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_196_44_200_12_stop:
-        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_196_12_200_12_if_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_196_12_200_12_if_end:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_195_32_201_8_stop:
-        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_195_13_205_8_if_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_195_13_205_8_if_else_false:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_203_13_205_8_start:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 204 12 ]
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_204_12_204_57_if_stmt:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_221_44_225_12_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_221_12_225_12_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_221_12_225_12_if_end:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_220_32_226_8_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_220_13_230_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_220_13_230_8_if_else_false:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_228_13_230_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 229 12 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_229_12_229_57_if_stmt:
         %tmp.51 = lgetv %pwr;
-        symbol [ pwr %tmp.51 204 16 19 ];
+        symbol [ pwr %tmp.51 229 16 19 ];
         %tmp.52 = lgetv %workWatts.1;
-        symbol [ workWatts %tmp.52 204 22 31 ];
+        symbol [ workWatts %tmp.52 229 22 31 ];
         %tmp.53 = gt %tmp.51 %tmp.52;
-        bf %tmp.53 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_204_12_204_57_if_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_204_12_204_57_if_true:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_204_33_204_57_start:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 204 35 ]
+        bf %tmp.53 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_229_12_229_57_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_229_12_229_57_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_229_33_229_57_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 229 35 ]
         %tmp.54 = true;
-        symbol [ isSystemArmed ? 204 35 48 ];
+        symbol [ isSystemArmed ? 229 35 48 ];
         putv self :isSystemArmed %tmp.54;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_204_33_204_57_stop:
-        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_204_12_204_57_if_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_204_12_204_57_if_end:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_203_13_205_8_stop:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_195_13_205_8_if_end:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_185_8_205_8_if_end:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_179_87_206_4_stop:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_229_33_229_57_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_229_12_229_57_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_229_12_229_57_if_end:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_228_13_230_8_stop:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_220_13_230_8_if_end:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_210_8_230_8_if_end:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_204_87_231_4_stop:
+    }
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc"; @line = 234; @symbol_functiondef = [collectZone2Stats,234,20,37]; @symbol_param<0> = [pwr,234,38,41]; @symbol_param<0>_type<0> = [Number,234,45,51]; @symbol_param<1> = [hr,234,53,55]; @symbol_param<1>_type<0> = [Number,234,59,65]; ]
+    public
+    function collectZone2Stats(pwr as Number, hr as Number) as Void {
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_234_75_247_4_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 235 8 ]
+        symbol [ totalSessionSamples %tmp.3 235 8 27 ];
+        %tmp.3 = getv ? :totalSessionSamples;
+        %tmp.4 = add %tmp.3 1;
+        symbol [ totalSessionSamples ? 235 8 27 ];
+        putv self :totalSessionSamples dup %tmp.4;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 238 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_234_75_247_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_234_75_247_4_stop" ]
+        %minW.1 = local;
+        symbol [ minW %minW.1 238 12 16 ];
+        symbol [ userFTP %tmp.6 238 19 26 ];
+        %tmp.6 = getv ? :userFTP;
+        symbol [ Z2_MIN_PCT %tmp.8 238 29 39 ];
+        %tmp.8 = getv ? :Z2_MIN_PCT;
+        %tmp.9 = mul %tmp.6 %tmp.8;
+        lputv %minW.1 %tmp.9;
+        symbol [ minW %minW.1 238 12 16 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 239 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_234_75_247_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_234_75_247_4_stop" ]
+        %maxW.2 = local;
+        symbol [ maxW %maxW.2 239 12 16 ];
+        symbol [ userFTP %tmp.11 239 19 26 ];
+        %tmp.11 = getv ? :userFTP;
+        symbol [ Z2_MAX_PCT %tmp.13 239 29 39 ];
+        %tmp.13 = getv ? :Z2_MAX_PCT;
+        %tmp.14 = mul %tmp.11 %tmp.13;
+        lputv %maxW.2 %tmp.14;
+        symbol [ maxW %maxW.2 239 12 16 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 242 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_242_8_246_8_if_stmt:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_242_12_242_47_begin:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_242_12_242_34_begin:
+        %tmp.15 = lgetv %pwr;
+        symbol [ pwr %tmp.15 242 12 15 ];
+        %tmp.16 = lgetv %minW.1;
+        symbol [ minW %tmp.16 242 19 23 ];
+        %tmp.17 = gte %tmp.15 %tmp.16;
+        bf %tmp.17 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_242_8_246_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_242_27_242_34_true:
+        %tmp.18 = lgetv %pwr;
+        symbol [ pwr %tmp.18 242 27 30 ];
+        %tmp.19 = lgetv %maxW.2;
+        symbol [ maxW %tmp.19 242 34 38 ];
+        %tmp.20 = lte %tmp.18 %tmp.19;
+        push %tmp.20;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_242_27_242_34_end:
+        %tmp.21 = phi [%tmp.17 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_242_12_242_34_begin] [%tmp.20 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_242_27_242_34_true] [%tmp.21 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_242_27_242_34_end];
+        bf %tmp.21 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_242_8_246_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_242_42_242_47_true:
+        %tmp.22 = lgetv %hr;
+        symbol [ hr %tmp.22 242 42 44 ];
+        %tmp.23 = 0;
+        %tmp.24 = gt %tmp.22 %tmp.23;
+        push %tmp.24;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_242_42_242_47_end:
+        %tmp.25 = phi [%tmp.21 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_242_12_242_47_begin] [%tmp.24 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_242_42_242_47_true] [%tmp.25 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_242_42_242_47_end];
+        bf %tmp.25 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_242_8_246_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_242_8_246_8_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_242_50_246_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 243 12 ]
+        symbol [ z2PowerSum %tmp.26 243 12 22 ];
+        %tmp.26 = getv self :z2PowerSum;
+        %tmp.27 = lgetv %pwr;
+        symbol [ pwr %tmp.27 243 26 29 ];
+        %tmp.28 = add %tmp.26 %tmp.27;
+        symbol [ z2PowerSum ? 243 12 22 ];
+        putv self :z2PowerSum dup %tmp.28;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 244 12 ]
+        symbol [ z2HrSum %tmp.29 244 12 19 ];
+        %tmp.29 = getv self :z2HrSum;
+        %tmp.30 = lgetv %hr;
+        symbol [ hr %tmp.30 244 23 25 ];
+        %tmp.31 = add %tmp.29 %tmp.30;
+        symbol [ z2HrSum ? 244 12 19 ];
+        putv self :z2HrSum dup %tmp.31;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 245 12 ]
+        symbol [ z2SampleCount %tmp.34 245 12 25 ];
+        %tmp.34 = getv ? :z2SampleCount;
+        %tmp.35 = add %tmp.34 1;
+        symbol [ z2SampleCount ? 245 12 25 ];
+        putv self :z2SampleCount dup %tmp.35;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_242_50_246_8_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_242_8_246_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_242_8_246_8_if_end:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_234_75_247_4_stop:
+    }
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc"; @line = 251; @symbol_functiondef = [updateAerobicBaseScore,251,20,42]; @symbol_param<0> = [currentDecoupling,251,43,60]; @symbol_param<0>_type<0> = [Float,251,64,69]; @symbol_return<0> = [Boolean,251,74,81]; ]
+    public
+    function updateAerobicBaseScore(currentDecoupling as Float) as Boolean {
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_251_82_296_4_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 254 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_254_8_254_72_if_stmt:
+        symbol [ totalSessionSamples %tmp.2 254 12 31 ];
+        %tmp.2 = getv ? :totalSessionSamples;
+        symbol [ MIN_DURATION_SAMPLES %tmp.4 254 34 54 ];
+        %tmp.4 = getv ? :MIN_DURATION_SAMPLES;
+        %tmp.5 = lt %tmp.2 %tmp.4;
+        bf %tmp.5 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_254_8_254_72_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_254_8_254_72_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_254_56_254_72_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 254 58 ]
+        %tmp.6 = false;
+        ret %tmp.6;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_254_56_254_72_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_254_8_254_72_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_254_8_254_72_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 257 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_251_82_296_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_251_82_296_4_stop" ]
+        %z2Percentage.1 = local;
+        symbol [ z2Percentage %z2Percentage.1 257 12 24 ];
+        symbol [ z2SampleCount %tmp.8 257 27 40 ];
+        %tmp.8 = getv ? :z2SampleCount;
+        symbol [ toFloat %tmp.9 257 41 48 ];
+        %tmp.9 = getv function %tmp.8 :toFloat;
+        %tmp.10 = invoke %tmp.8 %tmp.9();
+        symbol [ totalSessionSamples %tmp.12 257 53 72 ];
+        %tmp.12 = getv ? :totalSessionSamples;
+        symbol [ toFloat %tmp.13 257 73 80 ];
+        %tmp.13 = getv function %tmp.12 :toFloat;
+        %tmp.14 = invoke %tmp.12 %tmp.13();
+        %tmp.15 = div %tmp.10 %tmp.14;
+        lputv %z2Percentage.1 %tmp.15;
+        symbol [ z2Percentage %z2Percentage.1 257 12 24 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 258 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_258_8_258_49_if_stmt:
+        %tmp.16 = lgetv %z2Percentage.1;
+        symbol [ z2Percentage %tmp.16 258 12 24 ];
+        %tmp.17 = 0.70;
+        %tmp.18 = lt %tmp.16 %tmp.17;
+        bf %tmp.18 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_258_8_258_49_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_258_8_258_49_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_258_33_258_49_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 258 35 ]
+        %tmp.19 = false;
+        ret %tmp.19;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_258_33_258_49_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_258_8_258_49_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_258_8_258_49_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 263 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_263_8_263_53_if_stmt:
+        %tmp.20 = lgetv %currentDecoupling;
+        symbol [ currentDecoupling %tmp.20 263 12 29 ];
+        %tmp.21 = 5.0;
+        %tmp.22 = gt %tmp.20 %tmp.21;
+        bf %tmp.22 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_263_8_263_53_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_263_8_263_53_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_263_37_263_53_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 263 39 ]
+        %tmp.23 = false;
+        ret %tmp.23;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_263_37_263_53_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_263_8_263_53_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_263_8_263_53_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 266 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_251_82_296_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_251_82_296_4_stop" ]
+        %sessionZ2Eff.2 = local;
+        symbol [ sessionZ2Eff %sessionZ2Eff.2 266 12 24 ];
+        %tmp.24 = 0.0;
+        lputv %sessionZ2Eff.2 %tmp.24;
+        symbol [ sessionZ2Eff %sessionZ2Eff.2 266 12 24 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 267 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_267_8_271_8_if_stmt:
+        symbol [ z2HrSum %tmp.26 267 12 19 ];
+        %tmp.26 = getv ? :z2HrSum;
+        %tmp.27 = 0;
+        %tmp.28 = gt %tmp.26 %tmp.27;
+        bf %tmp.28 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_267_8_271_8_if_else_false;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_267_8_271_8_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_267_25_269_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 268 12 ]
+        symbol [ z2PowerSum %tmp.30 268 27 37 ];
+        %tmp.30 = getv ? :z2PowerSum;
+        symbol [ z2HrSum %tmp.32 268 40 47 ];
+        %tmp.32 = getv ? :z2HrSum;
+        %tmp.33 = div %tmp.30 %tmp.32;
+        lputv %sessionZ2Eff.2 %tmp.33;
+        symbol [ sessionZ2Eff %sessionZ2Eff.2 268 12 24 ];
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_267_25_269_8_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_267_8_271_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_267_8_271_8_if_else_false:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_269_15_271_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 270 12 ]
+        %tmp.34 = false;
+        ret %tmp.34;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_269_15_271_8_stop:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_267_8_271_8_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 275 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_251_82_296_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_251_82_296_4_stop" ]
+        %storedScore.3 = local;
+        symbol [ storedScore %storedScore.3 275 12 23 ];
+        symbol [ Storage %tmp.35 275 26 33 ];
+        %tmp.35 = getm $.Toybox.Application.Storage;
+        symbol [ getValue %tmp.36 275 34 42 ];
+        %tmp.36 = getv function %tmp.35 :getValue;
+        symbol [ KEY_AEROBIC_BASE_SCORE %tmp.38 275 43 65 ];
+        %tmp.38 = getv ? :KEY_AEROBIC_BASE_SCORE;
+        %tmp.39 = invoke %tmp.35 %tmp.36(%tmp.38);
+        lputv %storedScore.3 %tmp.39;
+        symbol [ storedScore %storedScore.3 275 12 23 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 276 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_251_82_296_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_251_82_296_4_stop" ]
+        %newScore.4 = local;
+        symbol [ newScore %newScore.4 276 12 20 ];
+        %tmp.40 = 0.0f;
+        lputv %newScore.4 %tmp.40;
+        symbol [ newScore %newScore.4 276 12 20 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 278 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_278_8_284_8_if_stmt:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_278_12_278_50_begin:
+        %tmp.41 = lgetv %storedScore.3;
+        symbol [ storedScore %tmp.41 278 12 23 ];
+        %tmp.42 = null;
+        %tmp.43 = eq %tmp.41 %tmp.42;
+        bt %tmp.43 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_278_8_284_8_if_true;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_278_35_278_50_false:
+        %tmp.44 = lgetv %storedScore.3;
+        symbol [ storedScore %tmp.44 278 35 46 ];
+        %tmp.45 = as %tmp.44 { (!Null) };
+        %tmp.46 = 0;
+        %tmp.47 = eq %tmp.45 %tmp.46;
+        push %tmp.47;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_278_35_278_50_end:
+        %tmp.48 = phi [%tmp.43 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_278_12_278_50_begin] [%tmp.47 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_278_35_278_50_false] [%tmp.48 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_278_35_278_50_end];
+        bf %tmp.48 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_278_8_284_8_if_else_false;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_278_8_284_8_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_278_53_280_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 279 12 ]
+        %tmp.49 = lgetv %sessionZ2Eff.2;
+        symbol [ sessionZ2Eff %tmp.49 279 23 35 ];
+        symbol [ toFloat %tmp.50 279 36 43 ];
+        %tmp.50 = getv function %tmp.49 :toFloat;
+        %tmp.51 = invoke %tmp.49 %tmp.50();
+        lputv %newScore.4 %tmp.51;
+        symbol [ newScore %newScore.4 279 12 20 ];
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_278_53_280_8_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_278_8_284_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_278_8_284_8_if_else_false:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_280_15_284_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 283 12 ]
+        %tmp.52 = lgetv %storedScore.3;
+        symbol [ storedScore %tmp.52 283 24 35 ];
+        %tmp.53 = as %tmp.52 { (!Null) };
+        %tmp.54 = 0.90;
+        %tmp.55 = mul %tmp.53 %tmp.54;
+        %tmp.56 = lgetv %sessionZ2Eff.2;
+        symbol [ sessionZ2Eff %tmp.56 283 47 59 ];
+        %tmp.57 = 0.10;
+        %tmp.58 = mul %tmp.56 %tmp.57;
+        %tmp.59 = add %tmp.55 %tmp.58;
+        lputv %newScore.4 %tmp.59;
+        symbol [ newScore %newScore.4 283 12 20 ];
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_280_15_284_8_stop:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_278_8_284_8_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 287 8 ]
+        symbol [ Storage %tmp.60 287 8 15 ];
+        %tmp.60 = getm $.Toybox.Application.Storage;
+        symbol [ setValue %tmp.61 287 16 24 ];
+        %tmp.61 = getv function %tmp.60 :setValue;
+        symbol [ KEY_AEROBIC_BASE_SCORE %tmp.63 287 25 47 ];
+        %tmp.63 = getv ? :KEY_AEROBIC_BASE_SCORE;
+        %tmp.64 = lgetv %newScore.4;
+        symbol [ newScore %tmp.64 287 49 57 ];
+        invoke %tmp.60 %tmp.61(%tmp.63, %tmp.64);
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 290 8 ]
+        %tmp.65 = lgetv %newScore.4;
+        symbol [ newScore %tmp.65 290 34 42 ];
+        symbol [ toFloat %tmp.66 290 43 50 ];
+        %tmp.66 = getv function %tmp.65 :toFloat;
+        %tmp.67 = invoke %tmp.65 %tmp.66();
+        symbol [ currentAerobicBaseScore ? 290 8 31 ];
+        putv self :currentAerobicBaseScore %tmp.67;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc" 295 8 ]
+        %tmp.68 = true;
+        ret %tmp.68;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_ReactivityManager_mc_251_82_296_4_stop:
     }
 }
 [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/ReactivityManager.mc"; @line = 1; ]

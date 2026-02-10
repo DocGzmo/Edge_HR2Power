@@ -9,7 +9,7 @@ import Toybox.System;
 
 class DriftCalculator {
     // --- KONFIGURATION ---
-    private const CALIB_WARMUP_SEC = 300;
+    private const CALIB_WARMUP_SEC = 1200;
     private const CALIB_DURATION_SEC = 1200;
     private const MIN_CALIB_SAMPLES = 300;
     
@@ -79,7 +79,7 @@ class DriftCalculator {
     // Hauptfunktion: Wird jede Sekunde aufgerufen
     function process(elapsedTime as Number, power as Number, hr as Number) as Void {
         // Anaerob Check: Wenn zu hart, ignorieren wir es für die Statistik
-        if (power > (userFTP * 1.05)) {
+        if (power > (userFTP * 0.95)) {
             isAnaerobic = true;
             return; 
         }
@@ -109,7 +109,7 @@ class DriftCalculator {
                 }
 
                 // 2. Decoupling Aggregation füttern (Hintergrund)
-                processDecouplingBucket(avgPwr60s, avgHr60s);
+                processDecouplingBucket(avgPwr60s, avgHr60s, elapsedTime);
 
                 // Reset 60s Eimer
                 bucketSumPower = 0;
@@ -122,17 +122,23 @@ class DriftCalculator {
     // --- NEU: DECOUPLING LOGIK (TODO 2) ---
     
     // Nimmt 60s Durchschnittswerte und bündelt sie zu 3-Min Blöcken
-    private function processDecouplingBucket(pwr60s as Number, hr60s as Number) as Void {
+    private function processDecouplingBucket(pwr60s as Number, hr60s as Number, elapsedTime) as Void {
 
         // --- FEATURE 2: Zone 2 Filter ---
         // Decoupling ist nur valid für Steady State (Aerob).
         // Wir definieren Zone 2 grob als 55% bis 75% der FTP.
         
-        var z2min = userFTP * 0.50;
-        var z2max = userFTP * 0.80;
+        // 1. Zuerst prüfen: Sind wir noch im zeitlichen Warmup?
+        // Falls ja, ignorieren wir die Daten einfach, sammeln sie gar nicht erst.
+        if (elapsedTime < (WARMUP_MINUTES * 60)) {
+            return; 
+        }
 
+        // 2. Zone 2 Filter (Wie gehabt)
+        var z2min = userFTP * 0.55;
+        var z2max = userFTP * 0.75;
         if (pwr60s < z2min || pwr60s > z2max) {
-            return; // Ignorieren, nicht in Zone 2
+            return;
         }
 
         threeMinPwrSum += pwr60s;
@@ -166,15 +172,10 @@ class DriftCalculator {
     private function calculateDecouplingResult() as Void {
         var size = efHistory.size();
         
-        // Wir brauchen mind. WARMUP + 2 Blöcke für einen Vergleich
-        var warmupBlocks = (WARMUP_MINUTES / 3); // z.B. 4 Blöcke
-        
-        if (size <= (warmupBlocks + 2)) {
-            return; // Noch nicht genug Daten
-        }
-
+        // Wir brauchen nur noch min. 2 Blöcke (da Warmup schon zeitlich gefiltert wurde)
+        if (size < 2) { return; } 
         // Daten ohne Warmup
-        var relevantData = efHistory.slice(warmupBlocks, null);
+        var relevantData = efHistory;
         var relevantSize = relevantData.size();
         
         // Hälften bestimmen
@@ -209,7 +210,7 @@ class DriftCalculator {
             currentDecoupling = ((avgEF1 - avgEF2) / avgEF1) * 100.0;
             
             // Debug Ausgabe
-            System.println("Decoupling Update: EF1=" + avgEF1 + " EF2=" + avgEF2 + " -> " + currentDecoupling + "%");
+            //System.println("Decoupling Update: EF1=" + avgEF1 + " EF2=" + avgEF2 + " -> " + currentDecoupling + "%");
         }
     }
 
@@ -260,7 +261,8 @@ class DriftCalculator {
              r_sq = r * r;
         }
 
-        if (r_sq > 0.4 && denominator > 5000) {
+        // R Value von 0.5 -> Checken ob das ok ist!
+        if (r_sq > 0.5 && denominator > 5000) {
             activeModel = "REG";
             slope_m = (numerator / denominator).toFloat();
             intercept_c = ((sumHr - (slope_m * sumPower)) / n).toFloat();
@@ -269,7 +271,7 @@ class DriftCalculator {
             baselineNetRatio = (sumNetRatio / n).toFloat();
         }
         isCalibrated = true;
-        System.println("Calib Done: " + activeModel);
+        //System.println("Calib Done: " + activeModel);
     }
 
     private function calculateRealtimeDrift(avgPwr as Number, avgHr as Number) as Void {

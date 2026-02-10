@@ -112,12 +112,34 @@
   }, {
     "id" : 10,
     "chart-visible" : false,
+    "activity-visible" : false,
+    "lap-visible" : false,
+    "chart-title-key" : null,
+    "label-key" : "step_amp_label",
+    "unit-label-key" : "units_watts",
+    "sort-order" : 10,
+    "precision" : 0,
+    "fill-color" : "rgba(136, 136, 136, 1.0)"
+  }, {
+    "id" : 11,
+    "chart-visible" : false,
+    "activity-visible" : true,
+    "lap-visible" : false,
+    "chart-title-key" : null,
+    "label-key" : "abs_z2_label",
+    "unit-label-key" : "units_whr",
+    "sort-order" : 11,
+    "precision" : 2,
+    "fill-color" : null
+  }, {
+    "id" : 12,
+    "chart-visible" : false,
     "activity-visible" : true,
     "lap-visible" : false,
     "chart-title-key" : null,
     "label-key" : "algo_version_label",
     "unit-label-key" : "version_label",
-    "sort-order" : 10,
+    "sort-order" : 12,
     "precision" : 1,
     "fill-color" : null
   } ],
@@ -133,7 +155,7 @@
       "norm_avg_label" : "Ø IF / %HRR",
       "drift_label" : "Realtime Drift",
       "units_percent" : "%",
-      "react_label" : "Reactivity",
+      "react_label" : "Heart Rate Acceleration",
       "units_score" : "Score",
       "decoupling_label" : "Aerobic Decoupling",
       "hrr_label" : "HR Recovery",
@@ -142,6 +164,9 @@
       "units_jpb" : "J/b",
       "tau_label" : "HR Kinetics (Tau)",
       "units_seconds" : "s",
+      "step_amp_label" : "Kinetics Step Amp",
+      "units_watts" : "W",
+      "abs_z2_label" : "Aerobic Base Score (Z2)",
       "algo_version_label" : "Algorithmus Version",
       "version_label" : "v"
     }
