@@ -14,7 +14,7 @@ class ChargeView extends WatchUi.DataField {
     private var reactivityManager as ReactivityManager;
     private var kineticsAnalyzer as HrKineticsAnalyzer;
     private var painter as GraphPainter;
-    private var kineticsPro as HrKineticsPro;
+    private var nlsSolver as HrNlsSolver;
     
     // --- Datenhaltung ---
     private var hrHistory as Array<Float> = [];
@@ -111,7 +111,7 @@ class ChargeView extends WatchUi.DataField {
         reactivityManager = new ReactivityManager(effectiveMaxHr, effectiveRestHr, effectiveFtp);
         kineticsAnalyzer = new HrKineticsAnalyzer();
         painter = new GraphPainter();
-        kineticsPro = new HrKineticsPro();
+        nlsSolver = new HrNlsSolver();
 
         // 3. FIT Felder (Identisch wie zuvor)
         fitGraphField = createField("watt_hr_graph", 0, FitContributor.DATA_TYPE_FLOAT, {:mesgType=>FitContributor.MESG_TYPE_RECORD, :units=>"W/HR"});
@@ -240,46 +240,45 @@ class ChargeView extends WatchUi.DataField {
             if (fitNormGraphField != null) { fitNormGraphField.setData(curNormRatio); }
             if (fitNormAvgField != null) { fitNormAvgField.setData(avgNormRatio); }
             
-            // --- B Tau Test ---
 
-            // --- 1. LAP BUTTON TRIGGER ---
+            // TODO Jum Detection!
+            // --- B Tau Test (NLS) ---
+
+            // --- 1. TRIGGER (Lap Button) ---
             var currentLaps = (myLapCount != null) ? myLapCount : 0;
             
-            // Wenn Lap gedrückt wurde (und wir nicht schon im Test sind)
+            // Wenn Lap gedrückt wurde -> Startet Messung (egal was vorher war)
             if (currentLaps > lastLapCount) {
-                if (kineticsPro.currentState == 0) { // 0 = STATE_IDLE
-                    kineticsPro.armSystem(info.currentPower);
-                }
+                // Manuelles Triggern der 120s Messung
+                nlsSolver.armSystem(info.currentPower, info.timerTime);
                 lastLapCount = currentLaps;
             }
 
-            // --- 2. KINETICS PRO UPDATE ---
-            // Timer runterzählen wenn fertig
-            if (kineticsPro.currentState == 4) { // 4 = STATE_FINISHED
+            // --- 2. SOLVER UPDATE ---
+            // Wenn wir im Ergebnis-Screen sind, Timer laufen lassen
+            if (nlsSolver.currentState == 4) { // 3 = STATE_FINISHED
                 resultDisplayTimer++;
-                // Nach 10 Sekunden (bei 1Hz) zurücksetzen
-                if (resultDisplayTimer > 10) {
-                    kineticsPro.reset();
+                if (resultDisplayTimer > 15) { // 15 Sekunden Ergebnis anzeigen
+                    nlsSolver.reset();
                     resultDisplayTimer = 0;
                 }
             } else {
-                // Berechnung nur wenn nicht fertig
-                kineticsPro.compute(info.currentPower, info.currentHeartRate, elapsedTime * 1000); 
+                // Daten füttern oder Berechnung ausführen
+                // Wir nutzen elapsedTime * 1000 für Millisekunden (wichtig für Trigger)
+                if (info.currentHeartRate != null && info.timerTime != null) {
+                    nlsSolver.compute(info.currentHeartRate, info.currentPower, info.timerTime);
+                }
             }
 
             // --- 3. SPEICHERN ---
-            if (kineticsPro.hasNewTau) {
-                // Nur speichern wenn Qualität OK (>50)
-                if (kineticsPro.qualityScore >= 50) {
-                     if (fitTauField != null) {
-                        fitTauField.setData(kineticsPro.lastTau);
-                     }
-                     // --- NEU: Amplitude mitspeichern ---
-                     if (fitStepAmpField != null) {
-                        fitStepAmpField.setData(kineticsPro.lastAmplitude);
-                     }
-                }
-                kineticsPro.hasNewTau = false; // Flag reset
+            if (nlsSolver.hasNewResult) {
+                 if (fitTauField != null) {
+                      fitTauField.setData(nlsSolver.resultTau);
+                 }
+                 if (fitStepAmpField != null) {
+                      fitStepAmpField.setData(nlsSolver.resultAmp);
+                 }
+                 nlsSolver.hasNewResult = false; // Reset Flag
             }
 
             // --- Tau Test Ende ---
@@ -530,7 +529,7 @@ class ChargeView extends WatchUi.DataField {
 
         if (layoutType == LAYOUT_LARGE) {
         // Nur im großen Layout prüfen wir auf den Test-Status
-            if (kineticsPro.currentState != 0) {
+            if (nlsSolver.currentState != 0) {
                 drawTestOverlay(dc);
             } else {
                 // Normales großes Layout mit Graph
@@ -702,43 +701,63 @@ private function drawSmallLayout(dc as Dc, w as Number, h as Number, ratioStr as
         return {:text => text, :color => color};
     }
 
-    // --- NEU: DAS FOKUSSIERTE OVERLAY ---
-    function drawTestOverlay(dc as Dc) {
+function drawTestOverlay(dc as Dc) {
         var w = dc.getWidth();
         var h = dc.getHeight();
+        var state = nlsSolver.currentState;
         
-        // Hintergrund komplett schwarz für Fokus
+        // Hintergrund
         dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
         dc.clear();
-        
-        // 1. Status Text (Oben)
-        dc.setColor(kineticsPro.feedbackColor, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(w/2, 10, Graphics.FONT_MEDIUM, kineticsPro.feedbackString, Graphics.TEXT_JUSTIFY_CENTER);
-        
-        // 2. Visualisierung (Mitte)
-        if (kineticsPro.currentState == 1) { // ARMED
-            // Blinkender oder statischer Hinweis
+
+        // Status Text (Oben)
+        dc.setColor(nlsSolver.feedbackColor, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(w/2, 10, Graphics.FONT_MEDIUM, nlsSolver.feedbackString, Graphics.TEXT_JUSTIFY_CENTER);
+
+        // Visualisierung (Mitte)
+        if (state == 1) { // STATE_ARMED
+            // Großes "READY" oder Blinkendes Symbol
             dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(w/2, h/2 - 15, Graphics.FONT_LARGE, "GO!", Graphics.TEXT_JUSTIFY_CENTER);
+            dc.drawText(w/2, h/2 - 20, Graphics.FONT_LARGE, "WAITING", Graphics.TEXT_JUSTIFY_CENTER);
+            dc.drawText(w/2, h/2 + 20, Graphics.FONT_MEDIUM, "FOR POWER", Graphics.TEXT_JUSTIFY_CENTER);
+            
+            // Kleiner Hinweis unten
+            dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(w/2, h-30, Graphics.FONT_XTINY, "Pedal hard to start!", Graphics.TEXT_JUSTIFY_CENTER);
         }
-        else if (kineticsPro.currentState == 4) { // FINISHED
+
+        // Visualisierung (Mitte)
+        if (state == 2) { // STATE_MEASURING
+            // Großer Countdown oder Puls
+            var progressPct = (nlsSolver.progress * 100).toNumber();
+            dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(w/2, h/2 - 20, Graphics.FONT_NUMBER_HOT, progressPct + "%", Graphics.TEXT_JUSTIFY_CENTER);
+            
+            // Progress Bar Background
+            dc.setColor(Graphics.COLOR_DK_GRAY, Graphics.COLOR_TRANSPARENT);
+            dc.fillRectangle(10, h/2 + 30, w-20, 10);
+            // Progress Bar Fill
+            dc.setColor(Graphics.COLOR_ORANGE, Graphics.COLOR_TRANSPARENT);
+            dc.fillRectangle(10, h/2 + 30, (w-20) * nlsSolver.progress, 10);
+        }
+        else if (state == 3) { // STATE_CALCULATING
+            dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(w/2, h/2 - 10, Graphics.FONT_LARGE, "Math...", Graphics.TEXT_JUSTIFY_CENTER);
+            
+            // Kleiner Balken unten für Calculation Progress
+            dc.setColor(Graphics.COLOR_BLUE, Graphics.COLOR_TRANSPARENT);
+            dc.fillRectangle(0, h-5, w * nlsSolver.progress, 5);
+        }
+        else if (state == 4) { // STATE_FINISHED
             // Ergebnis Groß
             dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-            var tauStr = kineticsPro.lastTau.format("%.1f");
-            dc.drawText(w/2, h/2 - 20, Graphics.FONT_NUMBER_HOT, tauStr, Graphics.TEXT_JUSTIFY_CENTER);
-            dc.drawText(w/2, h-30, Graphics.FONT_XTINY, "Quality: " + kineticsPro.qualityScore + "%", Graphics.TEXT_JUSTIFY_CENTER);
-        } 
-        else {
-            // Messung läuft (Rising/Stabilizing) -> Zeige vielleicht den aktuellen Slope oder Power
-            dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(w/2, h/2, Graphics.FONT_LARGE, "Wait...", Graphics.TEXT_JUSTIFY_CENTER);
+            var tauStr = nlsSolver.resultTau.format("%.1f");
+            dc.drawText(w/2, h/2 - 25, Graphics.FONT_NUMBER_HOT, tauStr + "s", Graphics.TEXT_JUSTIFY_CENTER);
+            
+            var ampStr = nlsSolver.resultAmp.format("%.0f");
+            dc.drawText(w/2, h-40, Graphics.FONT_MEDIUM, "Amp: " + ampStr + " bpm", Graphics.TEXT_JUSTIFY_CENTER);
         }
-        
-        // 3. Ampel Balken (Unten)
-        dc.setColor(kineticsPro.feedbackColor, Graphics.COLOR_TRANSPARENT);
-        dc.fillRectangle(0, h-10, w, 10);
     }
-    
 
 
     // Sichere Division: Verhindert "Divide by Zero" Abstürze
