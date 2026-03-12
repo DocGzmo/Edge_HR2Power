@@ -2,6 +2,7 @@ import Toybox.Application;
 import Toybox.Lang;
 import Toybox.WatchUi;
 
+
 class ChargeApp extends Application.AppBase {
 
     function initialize() {
@@ -16,10 +17,22 @@ class ChargeApp extends Application.AppBase {
     function onStop(state as Dictionary?) as Void {
     }
 
+
+
     //! Return the initial view of your application here
     function getInitialView() as [Views] or [Views, InputDelegates] {
         return [ new ChargeView() ];
     }
+
+    function onSettingsChanged() {
+        
+        if (ChargeView != null) {
+            ChargeView.loadUserData();
+        }
+        
+        WatchUi.requestUpdate();
+    }
+
 
 }
 
