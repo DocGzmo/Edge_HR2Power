@@ -81,7 +81,6 @@
       "tau_label" : "HR Kinetics (Tau)",
       "set_ftp_title" : "Manuelle FTP",
       "set_if_zero" : "0 = Profil nutzen",
-      "react_label" : "Heart Rate Acceleration",
       "units_whr" : "W/HR",
       "set_mode_abs" : "Absolut (W/HR)",
       "abs_z2_label" : "Aerobic Base Score (Z2)",

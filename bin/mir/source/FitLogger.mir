@@ -1,0 +1,730 @@
+[ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/FitLogger.mc"; @line = 1; @symbol_importdef<0> = [Toybox,1,7,13]; @symbol_importdef<1> = [FitContributor,1,14,28]; ]
+import Toybox.FitContributor;
+[ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/FitLogger.mc"; @line = 2; @symbol_importdef<0> = [Toybox,2,7,13]; @symbol_importdef<1> = [WatchUi,2,14,21]; ]
+import Toybox.WatchUi;
+[ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/FitLogger.mc"; @line = 3; @symbol_importdef<0> = [Toybox,3,7,13]; @symbol_importdef<1> = [Lang,3,14,18]; ]
+import Toybox.Lang;
+[ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/FitLogger.mc"; @line = 5; @symbol_classdef = [FitLogger,5,6,15]; ]
+class FitLogger {
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/FitLogger.mc"; @line = 5; ]
+    <init> {
+    }
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/FitLogger.mc"; @line = 5; ]
+    static
+    <init> {
+    }
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/FitLogger.mc"; @line = 8; @position = 16; @symbol_vardef = [fitGraphField,8,16,29]; @symbol_type<0> = [FitContributor,8,33,47]; @symbol_type<1> = [Field,8,48,53]; ]
+    private
+    var fitGraphField as FitContributor.Field or Null;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/FitLogger.mc"; @line = 9; @position = 16; @symbol_vardef = [fitAvgField,9,16,27]; @symbol_type<0> = [FitContributor,9,31,45]; @symbol_type<1> = [Field,9,46,51]; ]
+    private
+    var fitAvgField as FitContributor.Field or Null;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/FitLogger.mc"; @line = 10; @position = 16; @symbol_vardef = [fitDriftField,10,16,29]; @symbol_type<0> = [FitContributor,10,33,47]; @symbol_type<1> = [Field,10,48,53]; ]
+    private
+    var fitDriftField as FitContributor.Field or Null;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/FitLogger.mc"; @line = 11; @position = 16; @symbol_vardef = [fitDecouplingField,11,16,34]; @symbol_type<0> = [FitContributor,11,38,52]; @symbol_type<1> = [Field,11,53,58]; ]
+    private
+    var fitDecouplingField as FitContributor.Field or Null;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/FitLogger.mc"; @line = 12; @position = 16; @symbol_vardef = [fitNormGraphField,12,16,33]; @symbol_type<0> = [FitContributor,12,37,51]; @symbol_type<1> = [Field,12,52,57]; ]
+    private
+    var fitNormGraphField as FitContributor.Field or Null;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/FitLogger.mc"; @line = 13; @position = 16; @symbol_vardef = [fitNormAvgField,13,16,31]; @symbol_type<0> = [FitContributor,13,35,49]; @symbol_type<1> = [Field,13,50,55]; ]
+    private
+    var fitNormAvgField as FitContributor.Field or Null;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/FitLogger.mc"; @line = 14; @position = 16; @symbol_vardef = [fitHrrField,14,16,27]; @symbol_type<0> = [FitContributor,14,31,45]; @symbol_type<1> = [Field,14,46,51]; ]
+    private
+    var fitHrrField as FitContributor.Field or Null;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/FitLogger.mc"; @line = 15; @position = 16; @symbol_vardef = [fitEffField,15,16,27]; @symbol_type<0> = [FitContributor,15,31,45]; @symbol_type<1> = [Field,15,46,51]; ]
+    private
+    var fitEffField as FitContributor.Field or Null;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/FitLogger.mc"; @line = 16; @position = 16; @symbol_vardef = [fitTauField,16,16,27]; @symbol_type<0> = [FitContributor,16,31,45]; @symbol_type<1> = [Field,16,46,51]; ]
+    private
+    var fitTauField as FitContributor.Field or Null;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/FitLogger.mc"; @line = 17; @position = 16; @symbol_vardef = [fitStepAmpField,17,16,31]; @symbol_type<0> = [FitContributor,17,35,49]; @symbol_type<1> = [Field,17,50,55]; ]
+    private
+    var fitStepAmpField as FitContributor.Field or Null;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/FitLogger.mc"; @line = 18; @position = 16; @symbol_vardef = [fitAbsField,18,16,27]; @symbol_type<0> = [FitContributor,18,31,45]; @symbol_type<1> = [Field,18,46,51]; ]
+    private
+    var fitAbsField as FitContributor.Field or Null;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/FitLogger.mc"; @line = 19; @position = 16; @symbol_vardef = [fitVersionField,19,16,31]; @symbol_type<0> = [FitContributor,19,35,49]; @symbol_type<1> = [Field,19,50,55]; ]
+    private
+    var fitVersionField as FitContributor.Field or Null;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/FitLogger.mc"; @line = 21; @position = 16; @symbol_vardef = [versionWritten,21,16,30]; @symbol_type<0> = [Boolean,21,34,41]; ]
+    private
+    var versionWritten as Boolean = false;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/FitLogger.mc"; @line = 25; @symbol_functiondef = [initialize,25,13,23]; @symbol_param<0> = [dataField,25,24,33]; @symbol_param<0>_type<0> = [WatchUi,25,37,44]; @symbol_param<0>_type<1> = [DataField,25,45,54]; ]
+    function initialize(dataField as WatchUi.DataField) as Void {
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_25_56_38_4_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/FitLogger.mc" 26 8 ]
+        %tmp.1 = lgetv %dataField;
+        symbol [ dataField %tmp.1 26 24 33 ];
+        symbol [ createField %tmp.2 26 34 45 ];
+        %tmp.2 = getv function %tmp.1 :createField;
+        %tmp.3 = "watt_hr_graph";
+        %tmp.4 = 0;
+        symbol [ FitContributor %tmp.5 26 66 80 ];
+        %tmp.5 = getm $.Toybox.FitContributor;
+        symbol [ DATA_TYPE_FLOAT %tmp.6 26 81 96 ];
+        %tmp.6 = getv %tmp.5 :DATA_TYPE_FLOAT;
+        %tmp.7 = newd 2;
+        %tmp.9 = const :mesgType;
+        symbol [ mesgType %tmp.9 26 100 108 const ];
+        symbol [ FitContributor %tmp.10 26 110 124 ];
+        %tmp.10 = getm $.Toybox.FitContributor;
+        symbol [ MESG_TYPE_RECORD %tmp.11 26 125 141 ];
+        %tmp.11 = getv %tmp.10 :MESG_TYPE_RECORD;
+        %tmp.12 = dup %tmp.7;
+        %tmp.13 = aputv %tmp.12 %tmp.9 %tmp.11;
+        %tmp.15 = const :units;
+        symbol [ units %tmp.15 26 144 149 const ];
+        %tmp.16 = "W/HR";
+        %tmp.17 = dup %tmp.13;
+        %tmp.18 = aputv %tmp.17 %tmp.15 %tmp.16;
+        %tmp.19 = invoke %tmp.1 %tmp.2(%tmp.3, %tmp.4, %tmp.6, %tmp.18);
+        symbol [ fitGraphField ? 26 8 21 ];
+        putv self :fitGraphField %tmp.19;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/FitLogger.mc" 27 8 ]
+        %tmp.20 = lgetv %dataField;
+        symbol [ dataField %tmp.20 27 22 31 ];
+        symbol [ createField %tmp.21 27 32 43 ];
+        %tmp.21 = getv function %tmp.20 :createField;
+        %tmp.22 = "watt_hr_avg";
+        %tmp.23 = 1;
+        symbol [ FitContributor %tmp.24 27 62 76 ];
+        %tmp.24 = getm $.Toybox.FitContributor;
+        symbol [ DATA_TYPE_FLOAT %tmp.25 27 77 92 ];
+        %tmp.25 = getv %tmp.24 :DATA_TYPE_FLOAT;
+        %tmp.26 = newd 2;
+        %tmp.28 = const :mesgType;
+        symbol [ mesgType %tmp.28 27 96 104 const ];
+        symbol [ FitContributor %tmp.29 27 106 120 ];
+        %tmp.29 = getm $.Toybox.FitContributor;
+        symbol [ MESG_TYPE_SESSION %tmp.30 27 121 138 ];
+        %tmp.30 = getv %tmp.29 :MESG_TYPE_SESSION;
+        %tmp.31 = dup %tmp.26;
+        %tmp.32 = aputv %tmp.31 %tmp.28 %tmp.30;
+        %tmp.34 = const :units;
+        symbol [ units %tmp.34 27 141 146 const ];
+        %tmp.35 = "W/HR";
+        %tmp.36 = dup %tmp.32;
+        %tmp.37 = aputv %tmp.36 %tmp.34 %tmp.35;
+        %tmp.38 = invoke %tmp.20 %tmp.21(%tmp.22, %tmp.23, %tmp.25, %tmp.37);
+        symbol [ fitAvgField ? 27 8 19 ];
+        putv self :fitAvgField %tmp.38;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/FitLogger.mc" 28 8 ]
+        %tmp.39 = lgetv %dataField;
+        symbol [ dataField %tmp.39 28 24 33 ];
+        symbol [ createField %tmp.40 28 34 45 ];
+        %tmp.40 = getv function %tmp.39 :createField;
+        %tmp.41 = "hr_pwr_drift";
+        %tmp.42 = 2;
+        symbol [ FitContributor %tmp.43 28 65 79 ];
+        %tmp.43 = getm $.Toybox.FitContributor;
+        symbol [ DATA_TYPE_FLOAT %tmp.44 28 80 95 ];
+        %tmp.44 = getv %tmp.43 :DATA_TYPE_FLOAT;
+        %tmp.45 = newd 2;
+        %tmp.47 = const :mesgType;
+        symbol [ mesgType %tmp.47 28 99 107 const ];
+        symbol [ FitContributor %tmp.48 28 109 123 ];
+        %tmp.48 = getm $.Toybox.FitContributor;
+        symbol [ MESG_TYPE_RECORD %tmp.49 28 124 140 ];
+        %tmp.49 = getv %tmp.48 :MESG_TYPE_RECORD;
+        %tmp.50 = dup %tmp.45;
+        %tmp.51 = aputv %tmp.50 %tmp.47 %tmp.49;
+        %tmp.53 = const :units;
+        symbol [ units %tmp.53 28 143 148 const ];
+        %tmp.54 = "%";
+        %tmp.55 = dup %tmp.51;
+        %tmp.56 = aputv %tmp.55 %tmp.53 %tmp.54;
+        %tmp.57 = invoke %tmp.39 %tmp.40(%tmp.41, %tmp.42, %tmp.44, %tmp.56);
+        symbol [ fitDriftField ? 28 8 21 ];
+        putv self :fitDriftField %tmp.57;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/FitLogger.mc" 29 8 ]
+        %tmp.58 = lgetv %dataField;
+        symbol [ dataField %tmp.58 29 29 38 ];
+        symbol [ createField %tmp.59 29 39 50 ];
+        %tmp.59 = getv function %tmp.58 :createField;
+        %tmp.60 = "aerobic_decoupling";
+        %tmp.61 = 4;
+        symbol [ FitContributor %tmp.62 29 76 90 ];
+        %tmp.62 = getm $.Toybox.FitContributor;
+        symbol [ DATA_TYPE_FLOAT %tmp.63 29 91 106 ];
+        %tmp.63 = getv %tmp.62 :DATA_TYPE_FLOAT;
+        %tmp.64 = newd 2;
+        %tmp.66 = const :mesgType;
+        symbol [ mesgType %tmp.66 29 110 118 const ];
+        symbol [ FitContributor %tmp.67 29 120 134 ];
+        %tmp.67 = getm $.Toybox.FitContributor;
+        symbol [ MESG_TYPE_SESSION %tmp.68 29 135 152 ];
+        %tmp.68 = getv %tmp.67 :MESG_TYPE_SESSION;
+        %tmp.69 = dup %tmp.64;
+        %tmp.70 = aputv %tmp.69 %tmp.66 %tmp.68;
+        %tmp.72 = const :units;
+        symbol [ units %tmp.72 29 155 160 const ];
+        %tmp.73 = "%";
+        %tmp.74 = dup %tmp.70;
+        %tmp.75 = aputv %tmp.74 %tmp.72 %tmp.73;
+        %tmp.76 = invoke %tmp.58 %tmp.59(%tmp.60, %tmp.61, %tmp.63, %tmp.75);
+        symbol [ fitDecouplingField ? 29 8 26 ];
+        putv self :fitDecouplingField %tmp.76;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/FitLogger.mc" 30 8 ]
+        %tmp.77 = lgetv %dataField;
+        symbol [ dataField %tmp.77 30 28 37 ];
+        symbol [ createField %tmp.78 30 38 49 ];
+        %tmp.78 = getv function %tmp.77 :createField;
+        %tmp.79 = "norm_ratio_graph";
+        %tmp.80 = 5;
+        symbol [ FitContributor %tmp.81 30 73 87 ];
+        %tmp.81 = getm $.Toybox.FitContributor;
+        symbol [ DATA_TYPE_FLOAT %tmp.82 30 88 103 ];
+        %tmp.82 = getv %tmp.81 :DATA_TYPE_FLOAT;
+        %tmp.83 = newd 2;
+        %tmp.85 = const :mesgType;
+        symbol [ mesgType %tmp.85 30 107 115 const ];
+        symbol [ FitContributor %tmp.86 30 117 131 ];
+        %tmp.86 = getm $.Toybox.FitContributor;
+        symbol [ MESG_TYPE_RECORD %tmp.87 30 132 148 ];
+        %tmp.87 = getv %tmp.86 :MESG_TYPE_RECORD;
+        %tmp.88 = dup %tmp.83;
+        %tmp.89 = aputv %tmp.88 %tmp.85 %tmp.87;
+        %tmp.91 = const :units;
+        symbol [ units %tmp.91 30 151 156 const ];
+        %tmp.92 = "Ratio";
+        %tmp.93 = dup %tmp.89;
+        %tmp.94 = aputv %tmp.93 %tmp.91 %tmp.92;
+        %tmp.95 = invoke %tmp.77 %tmp.78(%tmp.79, %tmp.80, %tmp.82, %tmp.94);
+        symbol [ fitNormGraphField ? 30 8 25 ];
+        putv self :fitNormGraphField %tmp.95;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/FitLogger.mc" 31 8 ]
+        %tmp.96 = lgetv %dataField;
+        symbol [ dataField %tmp.96 31 26 35 ];
+        symbol [ createField %tmp.97 31 36 47 ];
+        %tmp.97 = getv function %tmp.96 :createField;
+        %tmp.98 = "norm_ratio_avg";
+        %tmp.99 = 6;
+        symbol [ FitContributor %tmp.100 31 69 83 ];
+        %tmp.100 = getm $.Toybox.FitContributor;
+        symbol [ DATA_TYPE_FLOAT %tmp.101 31 84 99 ];
+        %tmp.101 = getv %tmp.100 :DATA_TYPE_FLOAT;
+        %tmp.102 = newd 2;
+        %tmp.104 = const :mesgType;
+        symbol [ mesgType %tmp.104 31 103 111 const ];
+        symbol [ FitContributor %tmp.105 31 113 127 ];
+        %tmp.105 = getm $.Toybox.FitContributor;
+        symbol [ MESG_TYPE_SESSION %tmp.106 31 128 145 ];
+        %tmp.106 = getv %tmp.105 :MESG_TYPE_SESSION;
+        %tmp.107 = dup %tmp.102;
+        %tmp.108 = aputv %tmp.107 %tmp.104 %tmp.106;
+        %tmp.110 = const :units;
+        symbol [ units %tmp.110 31 148 153 const ];
+        %tmp.111 = "Ratio";
+        %tmp.112 = dup %tmp.108;
+        %tmp.113 = aputv %tmp.112 %tmp.110 %tmp.111;
+        %tmp.114 = invoke %tmp.96 %tmp.97(%tmp.98, %tmp.99, %tmp.101, %tmp.113);
+        symbol [ fitNormAvgField ? 31 8 23 ];
+        putv self :fitNormAvgField %tmp.114;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/FitLogger.mc" 32 8 ]
+        %tmp.115 = lgetv %dataField;
+        symbol [ dataField %tmp.115 32 22 31 ];
+        symbol [ createField %tmp.116 32 32 43 ];
+        %tmp.116 = getv function %tmp.115 :createField;
+        %tmp.117 = "hr_recovery";
+        %tmp.118 = 7;
+        symbol [ FitContributor %tmp.119 32 62 76 ];
+        %tmp.119 = getm $.Toybox.FitContributor;
+        symbol [ DATA_TYPE_FLOAT %tmp.120 32 77 92 ];
+        %tmp.120 = getv %tmp.119 :DATA_TYPE_FLOAT;
+        %tmp.121 = newd 2;
+        %tmp.123 = const :mesgType;
+        symbol [ mesgType %tmp.123 32 96 104 const ];
+        symbol [ FitContributor %tmp.124 32 106 120 ];
+        %tmp.124 = getm $.Toybox.FitContributor;
+        symbol [ MESG_TYPE_RECORD %tmp.125 32 121 137 ];
+        %tmp.125 = getv %tmp.124 :MESG_TYPE_RECORD;
+        %tmp.126 = dup %tmp.121;
+        %tmp.127 = aputv %tmp.126 %tmp.123 %tmp.125;
+        %tmp.129 = const :units;
+        symbol [ units %tmp.129 32 140 145 const ];
+        %tmp.130 = "bpm";
+        %tmp.131 = dup %tmp.127;
+        %tmp.132 = aputv %tmp.131 %tmp.129 %tmp.130;
+        %tmp.133 = invoke %tmp.115 %tmp.116(%tmp.117, %tmp.118, %tmp.120, %tmp.132);
+        symbol [ fitHrrField ? 32 8 19 ];
+        putv self :fitHrrField %tmp.133;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/FitLogger.mc" 33 8 ]
+        %tmp.134 = lgetv %dataField;
+        symbol [ dataField %tmp.134 33 22 31 ];
+        symbol [ createField %tmp.135 33 32 43 ];
+        %tmp.135 = getv function %tmp.134 :createField;
+        %tmp.136 = "efficiency_jpb";
+        %tmp.137 = 8;
+        symbol [ FitContributor %tmp.138 33 65 79 ];
+        %tmp.138 = getm $.Toybox.FitContributor;
+        symbol [ DATA_TYPE_FLOAT %tmp.139 33 80 95 ];
+        %tmp.139 = getv %tmp.138 :DATA_TYPE_FLOAT;
+        %tmp.140 = newd 2;
+        %tmp.142 = const :mesgType;
+        symbol [ mesgType %tmp.142 33 99 107 const ];
+        symbol [ FitContributor %tmp.143 33 109 123 ];
+        %tmp.143 = getm $.Toybox.FitContributor;
+        symbol [ MESG_TYPE_RECORD %tmp.144 33 124 140 ];
+        %tmp.144 = getv %tmp.143 :MESG_TYPE_RECORD;
+        %tmp.145 = dup %tmp.140;
+        %tmp.146 = aputv %tmp.145 %tmp.142 %tmp.144;
+        %tmp.148 = const :units;
+        symbol [ units %tmp.148 33 143 148 const ];
+        %tmp.149 = "J/b";
+        %tmp.150 = dup %tmp.146;
+        %tmp.151 = aputv %tmp.150 %tmp.148 %tmp.149;
+        %tmp.152 = invoke %tmp.134 %tmp.135(%tmp.136, %tmp.137, %tmp.139, %tmp.151);
+        symbol [ fitEffField ? 33 8 19 ];
+        putv self :fitEffField %tmp.152;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/FitLogger.mc" 34 8 ]
+        %tmp.153 = lgetv %dataField;
+        symbol [ dataField %tmp.153 34 22 31 ];
+        symbol [ createField %tmp.154 34 32 43 ];
+        %tmp.154 = getv function %tmp.153 :createField;
+        %tmp.155 = "kinetics_tau";
+        %tmp.156 = 9;
+        symbol [ FitContributor %tmp.157 34 63 77 ];
+        %tmp.157 = getm $.Toybox.FitContributor;
+        symbol [ DATA_TYPE_FLOAT %tmp.158 34 78 93 ];
+        %tmp.158 = getv %tmp.157 :DATA_TYPE_FLOAT;
+        %tmp.159 = newd 2;
+        %tmp.161 = const :mesgType;
+        symbol [ mesgType %tmp.161 34 97 105 const ];
+        symbol [ FitContributor %tmp.162 34 107 121 ];
+        %tmp.162 = getm $.Toybox.FitContributor;
+        symbol [ MESG_TYPE_RECORD %tmp.163 34 122 138 ];
+        %tmp.163 = getv %tmp.162 :MESG_TYPE_RECORD;
+        %tmp.164 = dup %tmp.159;
+        %tmp.165 = aputv %tmp.164 %tmp.161 %tmp.163;
+        %tmp.167 = const :units;
+        symbol [ units %tmp.167 34 141 146 const ];
+        %tmp.168 = "s";
+        %tmp.169 = dup %tmp.165;
+        %tmp.170 = aputv %tmp.169 %tmp.167 %tmp.168;
+        %tmp.171 = invoke %tmp.153 %tmp.154(%tmp.155, %tmp.156, %tmp.158, %tmp.170);
+        symbol [ fitTauField ? 34 8 19 ];
+        putv self :fitTauField %tmp.171;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/FitLogger.mc" 35 8 ]
+        %tmp.172 = lgetv %dataField;
+        symbol [ dataField %tmp.172 35 26 35 ];
+        symbol [ createField %tmp.173 35 36 47 ];
+        %tmp.173 = getv function %tmp.172 :createField;
+        %tmp.174 = "kinetics_step_amp";
+        %tmp.175 = 10;
+        symbol [ FitContributor %tmp.176 35 73 87 ];
+        %tmp.176 = getm $.Toybox.FitContributor;
+        symbol [ DATA_TYPE_FLOAT %tmp.177 35 88 103 ];
+        %tmp.177 = getv %tmp.176 :DATA_TYPE_FLOAT;
+        %tmp.178 = newd 2;
+        %tmp.180 = const :mesgType;
+        symbol [ mesgType %tmp.180 35 107 115 const ];
+        symbol [ FitContributor %tmp.181 35 117 131 ];
+        %tmp.181 = getm $.Toybox.FitContributor;
+        symbol [ MESG_TYPE_RECORD %tmp.182 35 132 148 ];
+        %tmp.182 = getv %tmp.181 :MESG_TYPE_RECORD;
+        %tmp.183 = dup %tmp.178;
+        %tmp.184 = aputv %tmp.183 %tmp.180 %tmp.182;
+        %tmp.186 = const :units;
+        symbol [ units %tmp.186 35 151 156 const ];
+        %tmp.187 = "W";
+        %tmp.188 = dup %tmp.184;
+        %tmp.189 = aputv %tmp.188 %tmp.186 %tmp.187;
+        %tmp.190 = invoke %tmp.172 %tmp.173(%tmp.174, %tmp.175, %tmp.177, %tmp.189);
+        symbol [ fitStepAmpField ? 35 8 23 ];
+        putv self :fitStepAmpField %tmp.190;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/FitLogger.mc" 36 8 ]
+        %tmp.191 = lgetv %dataField;
+        symbol [ dataField %tmp.191 36 22 31 ];
+        symbol [ createField %tmp.192 36 32 43 ];
+        %tmp.192 = getv function %tmp.191 :createField;
+        %tmp.193 = "aerobic_base_score";
+        %tmp.194 = 11;
+        symbol [ FitContributor %tmp.195 36 70 84 ];
+        %tmp.195 = getm $.Toybox.FitContributor;
+        symbol [ DATA_TYPE_FLOAT %tmp.196 36 85 100 ];
+        %tmp.196 = getv %tmp.195 :DATA_TYPE_FLOAT;
+        %tmp.197 = newd 2;
+        %tmp.199 = const :mesgType;
+        symbol [ mesgType %tmp.199 36 104 112 const ];
+        symbol [ FitContributor %tmp.200 36 114 128 ];
+        %tmp.200 = getm $.Toybox.FitContributor;
+        symbol [ MESG_TYPE_SESSION %tmp.201 36 129 146 ];
+        %tmp.201 = getv %tmp.200 :MESG_TYPE_SESSION;
+        %tmp.202 = dup %tmp.197;
+        %tmp.203 = aputv %tmp.202 %tmp.199 %tmp.201;
+        %tmp.205 = const :units;
+        symbol [ units %tmp.205 36 149 154 const ];
+        %tmp.206 = "W/HR";
+        %tmp.207 = dup %tmp.203;
+        %tmp.208 = aputv %tmp.207 %tmp.205 %tmp.206;
+        %tmp.209 = invoke %tmp.191 %tmp.192(%tmp.193, %tmp.194, %tmp.196, %tmp.208);
+        symbol [ fitAbsField ? 36 8 19 ];
+        putv self :fitAbsField %tmp.209;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/FitLogger.mc" 37 8 ]
+        %tmp.210 = lgetv %dataField;
+        symbol [ dataField %tmp.210 37 26 35 ];
+        symbol [ createField %tmp.211 37 36 47 ];
+        %tmp.211 = getv function %tmp.210 :createField;
+        %tmp.212 = "algo_version";
+        %tmp.213 = 12;
+        symbol [ FitContributor %tmp.214 37 68 82 ];
+        %tmp.214 = getm $.Toybox.FitContributor;
+        symbol [ DATA_TYPE_FLOAT %tmp.215 37 83 98 ];
+        %tmp.215 = getv %tmp.214 :DATA_TYPE_FLOAT;
+        %tmp.216 = newd 2;
+        %tmp.218 = const :mesgType;
+        symbol [ mesgType %tmp.218 37 102 110 const ];
+        symbol [ FitContributor %tmp.219 37 112 126 ];
+        %tmp.219 = getm $.Toybox.FitContributor;
+        symbol [ MESG_TYPE_SESSION %tmp.220 37 127 144 ];
+        %tmp.220 = getv %tmp.219 :MESG_TYPE_SESSION;
+        %tmp.221 = dup %tmp.216;
+        %tmp.222 = aputv %tmp.221 %tmp.218 %tmp.220;
+        %tmp.224 = const :units;
+        symbol [ units %tmp.224 37 147 152 const ];
+        %tmp.225 = "v";
+        %tmp.226 = dup %tmp.222;
+        %tmp.227 = aputv %tmp.226 %tmp.224 %tmp.225;
+        %tmp.228 = invoke %tmp.210 %tmp.211(%tmp.212, %tmp.213, %tmp.215, %tmp.227);
+        symbol [ fitVersionField ? 37 8 23 ];
+        putv self :fitVersionField %tmp.228;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_25_56_38_4_stop:
+    }
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/FitLogger.mc"; @line = 43; @symbol_functiondef = [logTickData,43,20,31]; @symbol_param<0> = [curAbs,43,32,38]; @symbol_param<0>_type<0> = [Float,43,42,47]; @symbol_param<1> = [avgAbs,43,49,55]; @symbol_param<1>_type<0> = [Float,43,59,64]; @symbol_param<2> = [curNorm,43,66,73]; @symbol_param<2>_type<0> = [Float,43,77,82]; @symbol_param<3> = [avgNorm,43,84,91]; @symbol_param<3>_type<0> = [Float,43,95,100]; @symbol_param<4> = [eff,43,102,105]; @symbol_param<4>_type<0> = [Float,43,109,114]; ]
+    public
+    function logTickData(curAbs as Float, avgAbs as Float, curNorm as Float, avgNorm as Float, eff as Float) as Void {
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_43_124_49_4_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/FitLogger.mc" 44 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_44_8_44_68_if_stmt:
+        symbol [ fitGraphField %tmp.2 44 12 25 ];
+        %tmp.2 = getv ? :fitGraphField;
+        %tmp.3 = null;
+        %tmp.4 = ne %tmp.2 %tmp.3;
+        bf %tmp.4 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_44_8_44_68_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_44_8_44_68_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_44_35_44_68_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/FitLogger.mc" 44 37 ]
+        symbol [ fitGraphField %tmp.6 44 37 50 ];
+        %tmp.6 = getv ? :fitGraphField;
+        %tmp.7 = as %tmp.6 { (!Null) };
+        symbol [ setData %tmp.8 44 51 58 ];
+        %tmp.8 = getv function %tmp.7 :setData;
+        %tmp.9 = lgetv %curAbs;
+        symbol [ curAbs %tmp.9 44 59 65 ];
+        invoke %tmp.7 %tmp.8(%tmp.9);
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_44_35_44_68_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_44_8_44_68_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_44_8_44_68_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/FitLogger.mc" 45 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_45_8_45_64_if_stmt:
+        symbol [ fitAvgField %tmp.11 45 12 23 ];
+        %tmp.11 = getv ? :fitAvgField;
+        %tmp.12 = null;
+        %tmp.13 = ne %tmp.11 %tmp.12;
+        bf %tmp.13 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_45_8_45_64_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_45_8_45_64_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_45_33_45_64_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/FitLogger.mc" 45 35 ]
+        symbol [ fitAvgField %tmp.15 45 35 46 ];
+        %tmp.15 = getv ? :fitAvgField;
+        %tmp.16 = as %tmp.15 { (!Null) };
+        symbol [ setData %tmp.17 45 47 54 ];
+        %tmp.17 = getv function %tmp.16 :setData;
+        %tmp.18 = lgetv %avgAbs;
+        symbol [ avgAbs %tmp.18 45 55 61 ];
+        invoke %tmp.16 %tmp.17(%tmp.18);
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_45_33_45_64_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_45_8_45_64_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_45_8_45_64_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/FitLogger.mc" 46 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_46_8_46_77_if_stmt:
+        symbol [ fitNormGraphField %tmp.20 46 12 29 ];
+        %tmp.20 = getv ? :fitNormGraphField;
+        %tmp.21 = null;
+        %tmp.22 = ne %tmp.20 %tmp.21;
+        bf %tmp.22 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_46_8_46_77_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_46_8_46_77_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_46_39_46_77_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/FitLogger.mc" 46 41 ]
+        symbol [ fitNormGraphField %tmp.24 46 41 58 ];
+        %tmp.24 = getv ? :fitNormGraphField;
+        %tmp.25 = as %tmp.24 { (!Null) };
+        symbol [ setData %tmp.26 46 59 66 ];
+        %tmp.26 = getv function %tmp.25 :setData;
+        %tmp.27 = lgetv %curNorm;
+        symbol [ curNorm %tmp.27 46 67 74 ];
+        invoke %tmp.25 %tmp.26(%tmp.27);
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_46_39_46_77_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_46_8_46_77_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_46_8_46_77_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/FitLogger.mc" 47 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_47_8_47_73_if_stmt:
+        symbol [ fitNormAvgField %tmp.29 47 12 27 ];
+        %tmp.29 = getv ? :fitNormAvgField;
+        %tmp.30 = null;
+        %tmp.31 = ne %tmp.29 %tmp.30;
+        bf %tmp.31 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_47_8_47_73_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_47_8_47_73_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_47_37_47_73_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/FitLogger.mc" 47 39 ]
+        symbol [ fitNormAvgField %tmp.33 47 39 54 ];
+        %tmp.33 = getv ? :fitNormAvgField;
+        %tmp.34 = as %tmp.33 { (!Null) };
+        symbol [ setData %tmp.35 47 55 62 ];
+        %tmp.35 = getv function %tmp.34 :setData;
+        %tmp.36 = lgetv %avgNorm;
+        symbol [ avgNorm %tmp.36 47 63 70 ];
+        invoke %tmp.34 %tmp.35(%tmp.36);
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_47_37_47_73_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_47_8_47_73_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_47_8_47_73_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/FitLogger.mc" 48 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_48_8_48_61_if_stmt:
+        symbol [ fitEffField %tmp.38 48 12 23 ];
+        %tmp.38 = getv ? :fitEffField;
+        %tmp.39 = null;
+        %tmp.40 = ne %tmp.38 %tmp.39;
+        bf %tmp.40 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_48_8_48_61_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_48_8_48_61_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_48_33_48_61_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/FitLogger.mc" 48 35 ]
+        symbol [ fitEffField %tmp.42 48 35 46 ];
+        %tmp.42 = getv ? :fitEffField;
+        %tmp.43 = as %tmp.42 { (!Null) };
+        symbol [ setData %tmp.44 48 47 54 ];
+        %tmp.44 = getv function %tmp.43 :setData;
+        %tmp.45 = lgetv %eff;
+        symbol [ eff %tmp.45 48 55 58 ];
+        invoke %tmp.43 %tmp.44(%tmp.45);
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_48_33_48_61_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_48_8_48_61_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_48_8_48_61_if_end:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_43_124_49_4_stop:
+    }
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/FitLogger.mc"; @line = 52; @symbol_functiondef = [logDrift,52,20,28]; @symbol_param<0> = [driftPct,52,29,37]; @symbol_param<0>_type<0> = [Float,52,41,46]; @symbol_param<1> = [decoupling,52,48,58]; @symbol_param<1>_type<0> = [Float,52,62,67]; ]
+    public
+    function logDrift(driftPct as Float, decoupling as Float) as Void {
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_52_77_55_4_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/FitLogger.mc" 53 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_53_8_53_70_if_stmt:
+        symbol [ fitDriftField %tmp.2 53 12 25 ];
+        %tmp.2 = getv ? :fitDriftField;
+        %tmp.3 = null;
+        %tmp.4 = ne %tmp.2 %tmp.3;
+        bf %tmp.4 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_53_8_53_70_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_53_8_53_70_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_53_35_53_70_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/FitLogger.mc" 53 37 ]
+        symbol [ fitDriftField %tmp.6 53 37 50 ];
+        %tmp.6 = getv ? :fitDriftField;
+        %tmp.7 = as %tmp.6 { (!Null) };
+        symbol [ setData %tmp.8 53 51 58 ];
+        %tmp.8 = getv function %tmp.7 :setData;
+        %tmp.9 = lgetv %driftPct;
+        symbol [ driftPct %tmp.9 53 59 67 ];
+        invoke %tmp.7 %tmp.8(%tmp.9);
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_53_35_53_70_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_53_8_53_70_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_53_8_53_70_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/FitLogger.mc" 54 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_54_8_54_104_if_stmt:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_54_12_54_56_begin:
+        symbol [ fitDecouplingField %tmp.11 54 12 30 ];
+        %tmp.11 = getv ? :fitDecouplingField;
+        %tmp.12 = null;
+        %tmp.13 = ne %tmp.11 %tmp.12;
+        bf %tmp.13 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_54_8_54_104_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_54_42_54_56_true:
+        %tmp.14 = lgetv %decoupling;
+        symbol [ decoupling %tmp.14 54 42 52 ];
+        %tmp.15 = 0.0f;
+        %tmp.16 = ne %tmp.14 %tmp.15;
+        push %tmp.16;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_54_42_54_56_end:
+        %tmp.17 = phi [%tmp.13 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_54_12_54_56_begin] [%tmp.16 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_54_42_54_56_true] [%tmp.17 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_54_42_54_56_end];
+        bf %tmp.17 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_54_8_54_104_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_54_8_54_104_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_54_62_54_104_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/FitLogger.mc" 54 64 ]
+        symbol [ fitDecouplingField %tmp.19 54 64 82 ];
+        %tmp.19 = getv ? :fitDecouplingField;
+        %tmp.20 = as %tmp.19 { (!Null) };
+        symbol [ setData %tmp.21 54 83 90 ];
+        %tmp.21 = getv function %tmp.20 :setData;
+        %tmp.22 = lgetv %decoupling;
+        symbol [ decoupling %tmp.22 54 91 101 ];
+        invoke %tmp.20 %tmp.21(%tmp.22);
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_54_62_54_104_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_54_8_54_104_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_54_8_54_104_if_end:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_52_77_55_4_stop:
+    }
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/FitLogger.mc"; @line = 58; @symbol_functiondef = [logRecovery,58,20,31]; @symbol_param<0> = [score,58,32,37]; @symbol_param<0>_type<0> = [Number,58,41,47]; ]
+    public
+    function logRecovery(score as Number) as Void {
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_58_57_60_4_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/FitLogger.mc" 59 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_59_8_59_76_if_stmt:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_59_12_59_43_begin:
+        symbol [ fitHrrField %tmp.2 59 12 23 ];
+        %tmp.2 = getv ? :fitHrrField;
+        %tmp.3 = null;
+        %tmp.4 = ne %tmp.2 %tmp.3;
+        bf %tmp.4 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_59_8_59_76_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_59_35_59_43_true:
+        %tmp.5 = lgetv %score;
+        symbol [ score %tmp.5 59 35 40 ];
+        %tmp.6 = 0;
+        %tmp.7 = gt %tmp.5 %tmp.6;
+        push %tmp.7;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_59_35_59_43_end:
+        %tmp.8 = phi [%tmp.4 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_59_12_59_43_begin] [%tmp.7 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_59_35_59_43_true] [%tmp.8 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_59_35_59_43_end];
+        bf %tmp.8 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_59_8_59_76_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_59_8_59_76_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_59_46_59_76_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/FitLogger.mc" 59 48 ]
+        symbol [ fitHrrField %tmp.10 59 48 59 ];
+        %tmp.10 = getv ? :fitHrrField;
+        %tmp.11 = as %tmp.10 { (!Null) };
+        symbol [ setData %tmp.12 59 60 67 ];
+        %tmp.12 = getv function %tmp.11 :setData;
+        %tmp.13 = lgetv %score;
+        symbol [ score %tmp.13 59 68 73 ];
+        invoke %tmp.11 %tmp.12(%tmp.13);
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_59_46_59_76_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_59_8_59_76_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_59_8_59_76_if_end:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_58_57_60_4_stop:
+    }
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/FitLogger.mc"; @line = 62; @symbol_functiondef = [logTauResult,62,20,32]; @symbol_param<0> = [tau,62,33,36]; @symbol_param<0>_type<0> = [Float,62,40,45]; @symbol_param<1> = [amp,62,47,50]; @symbol_param<1>_type<0> = [Float,62,54,59]; ]
+    public
+    function logTauResult(tau as Float, amp as Float) as Void {
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_62_69_65_4_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/FitLogger.mc" 63 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_63_8_63_61_if_stmt:
+        symbol [ fitTauField %tmp.2 63 12 23 ];
+        %tmp.2 = getv ? :fitTauField;
+        %tmp.3 = null;
+        %tmp.4 = ne %tmp.2 %tmp.3;
+        bf %tmp.4 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_63_8_63_61_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_63_8_63_61_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_63_33_63_61_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/FitLogger.mc" 63 35 ]
+        symbol [ fitTauField %tmp.6 63 35 46 ];
+        %tmp.6 = getv ? :fitTauField;
+        %tmp.7 = as %tmp.6 { (!Null) };
+        symbol [ setData %tmp.8 63 47 54 ];
+        %tmp.8 = getv function %tmp.7 :setData;
+        %tmp.9 = lgetv %tau;
+        symbol [ tau %tmp.9 63 55 58 ];
+        invoke %tmp.7 %tmp.8(%tmp.9);
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_63_33_63_61_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_63_8_63_61_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_63_8_63_61_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/FitLogger.mc" 64 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_64_8_64_69_if_stmt:
+        symbol [ fitStepAmpField %tmp.11 64 12 27 ];
+        %tmp.11 = getv ? :fitStepAmpField;
+        %tmp.12 = null;
+        %tmp.13 = ne %tmp.11 %tmp.12;
+        bf %tmp.13 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_64_8_64_69_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_64_8_64_69_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_64_37_64_69_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/FitLogger.mc" 64 39 ]
+        symbol [ fitStepAmpField %tmp.15 64 39 54 ];
+        %tmp.15 = getv ? :fitStepAmpField;
+        %tmp.16 = as %tmp.15 { (!Null) };
+        symbol [ setData %tmp.17 64 55 62 ];
+        %tmp.17 = getv function %tmp.16 :setData;
+        %tmp.18 = lgetv %amp;
+        symbol [ amp %tmp.18 64 63 66 ];
+        invoke %tmp.16 %tmp.17(%tmp.18);
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_64_37_64_69_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_64_8_64_69_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_64_8_64_69_if_end:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_62_69_65_4_stop:
+    }
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/FitLogger.mc"; @line = 67; @symbol_functiondef = [logAerobicBase,67,20,34]; @symbol_param<0> = [score,67,35,40]; @symbol_param<0>_type<0> = [Float,67,44,49]; ]
+    public
+    function logAerobicBase(score as Float) as Void {
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_67_59_69_4_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/FitLogger.mc" 68 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_68_8_68_76_if_stmt:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_68_12_68_43_begin:
+        symbol [ fitAbsField %tmp.2 68 12 23 ];
+        %tmp.2 = getv ? :fitAbsField;
+        %tmp.3 = null;
+        %tmp.4 = ne %tmp.2 %tmp.3;
+        bf %tmp.4 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_68_8_68_76_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_68_35_68_43_true:
+        %tmp.5 = lgetv %score;
+        symbol [ score %tmp.5 68 35 40 ];
+        %tmp.6 = 0;
+        %tmp.7 = gt %tmp.5 %tmp.6;
+        push %tmp.7;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_68_35_68_43_end:
+        %tmp.8 = phi [%tmp.4 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_68_12_68_43_begin] [%tmp.7 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_68_35_68_43_true] [%tmp.8 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_68_35_68_43_end];
+        bf %tmp.8 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_68_8_68_76_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_68_8_68_76_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_68_46_68_76_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/FitLogger.mc" 68 48 ]
+        symbol [ fitAbsField %tmp.10 68 48 59 ];
+        %tmp.10 = getv ? :fitAbsField;
+        %tmp.11 = as %tmp.10 { (!Null) };
+        symbol [ setData %tmp.12 68 60 67 ];
+        %tmp.12 = getv function %tmp.11 :setData;
+        %tmp.13 = lgetv %score;
+        symbol [ score %tmp.13 68 68 73 ];
+        invoke %tmp.11 %tmp.12(%tmp.13);
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_68_46_68_76_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_68_8_68_76_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_68_8_68_76_if_end:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_67_59_69_4_stop:
+    }
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/FitLogger.mc"; @line = 71; @symbol_functiondef = [logVersion,71,20,30]; @symbol_param<0> = [version,71,31,38]; @symbol_param<0>_type<0> = [Float,71,42,47]; ]
+    public
+    function logVersion(version as Float) as Void {
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_71_57_76_4_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/FitLogger.mc" 72 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_72_8_75_8_if_stmt:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_72_12_72_50_begin:
+        symbol [ versionWritten %tmp.2 72 13 27 ];
+        %tmp.2 = getv ? :versionWritten;
+        %tmp.3 = not %tmp.2;
+        bf %tmp.3 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_72_8_75_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_72_31_72_50_true:
+        symbol [ fitVersionField %tmp.5 72 31 46 ];
+        %tmp.5 = getv ? :fitVersionField;
+        %tmp.6 = null;
+        %tmp.7 = ne %tmp.5 %tmp.6;
+        push %tmp.7;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_72_31_72_50_end:
+        %tmp.8 = phi [%tmp.3 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_72_12_72_50_begin] [%tmp.7 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_72_31_72_50_true] [%tmp.8 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_72_31_72_50_end];
+        bf %tmp.8 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_72_8_75_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_72_8_75_8_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_72_56_75_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/FitLogger.mc" 73 12 ]
+        symbol [ fitVersionField %tmp.10 73 12 27 ];
+        %tmp.10 = getv ? :fitVersionField;
+        %tmp.11 = as %tmp.10 { (!Null) };
+        symbol [ setData %tmp.12 73 28 35 ];
+        %tmp.12 = getv function %tmp.11 :setData;
+        %tmp.13 = lgetv %version;
+        symbol [ version %tmp.13 73 36 43 ];
+        invoke %tmp.11 %tmp.12(%tmp.13);
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/FitLogger.mc" 74 12 ]
+        %tmp.14 = true;
+        symbol [ versionWritten ? 74 12 26 ];
+        putv self :versionWritten %tmp.14;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_72_56_75_8_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_72_8_75_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_72_8_75_8_if_end:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_FitLogger_mc_71_57_76_4_stop:
+    }
+}
+[ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/FitLogger.mc"; @line = 1; ]
+<init> {
+}

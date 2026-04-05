@@ -1,0 +1,523 @@
+[ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/AerobicBaseCalculator.mc"; @line = 1; @symbol_importdef<0> = [Toybox,1,7,13]; @symbol_importdef<1> = [Application,1,14,25]; @symbol_importdef<2> = [Storage,1,26,33]; ]
+import Toybox.Application.Storage;
+[ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/AerobicBaseCalculator.mc"; @line = 2; @symbol_importdef<0> = [Toybox,2,7,13]; @symbol_importdef<1> = [Lang,2,14,18]; ]
+import Toybox.Lang;
+[ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/AerobicBaseCalculator.mc"; @line = 3; @symbol_importdef<0> = [Toybox,3,7,13]; @symbol_importdef<1> = [Time,3,14,18]; ]
+import Toybox.Time;
+[ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/AerobicBaseCalculator.mc"; @line = 5; @symbol_classdef = [AerobicBaseCalculator,5,6,27]; ]
+class AerobicBaseCalculator {
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/AerobicBaseCalculator.mc"; @line = 5; ]
+    <init> {
+    }
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/AerobicBaseCalculator.mc"; @line = 5; ]
+    static
+    <init> {
+    }
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/AerobicBaseCalculator.mc"; @line = 8; @position = 18; @symbol_constdef = [KEY_AEROBIC_BASE_SCORE,8,18,40]; ]
+    private
+    const KEY_AEROBIC_BASE_SCORE = "k_abs_z2";
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/AerobicBaseCalculator.mc"; @line = 9; @position = 18; @symbol_constdef = [KEY_LAST_ABS_UPDATE,9,18,37]; ]
+    private
+    const KEY_LAST_ABS_UPDATE = "k_abs_time";
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/AerobicBaseCalculator.mc"; @line = 12; @position = 18; @symbol_constdef = [Z2_MIN_PCT,12,18,28]; ]
+    private
+    const Z2_MIN_PCT = 0.55;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/AerobicBaseCalculator.mc"; @line = 13; @position = 18; @symbol_constdef = [Z2_MAX_PCT,13,18,28]; ]
+    private
+    const Z2_MAX_PCT = 0.75;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/AerobicBaseCalculator.mc"; @line = 14; @position = 18; @symbol_constdef = [MIN_DURATION_SAMPLES,14,18,38]; ]
+    private
+    const MIN_DURATION_SAMPLES = 3600;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/AerobicBaseCalculator.mc"; @line = 17; @position = 18; @symbol_constdef = [ALPHA_MAX,17,18,27]; ]
+    private
+    const ALPHA_MAX = 0.90;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/AerobicBaseCalculator.mc"; @line = 18; @position = 18; @symbol_constdef = [ALPHA_MIN,18,18,27]; ]
+    private
+    const ALPHA_MIN = 0.10;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/AerobicBaseCalculator.mc"; @line = 19; @position = 18; @symbol_constdef = [MAX_DECAY_DAYS,19,18,32]; ]
+    private
+    const MAX_DECAY_DAYS = 30.0;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/AerobicBaseCalculator.mc"; @line = 20; @position = 18; @symbol_constdef = [SECONDS_PER_DAY,20,18,33]; ]
+    private
+    const SECONDS_PER_DAY = 86400;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/AerobicBaseCalculator.mc"; @line = 23; @position = 16; @symbol_vardef = [z2PowerSum,23,16,26]; @symbol_type<0> = [Float,23,30,35]; ]
+    private
+    var z2PowerSum as Float = 0.0;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/AerobicBaseCalculator.mc"; @line = 24; @position = 16; @symbol_vardef = [z2HrSum,24,16,23]; @symbol_type<0> = [Float,24,27,32]; ]
+    private
+    var z2HrSum as Float = 0.0;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/AerobicBaseCalculator.mc"; @line = 25; @position = 16; @symbol_vardef = [z2SampleCount,25,16,29]; @symbol_type<0> = [Number,25,33,39]; ]
+    private
+    var z2SampleCount as Number = 0;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/AerobicBaseCalculator.mc"; @line = 26; @position = 16; @symbol_vardef = [totalSessionSamples,26,16,35]; @symbol_type<0> = [Number,26,39,45]; ]
+    private
+    var totalSessionSamples as Number = 0;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/AerobicBaseCalculator.mc"; @line = 29; @position = 15; @symbol_vardef = [currentAerobicBaseScore,29,15,38]; @symbol_type<0> = [Float,29,42,47]; ]
+    public
+    var currentAerobicBaseScore as Float = 0.0;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/AerobicBaseCalculator.mc"; @line = 31; @symbol_functiondef = [initialize,31,13,23]; ]
+    function initialize() as Void {
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_31_26_37_4_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/AerobicBaseCalculator.mc" 33 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_31_26_37_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_31_26_37_4_stop" ]
+        %stored.1 = local;
+        symbol [ stored %stored.1 33 12 18 ];
+        symbol [ Storage %tmp.1 33 21 28 ];
+        %tmp.1 = getm $.Toybox.Application.Storage;
+        symbol [ getValue %tmp.2 33 29 37 ];
+        %tmp.2 = getv function %tmp.1 :getValue;
+        symbol [ KEY_AEROBIC_BASE_SCORE %tmp.4 33 38 60 ];
+        %tmp.4 = getv ? :KEY_AEROBIC_BASE_SCORE;
+        %tmp.5 = invoke %tmp.1 %tmp.2(%tmp.4);
+        lputv %stored.1 %tmp.5;
+        symbol [ stored %stored.1 33 12 18 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/AerobicBaseCalculator.mc" 34 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_34_8_36_8_if_stmt:
+        %tmp.6 = lgetv %stored.1;
+        symbol [ stored %tmp.6 34 12 18 ];
+        %tmp.7 = null;
+        %tmp.8 = ne %tmp.6 %tmp.7;
+        bf %tmp.8 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_34_8_36_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_34_8_36_8_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_34_28_36_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/AerobicBaseCalculator.mc" 35 12 ]
+        %tmp.9 = lgetv %stored.1;
+        symbol [ stored %tmp.9 35 38 44 ];
+        %tmp.10 = as %tmp.9 { (!Null) };
+        symbol [ toFloat %tmp.11 35 45 52 ];
+        %tmp.11 = getv function %tmp.10 :toFloat;
+        %tmp.12 = invoke %tmp.10 %tmp.11();
+        symbol [ currentAerobicBaseScore ? 35 12 35 ];
+        putv self :currentAerobicBaseScore %tmp.12;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_34_28_36_8_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_34_8_36_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_34_8_36_8_if_end:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_31_26_37_4_stop:
+    }
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/AerobicBaseCalculator.mc"; @line = 40; @symbol_functiondef = [processTick,40,20,31]; @symbol_param<0> = [pwr,40,32,35]; @symbol_param<0>_type<0> = [Number,40,39,45]; @symbol_param<1> = [hr,40,47,49]; @symbol_param<1>_type<0> = [Number,40,53,59]; @symbol_param<2> = [ftp,40,61,64]; @symbol_param<2>_type<0> = [Number,40,68,74]; ]
+    public
+    function processTick(pwr as Number, hr as Number, ftp as Number) as Void {
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_40_84_53_4_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/AerobicBaseCalculator.mc" 41 8 ]
+        symbol [ totalSessionSamples %tmp.3 41 8 27 ];
+        %tmp.3 = getv ? :totalSessionSamples;
+        %tmp.4 = add %tmp.3 1;
+        symbol [ totalSessionSamples ? 41 8 27 ];
+        putv self :totalSessionSamples dup %tmp.4;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/AerobicBaseCalculator.mc" 44 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_40_84_53_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_40_84_53_4_stop" ]
+        %minW.1 = local;
+        symbol [ minW %minW.1 44 12 16 ];
+        %tmp.5 = lgetv %ftp;
+        symbol [ ftp %tmp.5 44 19 22 ];
+        symbol [ Z2_MIN_PCT %tmp.7 44 25 35 ];
+        %tmp.7 = getv ? :Z2_MIN_PCT;
+        %tmp.8 = mul %tmp.5 %tmp.7;
+        lputv %minW.1 %tmp.8;
+        symbol [ minW %minW.1 44 12 16 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/AerobicBaseCalculator.mc" 45 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_40_84_53_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_40_84_53_4_stop" ]
+        %maxW.2 = local;
+        symbol [ maxW %maxW.2 45 12 16 ];
+        %tmp.9 = lgetv %ftp;
+        symbol [ ftp %tmp.9 45 19 22 ];
+        symbol [ Z2_MAX_PCT %tmp.11 45 25 35 ];
+        %tmp.11 = getv ? :Z2_MAX_PCT;
+        %tmp.12 = mul %tmp.9 %tmp.11;
+        lputv %maxW.2 %tmp.12;
+        symbol [ maxW %maxW.2 45 12 16 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/AerobicBaseCalculator.mc" 48 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_48_8_52_8_if_stmt:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_48_12_48_47_begin:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_48_12_48_34_begin:
+        %tmp.13 = lgetv %pwr;
+        symbol [ pwr %tmp.13 48 12 15 ];
+        %tmp.14 = lgetv %minW.1;
+        symbol [ minW %tmp.14 48 19 23 ];
+        %tmp.15 = gte %tmp.13 %tmp.14;
+        bf %tmp.15 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_48_8_52_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_48_27_48_34_true:
+        %tmp.16 = lgetv %pwr;
+        symbol [ pwr %tmp.16 48 27 30 ];
+        %tmp.17 = lgetv %maxW.2;
+        symbol [ maxW %tmp.17 48 34 38 ];
+        %tmp.18 = lte %tmp.16 %tmp.17;
+        push %tmp.18;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_48_27_48_34_end:
+        %tmp.19 = phi [%tmp.15 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_48_12_48_34_begin] [%tmp.18 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_48_27_48_34_true] [%tmp.19 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_48_27_48_34_end];
+        bf %tmp.19 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_48_8_52_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_48_42_48_47_true:
+        %tmp.20 = lgetv %hr;
+        symbol [ hr %tmp.20 48 42 44 ];
+        %tmp.21 = 0;
+        %tmp.22 = gt %tmp.20 %tmp.21;
+        push %tmp.22;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_48_42_48_47_end:
+        %tmp.23 = phi [%tmp.19 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_48_12_48_47_begin] [%tmp.22 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_48_42_48_47_true] [%tmp.23 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_48_42_48_47_end];
+        bf %tmp.23 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_48_8_52_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_48_8_52_8_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_48_50_52_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/AerobicBaseCalculator.mc" 49 12 ]
+        symbol [ z2PowerSum %tmp.24 49 12 22 ];
+        %tmp.24 = getv self :z2PowerSum;
+        %tmp.25 = lgetv %pwr;
+        symbol [ pwr %tmp.25 49 26 29 ];
+        %tmp.26 = add %tmp.24 %tmp.25;
+        symbol [ z2PowerSum ? 49 12 22 ];
+        putv self :z2PowerSum dup %tmp.26;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/AerobicBaseCalculator.mc" 50 12 ]
+        symbol [ z2HrSum %tmp.27 50 12 19 ];
+        %tmp.27 = getv self :z2HrSum;
+        %tmp.28 = lgetv %hr;
+        symbol [ hr %tmp.28 50 23 25 ];
+        %tmp.29 = add %tmp.27 %tmp.28;
+        symbol [ z2HrSum ? 50 12 19 ];
+        putv self :z2HrSum dup %tmp.29;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/AerobicBaseCalculator.mc" 51 12 ]
+        symbol [ z2SampleCount %tmp.32 51 12 25 ];
+        %tmp.32 = getv ? :z2SampleCount;
+        %tmp.33 = add %tmp.32 1;
+        symbol [ z2SampleCount ? 51 12 25 ];
+        putv self :z2SampleCount dup %tmp.33;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_48_50_52_8_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_48_8_52_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_48_8_52_8_if_end:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_40_84_53_4_stop:
+    }
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/AerobicBaseCalculator.mc"; @line = 56; @symbol_functiondef = [evaluateSession,56,20,35]; @symbol_param<0> = [currentDecoupling,56,36,53]; @symbol_param<0>_type<0> = [Float,56,57,62]; @symbol_return<0> = [Boolean,56,67,74]; ]
+    public
+    function evaluateSession(currentDecoupling as Float) as Boolean {
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_56_75_114_4_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/AerobicBaseCalculator.mc" 59 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_59_8_59_72_if_stmt:
+        symbol [ totalSessionSamples %tmp.2 59 12 31 ];
+        %tmp.2 = getv ? :totalSessionSamples;
+        symbol [ MIN_DURATION_SAMPLES %tmp.4 59 34 54 ];
+        %tmp.4 = getv ? :MIN_DURATION_SAMPLES;
+        %tmp.5 = lt %tmp.2 %tmp.4;
+        bf %tmp.5 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_59_8_59_72_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_59_8_59_72_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_59_56_59_72_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/AerobicBaseCalculator.mc" 59 58 ]
+        %tmp.6 = false;
+        ret %tmp.6;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_59_56_59_72_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_59_8_59_72_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_59_8_59_72_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/AerobicBaseCalculator.mc" 62 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_56_75_114_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_56_75_114_4_stop" ]
+        %z2Percentage.1 = local;
+        symbol [ z2Percentage %z2Percentage.1 62 12 24 ];
+        symbol [ z2SampleCount %tmp.8 62 27 40 ];
+        %tmp.8 = getv ? :z2SampleCount;
+        symbol [ toFloat %tmp.9 62 41 48 ];
+        %tmp.9 = getv function %tmp.8 :toFloat;
+        %tmp.10 = invoke %tmp.8 %tmp.9();
+        symbol [ totalSessionSamples %tmp.12 62 53 72 ];
+        %tmp.12 = getv ? :totalSessionSamples;
+        symbol [ toFloat %tmp.13 62 73 80 ];
+        %tmp.13 = getv function %tmp.12 :toFloat;
+        %tmp.14 = invoke %tmp.12 %tmp.13();
+        %tmp.15 = div %tmp.10 %tmp.14;
+        lputv %z2Percentage.1 %tmp.15;
+        symbol [ z2Percentage %z2Percentage.1 62 12 24 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/AerobicBaseCalculator.mc" 63 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_63_8_63_49_if_stmt:
+        %tmp.16 = lgetv %z2Percentage.1;
+        symbol [ z2Percentage %tmp.16 63 12 24 ];
+        %tmp.17 = 0.65;
+        %tmp.18 = lt %tmp.16 %tmp.17;
+        bf %tmp.18 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_63_8_63_49_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_63_8_63_49_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_63_33_63_49_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/AerobicBaseCalculator.mc" 63 35 ]
+        %tmp.19 = false;
+        ret %tmp.19;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_63_33_63_49_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_63_8_63_49_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_63_8_63_49_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/AerobicBaseCalculator.mc" 66 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_66_8_66_53_if_stmt:
+        %tmp.20 = lgetv %currentDecoupling;
+        symbol [ currentDecoupling %tmp.20 66 12 29 ];
+        %tmp.21 = 5.0;
+        %tmp.22 = gt %tmp.20 %tmp.21;
+        bf %tmp.22 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_66_8_66_53_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_66_8_66_53_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_66_37_66_53_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/AerobicBaseCalculator.mc" 66 39 ]
+        %tmp.23 = false;
+        ret %tmp.23;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_66_37_66_53_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_66_8_66_53_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_66_8_66_53_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/AerobicBaseCalculator.mc" 69 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_56_75_114_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_56_75_114_4_stop" ]
+        %sessionZ2Eff.2 = local;
+        symbol [ sessionZ2Eff %sessionZ2Eff.2 69 12 24 ];
+        %tmp.24 = 0.0;
+        lputv %sessionZ2Eff.2 %tmp.24;
+        symbol [ sessionZ2Eff %sessionZ2Eff.2 69 12 24 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/AerobicBaseCalculator.mc" 70 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_70_8_74_8_if_stmt:
+        symbol [ z2HrSum %tmp.26 70 12 19 ];
+        %tmp.26 = getv ? :z2HrSum;
+        %tmp.27 = 0;
+        %tmp.28 = gt %tmp.26 %tmp.27;
+        bf %tmp.28 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_70_8_74_8_if_else_false;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_70_8_74_8_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_70_25_72_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/AerobicBaseCalculator.mc" 71 12 ]
+        symbol [ z2PowerSum %tmp.30 71 27 37 ];
+        %tmp.30 = getv ? :z2PowerSum;
+        symbol [ z2HrSum %tmp.32 71 40 47 ];
+        %tmp.32 = getv ? :z2HrSum;
+        %tmp.33 = div %tmp.30 %tmp.32;
+        lputv %sessionZ2Eff.2 %tmp.33;
+        symbol [ sessionZ2Eff %sessionZ2Eff.2 71 12 24 ];
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_70_25_72_8_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_70_8_74_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_70_8_74_8_if_else_false:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_72_15_74_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/AerobicBaseCalculator.mc" 73 12 ]
+        %tmp.34 = false;
+        ret %tmp.34;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_72_15_74_8_stop:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_70_8_74_8_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/AerobicBaseCalculator.mc" 77 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_56_75_114_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_56_75_114_4_stop" ]
+        %storedScore.3 = local;
+        symbol [ storedScore %storedScore.3 77 12 23 ];
+        symbol [ Storage %tmp.35 77 26 33 ];
+        %tmp.35 = getm $.Toybox.Application.Storage;
+        symbol [ getValue %tmp.36 77 34 42 ];
+        %tmp.36 = getv function %tmp.35 :getValue;
+        symbol [ KEY_AEROBIC_BASE_SCORE %tmp.38 77 43 65 ];
+        %tmp.38 = getv ? :KEY_AEROBIC_BASE_SCORE;
+        %tmp.39 = invoke %tmp.35 %tmp.36(%tmp.38);
+        lputv %storedScore.3 %tmp.39;
+        symbol [ storedScore %storedScore.3 77 12 23 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/AerobicBaseCalculator.mc" 78 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_56_75_114_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_56_75_114_4_stop" ]
+        %lastUpdate.4 = local;
+        symbol [ lastUpdate %lastUpdate.4 78 12 22 ];
+        symbol [ Storage %tmp.40 78 25 32 ];
+        %tmp.40 = getm $.Toybox.Application.Storage;
+        symbol [ getValue %tmp.41 78 33 41 ];
+        %tmp.41 = getv function %tmp.40 :getValue;
+        symbol [ KEY_LAST_ABS_UPDATE %tmp.43 78 42 61 ];
+        %tmp.43 = getv ? :KEY_LAST_ABS_UPDATE;
+        %tmp.44 = invoke %tmp.40 %tmp.41(%tmp.43);
+        lputv %lastUpdate.4 %tmp.44;
+        symbol [ lastUpdate %lastUpdate.4 78 12 22 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/AerobicBaseCalculator.mc" 79 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_56_75_114_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_56_75_114_4_stop" ]
+        %now.5 = local;
+        symbol [ now %now.5 79 12 15 ];
+        symbol [ Time %tmp.45 79 18 22 ];
+        %tmp.45 = getm $.Toybox.Time;
+        symbol [ now %tmp.46 79 23 26 ];
+        %tmp.46 = getv function %tmp.45 :now;
+        %tmp.47 = invoke %tmp.45 %tmp.46();
+        symbol [ value %tmp.48 79 29 34 ];
+        %tmp.48 = getv function %tmp.47 :value;
+        %tmp.49 = invoke %tmp.47 %tmp.48();
+        lputv %now.5 %tmp.49;
+        symbol [ now %now.5 79 12 15 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/AerobicBaseCalculator.mc" 81 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_56_75_114_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_56_75_114_4_stop" ]
+        %newScore.6 = local;
+        symbol [ newScore %newScore.6 81 12 20 ];
+        %tmp.50 = 0.0f;
+        lputv %newScore.6 %tmp.50;
+        symbol [ newScore %newScore.6 81 12 20 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/AerobicBaseCalculator.mc" 83 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_83_8_105_8_if_stmt:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_83_12_83_50_begin:
+        %tmp.51 = lgetv %storedScore.3;
+        symbol [ storedScore %tmp.51 83 12 23 ];
+        %tmp.52 = null;
+        %tmp.53 = eq %tmp.51 %tmp.52;
+        bt %tmp.53 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_83_8_105_8_if_true;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_83_35_83_50_false:
+        %tmp.54 = lgetv %storedScore.3;
+        symbol [ storedScore %tmp.54 83 35 46 ];
+        %tmp.55 = as %tmp.54 { (!Null) };
+        %tmp.56 = 0;
+        %tmp.57 = eq %tmp.55 %tmp.56;
+        push %tmp.57;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_83_35_83_50_end:
+        %tmp.58 = phi [%tmp.53 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_83_12_83_50_begin] [%tmp.57 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_83_35_83_50_false] [%tmp.58 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_83_35_83_50_end];
+        bf %tmp.58 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_83_8_105_8_if_else_false;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_83_8_105_8_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_83_53_86_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/AerobicBaseCalculator.mc" 85 12 ]
+        %tmp.59 = lgetv %sessionZ2Eff.2;
+        symbol [ sessionZ2Eff %tmp.59 85 23 35 ];
+        symbol [ toFloat %tmp.60 85 36 43 ];
+        %tmp.60 = getv function %tmp.59 :toFloat;
+        %tmp.61 = invoke %tmp.59 %tmp.60();
+        lputv %newScore.6 %tmp.61;
+        symbol [ newScore %newScore.6 85 12 20 ];
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_83_53_86_8_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_83_8_105_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_83_8_105_8_if_else_false:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_86_15_105_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/AerobicBaseCalculator.mc" 88 12 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_86_15_105_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_86_15_105_8_stop" ]
+        %alpha.7 = local;
+        symbol [ alpha %alpha.7 88 16 21 ];
+        symbol [ ALPHA_MAX %tmp.63 88 24 33 ];
+        %tmp.63 = getv ? :ALPHA_MAX;
+        lputv %alpha.7 %tmp.63;
+        symbol [ alpha %alpha.7 88 16 21 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/AerobicBaseCalculator.mc" 90 12 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_90_12_101_12_if_stmt:
+        %tmp.64 = lgetv %lastUpdate.4;
+        symbol [ lastUpdate %tmp.64 90 16 26 ];
+        %tmp.65 = null;
+        %tmp.66 = ne %tmp.64 %tmp.65;
+        bf %tmp.66 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_90_12_101_12_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_90_12_101_12_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_90_36_101_12_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/AerobicBaseCalculator.mc" 91 16 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_90_36_101_12_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_90_36_101_12_stop" ]
+        %elapsedSeconds.8 = local;
+        symbol [ elapsedSeconds %elapsedSeconds.8 91 20 34 ];
+        %tmp.67 = lgetv %now.5;
+        symbol [ now %tmp.67 91 37 40 ];
+        %tmp.68 = lgetv %lastUpdate.4;
+        symbol [ lastUpdate %tmp.68 91 43 53 ];
+        %tmp.69 = as %tmp.68 { (!Null) };
+        symbol [ toNumber %tmp.70 91 54 62 ];
+        %tmp.70 = getv function %tmp.69 :toNumber;
+        %tmp.71 = invoke %tmp.69 %tmp.70();
+        %tmp.72 = sub %tmp.67 %tmp.71;
+        lputv %elapsedSeconds.8 %tmp.72;
+        symbol [ elapsedSeconds %elapsedSeconds.8 91 20 34 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/AerobicBaseCalculator.mc" 92 16 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_92_16_100_16_if_stmt:
+        %tmp.73 = lgetv %elapsedSeconds.8;
+        symbol [ elapsedSeconds %tmp.73 92 20 34 ];
+        %tmp.74 = 0;
+        %tmp.75 = gt %tmp.73 %tmp.74;
+        bf %tmp.75 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_92_16_100_16_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_92_16_100_16_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_92_40_100_16_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/AerobicBaseCalculator.mc" 93 20 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_92_40_100_16_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_92_40_100_16_stop" ]
+        %elapsedDays.9 = local;
+        symbol [ elapsedDays %elapsedDays.9 93 24 35 ];
+        %tmp.76 = lgetv %elapsedSeconds.8;
+        symbol [ elapsedSeconds %tmp.76 93 38 52 ];
+        symbol [ toFloat %tmp.77 93 53 60 ];
+        %tmp.77 = getv function %tmp.76 :toFloat;
+        %tmp.78 = invoke %tmp.76 %tmp.77();
+        symbol [ SECONDS_PER_DAY %tmp.80 93 65 80 ];
+        %tmp.80 = getv ? :SECONDS_PER_DAY;
+        %tmp.81 = div %tmp.78 %tmp.80;
+        lputv %elapsedDays.9 %tmp.81;
+        symbol [ elapsedDays %elapsedDays.9 93 24 35 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/AerobicBaseCalculator.mc" 96 20 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_92_40_100_16_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_92_40_100_16_stop" ]
+        %decayFactor.10 = local;
+        symbol [ decayFactor %decayFactor.10 96 24 35 ];
+        %tmp.82 = lgetv %elapsedDays.9;
+        symbol [ elapsedDays %tmp.82 96 38 49 ];
+        symbol [ MAX_DECAY_DAYS %tmp.84 96 52 66 ];
+        %tmp.84 = getv ? :MAX_DECAY_DAYS;
+        %tmp.85 = div %tmp.82 %tmp.84;
+        lputv %decayFactor.10 %tmp.85;
+        symbol [ decayFactor %decayFactor.10 96 24 35 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/AerobicBaseCalculator.mc" 97 20 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_97_20_97_64_if_stmt:
+        %tmp.86 = lgetv %decayFactor.10;
+        symbol [ decayFactor %tmp.86 97 24 35 ];
+        %tmp.87 = 1.0;
+        %tmp.88 = gt %tmp.86 %tmp.87;
+        bf %tmp.88 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_97_20_97_64_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_97_20_97_64_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_97_43_97_64_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/AerobicBaseCalculator.mc" 97 45 ]
+        %tmp.89 = 1.0;
+        lputv %decayFactor.10 %tmp.89;
+        symbol [ decayFactor %decayFactor.10 97 45 56 ];
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_97_43_97_64_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_97_20_97_64_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_97_20_97_64_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/AerobicBaseCalculator.mc" 99 20 ]
+        symbol [ ALPHA_MAX %tmp.91 99 28 37 ];
+        %tmp.91 = getv ? :ALPHA_MAX;
+        %tmp.92 = lgetv %decayFactor.10;
+        symbol [ decayFactor %tmp.92 99 41 52 ];
+        symbol [ ALPHA_MAX %tmp.94 99 56 65 ];
+        %tmp.94 = getv ? :ALPHA_MAX;
+        symbol [ ALPHA_MIN %tmp.96 99 68 77 ];
+        %tmp.96 = getv ? :ALPHA_MIN;
+        %tmp.97 = sub %tmp.94 %tmp.96;
+        %tmp.98 = mul %tmp.92 %tmp.97;
+        %tmp.99 = sub %tmp.91 %tmp.98;
+        lputv %alpha.7 %tmp.99;
+        symbol [ alpha %alpha.7 99 20 25 ];
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_92_40_100_16_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_92_16_100_16_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_92_16_100_16_if_end:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_90_36_101_12_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_90_12_101_12_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_90_12_101_12_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/AerobicBaseCalculator.mc" 104 12 ]
+        %tmp.100 = lgetv %storedScore.3;
+        symbol [ storedScore %tmp.100 104 24 35 ];
+        %tmp.101 = as %tmp.100 { (!Null) };
+        symbol [ toFloat %tmp.102 104 36 43 ];
+        %tmp.102 = getv function %tmp.101 :toFloat;
+        %tmp.103 = invoke %tmp.101 %tmp.102();
+        %tmp.104 = lgetv %alpha.7;
+        symbol [ alpha %tmp.104 104 48 53 ];
+        %tmp.105 = mul %tmp.103 %tmp.104;
+        %tmp.106 = lgetv %sessionZ2Eff.2;
+        symbol [ sessionZ2Eff %tmp.106 104 58 70 ];
+        %tmp.107 = 1.0;
+        %tmp.108 = lgetv %alpha.7;
+        symbol [ alpha %tmp.108 104 80 85 ];
+        %tmp.109 = sub %tmp.107 %tmp.108;
+        %tmp.110 = mul %tmp.106 %tmp.109;
+        %tmp.111 = add %tmp.105 %tmp.110;
+        lputv %newScore.6 %tmp.111;
+        symbol [ newScore %newScore.6 104 12 20 ];
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_86_15_105_8_stop:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_83_8_105_8_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/AerobicBaseCalculator.mc" 108 8 ]
+        symbol [ Storage %tmp.112 108 8 15 ];
+        %tmp.112 = getm $.Toybox.Application.Storage;
+        symbol [ setValue %tmp.113 108 16 24 ];
+        %tmp.113 = getv function %tmp.112 :setValue;
+        symbol [ KEY_AEROBIC_BASE_SCORE %tmp.115 108 25 47 ];
+        %tmp.115 = getv ? :KEY_AEROBIC_BASE_SCORE;
+        %tmp.116 = lgetv %newScore.6;
+        symbol [ newScore %tmp.116 108 49 57 ];
+        invoke %tmp.112 %tmp.113(%tmp.115, %tmp.116);
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/AerobicBaseCalculator.mc" 109 8 ]
+        symbol [ Storage %tmp.117 109 8 15 ];
+        %tmp.117 = getm $.Toybox.Application.Storage;
+        symbol [ setValue %tmp.118 109 16 24 ];
+        %tmp.118 = getv function %tmp.117 :setValue;
+        symbol [ KEY_LAST_ABS_UPDATE %tmp.120 109 25 44 ];
+        %tmp.120 = getv ? :KEY_LAST_ABS_UPDATE;
+        %tmp.121 = lgetv %now.5;
+        symbol [ now %tmp.121 109 46 49 ];
+        invoke %tmp.117 %tmp.118(%tmp.120, %tmp.121);
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/AerobicBaseCalculator.mc" 111 8 ]
+        %tmp.122 = lgetv %newScore.6;
+        symbol [ newScore %tmp.122 111 34 42 ];
+        symbol [ currentAerobicBaseScore ? 111 8 31 ];
+        putv self :currentAerobicBaseScore %tmp.122;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/AerobicBaseCalculator.mc" 113 8 ]
+        %tmp.123 = true;
+        ret %tmp.123;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_AerobicBaseCalculator_mc_56_75_114_4_stop:
+    }
+}
+[ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/AerobicBaseCalculator.mc"; @line = 1; ]
+<init> {
+}

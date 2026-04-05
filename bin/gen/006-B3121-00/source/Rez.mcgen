@@ -78,7 +78,6 @@ module Rez {
         (:initialized) var tau_label as ResourceId;
         (:initialized) var set_ftp_title as ResourceId;
         (:initialized) var set_if_zero as ResourceId;
-        (:initialized) var react_label as ResourceId;
         (:initialized) var units_whr as ResourceId;
         (:initialized) var set_mode_abs as ResourceId;
         (:initialized) var abs_z2_label as ResourceId;

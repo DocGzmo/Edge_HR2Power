@@ -94,6 +94,11 @@ class HrNlsSolver {
         }
 
         if (currentState == STATE_MEASURING) {
+            // Abbruchbedingung: Power unter Step-Niveau → Messung ungültig
+            if (currentPower != null && currentPower.toFloat() < (baselineWatts + MIN_WATTS_JUMP)) {
+                reset();
+                return;
+            }
             if (currentHr == null) { return; }
             var tRel = (currentTimerTime - startTime) / 1000.0;
             if (dataCount < WINDOW_SIZE) {
@@ -140,9 +145,9 @@ class HrNlsSolver {
 
         // Startwerte [Base, Amp, Tau, TD]
         // TD Startwert raten wir auf 5.0 Sekunden
-        mParams = [base, amp, 30.0d, 5.0d]; 
+        mParams = [base, amp, 15.0d, 15.0d]; 
         
-        mLambda = 0.01d;
+        mLambda = 0.1d;
         mIteration = 0;
         mChi2 = 1.0e9d;
         mSolverSubState = 1;
@@ -299,7 +304,7 @@ class HrNlsSolver {
                         if (mLambda < 1.0e-7d) { mLambda = 1.0e-7d; }
                         
                         mIteration++;
-                        if (diff < 0.001d || mIteration > 20) {
+                        if (diff < 0.005d || mIteration > 15) {
                             finish(true);
                         } else {
                             mProcessIdx = 0;
@@ -353,7 +358,7 @@ class HrNlsSolver {
         }
     }
 
-    // --- GAUSS-JORDAN LÖSER (Generisch für N=4) ---
+    // --- GAUSS- LÖSER (Generisch für N=4) ---
     // A wird zerstört, gibt x zurück.
     private function solveGaussian(A, b, n) {
         // Kopie erstellen, da wir A verändern (Pivoting)

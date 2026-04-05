@@ -15,7 +15,6 @@
     <string id="lag_label">HR Lag</string>
     <string id="units_seconds">s</string>
 
-    <string id="react_label">Heart Rate Acceleration</string>
     <string id="units_score">Score</string>
     <string id="decoupling_label">Aerobic Decoupling</string>
 

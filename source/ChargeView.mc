@@ -11,10 +11,14 @@ class ChargeView extends WatchUi.DataField {
 
     // --- Module ---
     private var driftCalc as DriftCalculator;
-    private var reactivityManager as ReactivityManager;
-    private var kineticsAnalyzer as HrKineticsAnalyzer;
     private var painter as GraphPainter;
     private var nlsSolver as HrNlsSolver;
+    
+    // Pipeline-Module
+    private var mStreamProcessor as DataStreamProcessor;
+    private var mAerobicBase as AerobicBaseCalculator;
+    private var mHrRecovery as HrRecoveryCalculator;
+    private var mFitLogger as FitLogger;
     
     // --- Datenhaltung ---
     private var hrHistory as Array<Float> = [];
@@ -69,25 +73,10 @@ class ChargeView extends WatchUi.DataField {
     private var totalHeartBeats as Double = 0.0d;
     private var currentEfficiency as Float = 0.0f; // Für den Graphen
 
-    // --- FIT Felder ---
-    hidden var fitGraphField as FitContributor.Field?; // ID 0
-    hidden var fitAvgField as FitContributor.Field?; // ID 1
-    hidden var fitDriftField as FitContributor.Field?; // ID 2
-    hidden var fitReactivityField as FitContributor.Field?; // ID 3
-    hidden var fitDecouplingField as FitContributor.Field?; // ID 4
-    hidden var fitNormGraphField as FitContributor.Field?; // ID 5
-    hidden var fitNormAvgField as FitContributor.Field?;   // ID 6
-    hidden var fitHrrField as FitContributor.Field?; // ID 7
-    hidden var fitEffField as FitContributor.Field?; // ID 8
-    hidden var fitTauField as FitContributor.Field?; // ID 9
-    hidden var fitStepAmpField as FitContributor.Field?; // ID 10
-    hidden var fitAbsField as FitContributor.Field?; // ID 11
-
     // 1. Konstante für deine Version (Hier änderst du, wenn du den Code anpasst)
-    const ALGO_VERSION = 1.4; 
+    const ALGO_VERSION = 2.0; 
     
     // 2. Variable für das Feld
-    hidden var fitVersionField as FitContributor.Field?; // ID 12
     private var versionWritten = false; // Damit wir es nur 1x schreiben
 
 
@@ -108,25 +97,15 @@ class ChargeView extends WatchUi.DataField {
 
         // 2. Module initialisieren (mit den nun korrekten Werten!)
         driftCalc = new DriftCalculator(effectiveRestHr, effectiveFtp);
-        reactivityManager = new ReactivityManager(effectiveMaxHr, effectiveRestHr, effectiveFtp);
-        kineticsAnalyzer = new HrKineticsAnalyzer();
         painter = new GraphPainter();
         nlsSolver = new HrNlsSolver();
 
-        // 3. FIT Felder (Identisch wie zuvor)
-        fitGraphField = createField("watt_hr_graph", 0, FitContributor.DATA_TYPE_FLOAT, {:mesgType=>FitContributor.MESG_TYPE_RECORD, :units=>"W/HR"});
-        fitAvgField = createField("watt_hr_avg", 1, FitContributor.DATA_TYPE_FLOAT, {:mesgType=>FitContributor.MESG_TYPE_SESSION, :units=>"W/HR"});
-        fitDriftField = createField("hr_pwr_drift", 2, FitContributor.DATA_TYPE_FLOAT, {:mesgType=>FitContributor.MESG_TYPE_RECORD, :units=>"%"});
-        fitReactivityField = createField("reactivity_score", 3, FitContributor.DATA_TYPE_FLOAT, {:mesgType=>FitContributor.MESG_TYPE_SESSION, :units=>"%"});
-        fitDecouplingField = createField("aerobic_decoupling", 4, FitContributor.DATA_TYPE_FLOAT, {:mesgType=>FitContributor.MESG_TYPE_SESSION, :units=>"%"});
-        fitNormGraphField = createField("norm_ratio_graph", 5, FitContributor.DATA_TYPE_FLOAT, {:mesgType=>FitContributor.MESG_TYPE_RECORD, :units=>"Ratio"});
-        fitNormAvgField = createField("norm_ratio_avg", 6, FitContributor.DATA_TYPE_FLOAT, {:mesgType=>FitContributor.MESG_TYPE_SESSION, :units=>"Ratio"});
-        fitHrrField = createField("hr_recovery", 7, FitContributor.DATA_TYPE_FLOAT, {:mesgType=>FitContributor.MESG_TYPE_RECORD, :units=>"bpm"});
-        fitEffField = createField("efficiency_jpb", 8, FitContributor.DATA_TYPE_FLOAT, {:mesgType=>FitContributor.MESG_TYPE_RECORD, :units=>"J/b"});
-        fitTauField = createField("kinetics_tau", 9, FitContributor.DATA_TYPE_FLOAT, {:mesgType=>FitContributor.MESG_TYPE_RECORD, :units=>"s"});
-        fitStepAmpField = createField("kinetics_step_amp", 10, FitContributor.DATA_TYPE_FLOAT, {:mesgType=>FitContributor.MESG_TYPE_RECORD, :units=>"W"});
-        fitAbsField = createField("aerobic_base_score", 11, FitContributor.DATA_TYPE_FLOAT, {:mesgType=>FitContributor.MESG_TYPE_SESSION, :units=>"W/HR"});
-        fitVersionField = createField("algo_version", 12, FitContributor.DATA_TYPE_FLOAT, {:mesgType=>FitContributor.MESG_TYPE_SESSION, :units=>"v"});
+        mStreamProcessor = new DataStreamProcessor();
+        mAerobicBase = new AerobicBaseCalculator();
+        mHrRecovery = new HrRecoveryCalculator();
+
+        // 3. FIT Logger initialisieren (Wir übergeben 'self', also die View, an den Logger)
+        mFitLogger = new FitLogger(self);
 
         // 4. Lap Counts Startwerte Setzen
         myLapCount = 0;
@@ -150,7 +129,6 @@ class ChargeView extends WatchUi.DataField {
         loadUserData();
         // Module updaten, falls nötig
         driftCalc.updateProfile(effectiveRestHr, effectiveFtp);
-        reactivityManager.updateProfile(effectiveMaxHr, effectiveRestHr, effectiveFtp);
     }
 
     // --- NEUE HILFSFUNKTION um Nutzerdaten zu laden und FTP, Rest HR und Max HR zu bestimmen---
@@ -209,190 +187,106 @@ class ChargeView extends WatchUi.DataField {
     }
 
     function compute(info as Activity.Info) as Void {
-        // Sicherheit: Timer-Status prüfen
-        // Wir wollen keine Daten verarbeiten, wenn die Uhr pausiert ist (Auto-Pause oder manuell)
-        if (info.timerState != Activity.TIMER_STATE_ON) {
-            return; 
-        }
+            // Sicherheit: Timer-Status prüfen
+            if (info.timerState != Activity.TIMER_STATE_ON) { return; }
+            if (info.timerTime != null) { elapsedTime = info.timerTime / 1000; }
+            if (!hasValidData(info)) { 
+                currentRatio = 0.0f; 
+                return; 
+            }
 
-        if (info.timerTime != null) { elapsedTime = info.timerTime / 1000; }
-        
-        // 1. Validierung (Indoor/Outdoor)
-        var isValid = hasValidData(info);
-        
-        if (isValid) {
-            var hr = info.currentHeartRate;
-            var pwr = info.currentPower;
+            // ==========================================
+            // PHASE 1: INGESTION (Rohdaten holen)
+            // ==========================================
+            var rawHr = info.currentHeartRate;
+            var rawPwr = (info.currentPower < 0) ? 0 : info.currentPower;
 
-            var abs_pwr = (pwr < 0) ? 0 : pwr;
-
-            var safeHr = hr.toFloat();
-            var safePwr = abs_pwr.toFloat();
-
-            // A. Averages updaten & Werte berechnen (Beide!)
-            updateAverages(safeHr, safePwr);
-            
-            // FIT DATEI SCHREIBEN
-            
-            // Absolut
-            if (fitGraphField != null) { fitGraphField.setData(curAbsRatio); }
-            if (fitAvgField != null) { fitAvgField.setData(avgAbsRatio); }
-            
-            // Normiert
-            if (fitNormGraphField != null) { fitNormGraphField.setData(curNormRatio); }
-            if (fitNormAvgField != null) { fitNormAvgField.setData(avgNormRatio); }
-            
-
-            // TODO Jum Detection!
-            // --- B Tau Test (NLS) ---
-
-            // --- 1. TRIGGER (Lap Button) ---
+            // --- NLS Solver (LMA) ---
+            // Wichtig: Der LMA braucht die harten Rohdaten für die exakte Sprung-Erkennung!
             var currentLaps = (myLapCount != null) ? myLapCount : 0;
-            
-            // Wenn Lap gedrückt wurde -> Startet Messung (egal was vorher war)
             if (currentLaps > lastLapCount) {
-                // Manuelles Triggern der 120s Messung
-                nlsSolver.armSystem(info.currentPower, info.timerTime);
+                nlsSolver.armSystem(rawPwr, info.timerTime);
                 lastLapCount = currentLaps;
             }
 
-            // --- 2. SOLVER UPDATE ---
-            // Wenn wir im Ergebnis-Screen sind, Timer laufen lassen
-            if (nlsSolver.currentState == 4) { // 3 = STATE_FINISHED
+            if (nlsSolver.currentState == 4) {
                 resultDisplayTimer++;
-                if (resultDisplayTimer > 15) { // 15 Sekunden Ergebnis anzeigen
-                    nlsSolver.reset();
-                    resultDisplayTimer = 0;
-                }
-            } else {
-                // Daten füttern oder Berechnung ausführen
-                // Wir nutzen elapsedTime * 1000 für Millisekunden (wichtig für Trigger)
-                if (info.currentHeartRate != null && info.timerTime != null) {
-                    nlsSolver.compute(info.currentHeartRate, info.currentPower, info.timerTime);
-                }
+                if (resultDisplayTimer > 15) { nlsSolver.reset(); resultDisplayTimer = 0; }
+            } else if (rawHr != null && info.timerTime != null) {
+                nlsSolver.compute(rawHr, rawPwr, info.timerTime);
             }
 
-            // --- 3. SPEICHERN ---
             if (nlsSolver.hasNewResult) {
-                 if (fitTauField != null) {
-                      fitTauField.setData(nlsSolver.resultTau);
-                 }
-                 if (fitStepAmpField != null) {
-                      fitStepAmpField.setData(nlsSolver.resultAmp);
-                 }
-                 nlsSolver.hasNewResult = false; // Reset Flag
+                mFitLogger.logTauResult(nlsSolver.resultTau, nlsSolver.resultAmp);
+                nlsSolver.hasNewResult = false;
             }
 
-            // --- Tau Test Ende ---
+            // ==========================================
+            // PHASE 2: PREPROCESSING (Daten filtern)
+            // ==========================================
+            mStreamProcessor.processTick(rawPwr, rawHr);
+            if (!mStreamProcessor.isValid) { return; }
             
-            // B. Module füttern
-            driftCalc.process(elapsedTime, pwr, hr);
-            kineticsAnalyzer.compute(pwr, hr, elapsedTime);
-            reactivityManager.checkRecovery(pwr, hr, elapsedTime);
+            var cleanPwr = mStreamProcessor.currentCleanPower;
+            var cleanHr = mStreamProcessor.currentCleanHr;
+
+            // Ab hier arbeiten alle Berechnungen nur noch mit sauberen (geglätteten) Daten!
+            updateAverages(cleanHr.toFloat(), cleanPwr.toFloat());
+
+            // ==========================================
+            // PHASE 3: ANALYSIS (Business Logic füttern)
+            // ==========================================
             
-            // CHECK: Haben wir ein neues Ergebnis?
-            if (kineticsAnalyzer.hasNewResult) {
-                // Den rohen Slope an den Manager übergeben
-                var slope = kineticsAnalyzer.lastSlope;
-                reactivityManager.processNewMeasurement(slope);
-                
-                // Flag zurücksetzen, damit wir es nicht doppelt senden
-                kineticsAnalyzer.hasNewResult = false; 
-                
-                // Optional: Sofort ins FIT File schreiben (als Session Average oder Event)
-                if (fitReactivityField != null) {
-                    fitReactivityField.setData(reactivityManager.currentSessionSlopeNormalized);
-                }
-            }
-
-            // C. Realtime Drift in den Graphen schreiben
-            // Wir schreiben jetzt JEDE SEKUNDE (bzw. bei jedem Update), nicht nur am Ende.
-            if (driftCalc.isCalibrated && !driftCalc.isAnaerobic) {
-                // Wenn wir einen validen Drift haben, schreiben wir ihn in den Graphen
-                if (fitDriftField != null) { 
-                    fitDriftField.setData(driftCalc.currentDriftPercent); 
-                }
-            } else {
-                // Optional: 0 oder null schreiben, wenn keine Berechnung möglich (z.B. Anaerob)
-                // Damit der Graph keine wilden Sprünge macht, kann man den letzten Wert halten oder 0 setzen.
-                if (fitDriftField != null) { 
-                    fitDriftField.setData(0.0); 
-                }
-            }
+            // A. Drift & Decoupling
+            driftCalc.process(elapsedTime, cleanPwr, cleanHr);
             
-            // 2. Aerobic Decoupling (Wissenschaftlicher Wert)
-            // Diesen Wert schreiben wir immer, wenn er verfügbar ist.
-            // Da er sich nur alle 5min ändert, ist das effizient.
-            if (fitDecouplingField != null && driftCalc.currentDecoupling != 0.0f) {
-                fitDecouplingField.setData(driftCalc.currentDecoupling);
-            }
+            // B. Heart Rate Recovery
+            mHrRecovery.processTick(cleanPwr, cleanHr, elapsedTime, effectiveFtp);
+            mFitLogger.logRecovery(mHrRecovery.lastRecoveryScore);
             
-            // D. Graphen-History
-            // Welchen Wert schieben wir in den Graphen-Speicher für die Anzeige?
-            var valueForGraph = useNormalized ? curNormRatio : curAbsRatio;
-    
-            if (valueForGraph > 0) {
-                graphHistory.add(valueForGraph);
-                if (graphHistory.size() > 90) { 
-                    graphHistory = graphHistory.slice(1, null); 
-                }
-            }
 
-            if (fitHrrField != null) {
-                fitHrrField.setData(reactivityManager.lastRecoveryScore);
-            }
-
-
-            // --- BERECHNUNG FEATURE 3: JOULE PER BEAT ---
-            if (pwr > 10 && hr > 0) {
-                // 1. Arbeit addieren (Watt * 1 Sekunde = Joule)
-                totalWorkJoule += pwr; 
-                
-                // 2. Herzschläge addieren (BPM / 60 = Beats pro Sekunde)
-                totalHeartBeats += (hr.toFloat() / 60.0);
-                
-                // 3. Verhältnis berechnen
-                if (totalHeartBeats > 10) { // Erst nach ein paar Schlägen rechnen
-                    currentEfficiency = (totalWorkJoule / totalHeartBeats).toFloat();
-                }
-            }
+            // C. Aerobic Base Score (Zone 2)
+            mAerobicBase.processTick(cleanPwr, cleanHr, effectiveFtp);
             
-            // In FIT schreiben (Graph)
-            if (fitEffField != null) {
-                fitEffField.setData(currentEfficiency);
-            }
-
-
-            // --- FEATURE "AEROBIC BASE SCORE" LOGIK ---
-            // 1. Daten Sammeln (Jede Sekunde)
-            reactivityManager.collectZone2Stats(pwr, hr);
-            
-            // 2. Trendberechnung Triggern (Alle 60 Sekunden reicht völlig)
             absUpdateTimer++;
             if (absUpdateTimer > 60) {
                 absUpdateTimer = 0;
-                
-                // Wir übergeben das aktuelle Decoupling an den Manager zur Prüfung
-                reactivityManager.updateAerobicBaseScore(driftCalc.currentDecoupling);
-                
-                // 3. In FIT Datei schreiben
-                // Wir schreiben den "Long Term Trend" in das Session File.
-                if (fitAbsField != null && reactivityManager.currentAerobicBaseScore > 0) {
-                    fitAbsField.setData(reactivityManager.currentAerobicBaseScore);
+                // Wir prüfen alle 60s, ob ein neuer langfristiger Trend-Wert vorliegt
+                if (mAerobicBase.evaluateSession(driftCalc.currentDecoupling)) {
+                    mFitLogger.logAerobicBase(mAerobicBase.currentAerobicBaseScore);
                 }
             }
 
-
-            // 4. Einmalig schreiben (sobald die Aktivität läuft)
-            if (!versionWritten && fitVersionField != null) {
-                fitVersionField.setData(ALGO_VERSION);
-                versionWritten = true;
+            // D. Joule Per Beat (Efficiency)
+            if (cleanPwr > 10 && cleanHr > 0) {
+                totalWorkJoule += cleanPwr; 
+                totalHeartBeats += (cleanHr.toFloat() / 60.0);
+                if (totalHeartBeats > 10) { 
+                    currentEfficiency = (totalWorkJoule / totalHeartBeats).toFloat();
+                }
             }
 
-        } else {
-            currentRatio = 0.0f; // Reset für Anzeige, aber keine Nullen in History speichern
+        // ==========================================
+        // PHASE 4: PRESENTATION LOGGING (FIT-Files)
+        // ==========================================
+        
+        // 1. Standard-Metriken loggen
+        mFitLogger.logTickData(curAbsRatio, avgAbsRatio, curNormRatio, avgNormRatio, currentEfficiency);
+        
+        // 2. Drift loggen
+        var driftVal = (driftCalc.isCalibrated && !driftCalc.isAnaerobic) ? driftCalc.currentDriftPercent : 0.0f;
+        mFitLogger.logDrift(driftVal, driftCalc.currentDecoupling);
+        
+        // 3. Version loggen (der Logger prüft intern, ob schon geschrieben wurde)
+        mFitLogger.logVersion(ALGO_VERSION);
+
+        // 4. Graphen-History für die View updaten
+        var valueForGraph = useNormalized ? curNormRatio : curAbsRatio;
+            if (valueForGraph > 0) {
+                graphHistory.add(valueForGraph);
+                if (graphHistory.size() > 90) { graphHistory = graphHistory.slice(1, null); }
+            }
         }
-    }
 
     // Ausgelagerte Hilfsfunktion für Validität
     private function hasValidData(info as Activity.Info) as Boolean {
@@ -522,7 +416,7 @@ class ChargeView extends WatchUi.DataField {
         var driftInfo = getDriftDisplayInfo(fgColor, isDarkMode); 
         
         // B) Reactivity Status holen
-        var statusInfo = reactivityManager.getUserStatus(); 
+        var statusInfo = getCurrentZoneStatus();
 
         // 5. Zeichnen basierend auf Layout
         dc.setColor(fgColor, Graphics.COLOR_TRANSPARENT);
@@ -726,11 +620,12 @@ private function drawMainValues(dc as Dc, w as Number, ratioStr as String, label
         var bottomAreaHeight = dc.getFontHeight(Graphics.FONT_TINY) + barHeight;
         
         // Verbleibende Höhe zwischen dem Label oben und den Texten unten
-        var remainingHeight = h - labelY - labelHeight - bottomAreaHeight;
+        //var remainingHeight = h - labelY - labelHeight - bottomAreaHeight;
+        var remainingHeight = h - labelY - labelHeight;
         var valueCenterY = labelY + labelHeight + (remainingHeight / 2);
 
         // Schriftgröße anhand der verfügbaren Höhe anpassen
-        var valueFont = (h > 70) ? Graphics.FONT_NUMBER_HOT : Graphics.FONT_NUMBER_MILD;
+        var valueFont = (h > 70) ? Graphics.FONT_NUMBER_MEDIUM : Graphics.FONT_NUMBER_MILD;
         
         dc.setColor(mainColor, Graphics.COLOR_TRANSPARENT);
         dc.drawText(w / 2, valueCenterY, valueFont, ratioStr, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
@@ -822,6 +717,24 @@ function drawTestOverlay(dc as Dc) {
         }
     }
 
+
+    // Ersatz für den alten Reactivity-Status
+    // Zeigt nun dynamisch deine aktuelle Trainingszone / Belastung an
+    private function getCurrentZoneStatus() as Dictionary {
+        var pwr = (mStreamProcessor != null && mStreamProcessor.isValid) ? mStreamProcessor.currentCleanPower : 0;
+        var z2Min = effectiveFtp * 0.55;
+        var z2Max = effectiveFtp * 0.75;
+        
+        if (pwr > z2Max) {
+            return {"state" => "WORK", "color" => Graphics.COLOR_RED};
+        } else if (pwr >= z2Min && pwr <= z2Max) {
+            return {"state" => "Z2 BASE", "color" => Graphics.COLOR_BLUE};
+        } else if (pwr > 0) {
+            return {"state" => "REC", "color" => Graphics.COLOR_GREEN};
+        } else {
+            return {"state" => "COAST", "color" => Graphics.COLOR_LT_GRAY};
+        }
+    }
 
     // Sichere Division: Verhindert "Divide by Zero" Abstürze
     private function safeDiv(numerator as Float, denominator as Float) as Float {

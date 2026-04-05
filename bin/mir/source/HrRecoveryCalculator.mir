@@ -1,0 +1,355 @@
+[ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrRecoveryCalculator.mc"; @line = 1; @symbol_importdef<0> = [Toybox,1,7,13]; @symbol_importdef<1> = [Lang,1,14,18]; ]
+import Toybox.Lang;
+[ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrRecoveryCalculator.mc"; @line = 3; @symbol_classdef = [HrRecoveryCalculator,3,6,26]; ]
+class HrRecoveryCalculator {
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrRecoveryCalculator.mc"; @line = 3; ]
+    <init> {
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrRecoveryCalculator.mc" 12 16 ]
+        symbol [ BUFFER_SIZE %tmp.3 12 51 62 ];
+        %tmp.3 = getv ? :BUFFER_SIZE;
+        %tmp.1 = newa %tmp.3;
+        putv self :pwrBuffer %tmp.1;
+    }
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrRecoveryCalculator.mc"; @line = 3; ]
+    static
+    <init> {
+    }
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrRecoveryCalculator.mc"; @line = 6; @position = 18; @symbol_constdef = [WORK_THRESHOLD_PCT,6,18,36]; ]
+    private
+    const WORK_THRESHOLD_PCT = 0.85;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrRecoveryCalculator.mc"; @line = 7; @position = 18; @symbol_constdef = [RECOVERY_ZONE_PCT,7,18,35]; ]
+    private
+    const RECOVERY_ZONE_PCT = 0.55;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrRecoveryCalculator.mc"; @line = 8; @position = 18; @symbol_constdef = [CANCEL_THRESHOLD_PCT,8,18,38]; ]
+    private
+    const CANCEL_THRESHOLD_PCT = 0.65;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrRecoveryCalculator.mc"; @line = 11; @position = 18; @symbol_constdef = [BUFFER_SIZE,11,18,29]; ]
+    private
+    const BUFFER_SIZE = 30;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrRecoveryCalculator.mc"; @line = 12; @position = 16; @symbol_vardef = [pwrBuffer,12,16,25]; @symbol_type<0> = [Array,12,29,34]; @symbol_type<1> = [Number,12,35,41]; ]
+    private
+    var pwrBuffer as Array<Number or Null>;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrRecoveryCalculator.mc"; @line = 13; @position = 16; @symbol_vardef = [bufferIdx,13,16,25]; @symbol_type<0> = [Number,13,29,35]; ]
+    private
+    var bufferIdx as Number = 0;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrRecoveryCalculator.mc"; @line = 14; @position = 16; @symbol_vardef = [bufferCount,14,16,27]; @symbol_type<0> = [Number,14,31,37]; ]
+    private
+    var bufferCount as Number = 0;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrRecoveryCalculator.mc"; @line = 15; @position = 16; @symbol_vardef = [pwrSum,15,16,22]; @symbol_type<0> = [Number,15,26,32]; ]
+    private
+    var pwrSum as Number = 0;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrRecoveryCalculator.mc"; @line = 18; @position = 16; @symbol_vardef = [isSystemArmed,18,16,29]; @symbol_type<0> = [Boolean,18,33,40]; ]
+    private
+    var isSystemArmed as Boolean = false;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrRecoveryCalculator.mc"; @line = 19; @position = 16; @symbol_vardef = [isRecovering,19,16,28]; @symbol_type<0> = [Boolean,19,32,39]; ]
+    private
+    var isRecovering as Boolean = false;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrRecoveryCalculator.mc"; @line = 20; @position = 16; @symbol_vardef = [recoveryStartTime,20,16,33]; @symbol_type<0> = [Number,20,37,43]; ]
+    private
+    var recoveryStartTime as Number = 0;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrRecoveryCalculator.mc"; @line = 21; @position = 16; @symbol_vardef = [hrAtStart,21,16,25]; @symbol_type<0> = [Number,21,29,35]; ]
+    private
+    var hrAtStart as Number = 0;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrRecoveryCalculator.mc"; @line = 23; @position = 15; @symbol_vardef = [lastRecoveryScore,23,15,32]; @symbol_type<0> = [Number,23,36,42]; ]
+    public
+    var lastRecoveryScore as Number = 0;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrRecoveryCalculator.mc"; @line = 26; @symbol_functiondef = [getAveragePower,26,21,36]; @symbol_param<0> = [currentPwr,26,37,47]; @symbol_param<0>_type<0> = [Number,26,51,57]; @symbol_return<0> = [Number,26,62,68]; ]
+    private
+    function getAveragePower(currentPwr as Number) as Number {
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_26_69_45_4_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrRecoveryCalculator.mc" 28 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_28_8_35_8_if_stmt:
+        symbol [ bufferCount %tmp.2 28 12 23 ];
+        %tmp.2 = getv ? :bufferCount;
+        symbol [ BUFFER_SIZE %tmp.4 28 27 38 ];
+        %tmp.4 = getv ? :BUFFER_SIZE;
+        %tmp.5 = eq %tmp.2 %tmp.4;
+        bf %tmp.5 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_28_8_35_8_if_else_false;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_28_8_35_8_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_28_40_33_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrRecoveryCalculator.mc" 29 12 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_28_40_33_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_28_40_33_8_stop" ]
+        %oldPwr.1 = local;
+        symbol [ oldPwr %oldPwr.1 29 16 22 ];
+        symbol [ pwrBuffer %tmp.7 29 25 34 ];
+        %tmp.7 = getv ? :pwrBuffer;
+        symbol [ bufferIdx %tmp.9 29 35 44 ];
+        %tmp.9 = getv ? :bufferIdx;
+        %tmp.10 = agetv %tmp.7 %tmp.9;
+        lputv %oldPwr.1 %tmp.10;
+        symbol [ oldPwr %oldPwr.1 29 16 22 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrRecoveryCalculator.mc" 30 12 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_30_12_32_12_if_stmt:
+        %tmp.11 = lgetv %oldPwr.1;
+        symbol [ oldPwr %tmp.11 30 16 22 ];
+        %tmp.12 = null;
+        %tmp.13 = ne %tmp.11 %tmp.12;
+        bf %tmp.13 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_30_12_32_12_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_30_12_32_12_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_30_32_32_12_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrRecoveryCalculator.mc" 31 16 ]
+        symbol [ pwrSum %tmp.14 31 16 22 ];
+        %tmp.14 = getv self :pwrSum;
+        %tmp.15 = lgetv %oldPwr.1;
+        symbol [ oldPwr %tmp.15 31 26 32 ];
+        %tmp.16 = as %tmp.15 { (!Null) };
+        %tmp.17 = sub %tmp.14 %tmp.16;
+        symbol [ pwrSum ? 31 16 22 ];
+        putv self :pwrSum dup %tmp.17;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_30_32_32_12_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_30_12_32_12_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_30_12_32_12_if_end:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_28_40_33_8_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_28_8_35_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_28_8_35_8_if_else_false:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_33_15_35_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrRecoveryCalculator.mc" 34 12 ]
+        symbol [ bufferCount %tmp.20 34 12 23 ];
+        %tmp.20 = getv ? :bufferCount;
+        %tmp.21 = add %tmp.20 1;
+        symbol [ bufferCount ? 34 12 23 ];
+        putv self :bufferCount dup %tmp.21;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_33_15_35_8_stop:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_28_8_35_8_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrRecoveryCalculator.mc" 38 8 ]
+        symbol [ pwrBuffer %tmp.22 38 8 17 ];
+        %tmp.22 = getv self :pwrBuffer;
+        %tmp.23 = lgetv %currentPwr;
+        symbol [ currentPwr %tmp.23 38 31 41 ];
+        symbol [ bufferIdx %tmp.25 38 18 27 ];
+        %tmp.25 = getv ? :bufferIdx;
+        aputv %tmp.22 %tmp.25 %tmp.23;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrRecoveryCalculator.mc" 39 8 ]
+        symbol [ pwrSum %tmp.26 39 8 14 ];
+        %tmp.26 = getv self :pwrSum;
+        %tmp.27 = lgetv %currentPwr;
+        symbol [ currentPwr %tmp.27 39 18 28 ];
+        %tmp.28 = add %tmp.26 %tmp.27;
+        symbol [ pwrSum ? 39 8 14 ];
+        putv self :pwrSum dup %tmp.28;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrRecoveryCalculator.mc" 42 8 ]
+        symbol [ bufferIdx %tmp.30 42 21 30 ];
+        %tmp.30 = getv ? :bufferIdx;
+        %tmp.31 = 1;
+        %tmp.32 = add %tmp.30 %tmp.31;
+        symbol [ BUFFER_SIZE %tmp.34 42 38 49 ];
+        %tmp.34 = getv ? :BUFFER_SIZE;
+        %tmp.35 = mod %tmp.32 %tmp.34;
+        symbol [ bufferIdx ? 42 8 17 ];
+        putv self :bufferIdx %tmp.35;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrRecoveryCalculator.mc" 44 8 ]
+        symbol [ pwrSum %tmp.37 44 15 21 ];
+        %tmp.37 = getv ? :pwrSum;
+        symbol [ bufferCount %tmp.39 44 24 35 ];
+        %tmp.39 = getv ? :bufferCount;
+        %tmp.40 = div %tmp.37 %tmp.39;
+        ret %tmp.40;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_26_69_45_4_stop:
+    }
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrRecoveryCalculator.mc"; @line = 48; @symbol_functiondef = [processTick,48,20,31]; @symbol_param<0> = [pwr,48,32,35]; @symbol_param<0>_type<0> = [Number,48,39,45]; @symbol_param<1> = [hr,48,47,49]; @symbol_param<1>_type<0> = [Number,48,53,59]; @symbol_param<2> = [time,48,61,65]; @symbol_param<2>_type<0> = [Number,48,69,75]; @symbol_param<3> = [ftp,48,77,80]; @symbol_param<3>_type<0> = [Number,48,84,90]; ]
+    public
+    function processTick(pwr as Number, hr as Number, time as Number, ftp as Number) as Void {
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_48_100_95_4_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrRecoveryCalculator.mc" 51 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_48_100_95_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_48_100_95_4_stop" ]
+        %avgPwr.1 = local;
+        symbol [ avgPwr %avgPwr.1 51 12 18 ];
+        %tmp.1 = self;
+        symbol [ getAveragePower %tmp.2 51 21 36 ];
+        %tmp.2 = getv function %tmp.1 :getAveragePower;
+        %tmp.3 = lgetv %pwr;
+        symbol [ pwr %tmp.3 51 37 40 ];
+        %tmp.4 = invoke %tmp.1 %tmp.2(%tmp.3);
+        lputv %avgPwr.1 %tmp.4;
+        symbol [ avgPwr %avgPwr.1 51 12 18 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrRecoveryCalculator.mc" 54 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_48_100_95_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_48_100_95_4_stop" ]
+        %workWatts.2 = local;
+        symbol [ workWatts %workWatts.2 54 12 21 ];
+        %tmp.5 = lgetv %ftp;
+        symbol [ ftp %tmp.5 54 24 27 ];
+        symbol [ WORK_THRESHOLD_PCT %tmp.7 54 30 48 ];
+        %tmp.7 = getv ? :WORK_THRESHOLD_PCT;
+        %tmp.8 = mul %tmp.5 %tmp.7;
+        lputv %workWatts.2 %tmp.8;
+        symbol [ workWatts %workWatts.2 54 12 21 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrRecoveryCalculator.mc" 55 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_48_100_95_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_48_100_95_4_stop" ]
+        %recWatts.3 = local;
+        symbol [ recWatts %recWatts.3 55 12 20 ];
+        %tmp.9 = lgetv %ftp;
+        symbol [ ftp %tmp.9 55 23 26 ];
+        symbol [ RECOVERY_ZONE_PCT %tmp.11 55 29 46 ];
+        %tmp.11 = getv ? :RECOVERY_ZONE_PCT;
+        %tmp.12 = mul %tmp.9 %tmp.11;
+        lputv %recWatts.3 %tmp.12;
+        symbol [ recWatts %recWatts.3 55 12 20 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrRecoveryCalculator.mc" 56 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_48_100_95_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_48_100_95_4_stop" ]
+        %cancelWatts.4 = local;
+        symbol [ cancelWatts %cancelWatts.4 56 12 23 ];
+        %tmp.13 = lgetv %ftp;
+        symbol [ ftp %tmp.13 56 26 29 ];
+        symbol [ CANCEL_THRESHOLD_PCT %tmp.15 56 32 52 ];
+        %tmp.15 = getv ? :CANCEL_THRESHOLD_PCT;
+        %tmp.16 = mul %tmp.13 %tmp.15;
+        lputv %cancelWatts.4 %tmp.16;
+        symbol [ cancelWatts %cancelWatts.4 56 12 23 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrRecoveryCalculator.mc" 59 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_59_8_94_8_if_stmt:
+        symbol [ isRecovering %tmp.18 59 12 24 ];
+        %tmp.18 = getv ? :isRecovering;
+        bf %tmp.18 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_59_8_94_8_if_false;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_59_8_94_8_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_59_26_77_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrRecoveryCalculator.mc" 62 12 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_62_12_66_12_if_stmt:
+        %tmp.19 = lgetv %pwr;
+        symbol [ pwr %tmp.19 62 16 19 ];
+        %tmp.20 = lgetv %cancelWatts.4;
+        symbol [ cancelWatts %tmp.20 62 22 33 ];
+        %tmp.21 = gt %tmp.19 %tmp.20;
+        bf %tmp.21 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_62_12_66_12_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_62_12_66_12_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_62_35_66_12_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrRecoveryCalculator.mc" 63 16 ]
+        %tmp.22 = false;
+        symbol [ isRecovering ? 63 16 28 ];
+        putv self :isRecovering %tmp.22;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrRecoveryCalculator.mc" 64 16 ]
+        %tmp.23 = false;
+        symbol [ isSystemArmed ? 64 16 29 ];
+        putv self :isSystemArmed %tmp.23;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrRecoveryCalculator.mc" 65 16 ]
+        ret ?;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_62_35_66_12_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_62_12_66_12_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_62_12_66_12_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrRecoveryCalculator.mc" 69 12 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_69_12_76_12_if_stmt:
+        %tmp.24 = lgetv %time;
+        symbol [ time %tmp.24 69 17 21 ];
+        symbol [ recoveryStartTime %tmp.26 69 24 41 ];
+        %tmp.26 = getv ? :recoveryStartTime;
+        %tmp.27 = sub %tmp.24 %tmp.26;
+        %tmp.28 = 60;
+        %tmp.29 = gte %tmp.27 %tmp.28;
+        bf %tmp.29 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_69_12_76_12_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_69_12_76_12_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_69_50_76_12_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrRecoveryCalculator.mc" 70 16 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_69_50_76_12_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_69_50_76_12_stop" ]
+        %diff.5 = local;
+        symbol [ diff %diff.5 70 20 24 ];
+        symbol [ hrAtStart %tmp.31 70 27 36 ];
+        %tmp.31 = getv ? :hrAtStart;
+        %tmp.32 = lgetv %hr;
+        symbol [ hr %tmp.32 70 39 41 ];
+        %tmp.33 = sub %tmp.31 %tmp.32;
+        lputv %diff.5 %tmp.33;
+        symbol [ diff %diff.5 70 20 24 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrRecoveryCalculator.mc" 71 16 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_71_16_73_16_if_stmt:
+        %tmp.34 = lgetv %diff.5;
+        symbol [ diff %tmp.34 71 20 24 ];
+        %tmp.35 = 0;
+        %tmp.36 = gt %tmp.34 %tmp.35;
+        bf %tmp.36 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_71_16_73_16_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_71_16_73_16_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_71_30_73_16_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrRecoveryCalculator.mc" 72 20 ]
+        %tmp.37 = lgetv %diff.5;
+        symbol [ diff %tmp.37 72 40 44 ];
+        symbol [ lastRecoveryScore ? 72 20 37 ];
+        putv self :lastRecoveryScore %tmp.37;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_71_30_73_16_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_71_16_73_16_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_71_16_73_16_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrRecoveryCalculator.mc" 74 16 ]
+        %tmp.38 = false;
+        symbol [ isRecovering ? 74 16 28 ];
+        putv self :isRecovering %tmp.38;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrRecoveryCalculator.mc" 75 16 ]
+        %tmp.39 = false;
+        symbol [ isSystemArmed ? 75 16 29 ];
+        putv self :isSystemArmed %tmp.39;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_69_50_76_12_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_69_12_76_12_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_69_12_76_12_if_end:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_59_26_77_8_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_59_8_94_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_59_8_94_8_if_false:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrRecoveryCalculator.mc" 79 13 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_79_13_94_8_if_stmt:
+        symbol [ isSystemArmed %tmp.41 79 17 30 ];
+        %tmp.41 = getv ? :isSystemArmed;
+        bf %tmp.41 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_79_13_94_8_if_else_false;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_79_13_94_8_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_79_32_87_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrRecoveryCalculator.mc" 82 12 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_82_12_86_12_if_stmt:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_82_16_82_39_begin:
+        %tmp.42 = lgetv %pwr;
+        symbol [ pwr %tmp.42 82 16 19 ];
+        %tmp.43 = lgetv %recWatts.3;
+        symbol [ recWatts %tmp.43 82 22 30 ];
+        %tmp.44 = lt %tmp.42 %tmp.43;
+        bf %tmp.44 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_82_12_86_12_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_82_34_82_39_true:
+        %tmp.45 = lgetv %hr;
+        symbol [ hr %tmp.45 82 34 36 ];
+        %tmp.46 = 120;
+        %tmp.47 = gt %tmp.45 %tmp.46;
+        push %tmp.47;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_82_34_82_39_end:
+        %tmp.48 = phi [%tmp.44 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_82_16_82_39_begin] [%tmp.47 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_82_34_82_39_true] [%tmp.48 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_82_34_82_39_end];
+        bf %tmp.48 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_82_12_86_12_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_82_12_86_12_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_82_44_86_12_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrRecoveryCalculator.mc" 83 16 ]
+        %tmp.49 = true;
+        symbol [ isRecovering ? 83 16 28 ];
+        putv self :isRecovering %tmp.49;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrRecoveryCalculator.mc" 84 16 ]
+        %tmp.50 = lgetv %time;
+        symbol [ time %tmp.50 84 36 40 ];
+        symbol [ recoveryStartTime ? 84 16 33 ];
+        putv self :recoveryStartTime %tmp.50;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrRecoveryCalculator.mc" 85 16 ]
+        %tmp.51 = lgetv %hr;
+        symbol [ hr %tmp.51 85 28 30 ];
+        symbol [ hrAtStart ? 85 16 25 ];
+        putv self :hrAtStart %tmp.51;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_82_44_86_12_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_82_12_86_12_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_82_12_86_12_if_end:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_79_32_87_8_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_79_13_94_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_79_13_94_8_if_else_false:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_89_13_94_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrRecoveryCalculator.mc" 91 12 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_91_12_93_12_if_stmt:
+        %tmp.52 = lgetv %avgPwr.1;
+        symbol [ avgPwr %tmp.52 91 16 22 ];
+        %tmp.53 = lgetv %workWatts.2;
+        symbol [ workWatts %tmp.53 91 25 34 ];
+        %tmp.54 = gt %tmp.52 %tmp.53;
+        bf %tmp.54 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_91_12_93_12_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_91_12_93_12_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_91_36_93_12_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrRecoveryCalculator.mc" 92 16 ]
+        %tmp.55 = true;
+        symbol [ isSystemArmed ? 92 16 29 ];
+        putv self :isSystemArmed %tmp.55;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_91_36_93_12_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_91_12_93_12_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_91_12_93_12_if_end:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_89_13_94_8_stop:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_79_13_94_8_if_end:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_59_8_94_8_if_end:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_HrRecoveryCalculator_mc_48_100_95_4_stop:
+    }
+}
+[ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/HrRecoveryCalculator.mc"; @line = 1; ]
+<init> {
+}
