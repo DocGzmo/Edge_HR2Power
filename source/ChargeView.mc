@@ -6,7 +6,7 @@ import Toybox.FitContributor;
 import Toybox.UserProfile;
 import Toybox.Position;
 import Toybox.Application.Properties;
-
+  
 class ChargeView extends WatchUi.DataField {
 
     // --- Module ---
