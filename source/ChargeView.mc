@@ -43,6 +43,8 @@ class ChargeView extends WatchUi.DataField {
     // --- Member Variablen für Layout ---
     hidden var totalScreenWidth as Number = 0;
     hidden var totalScreenHeight as Number = 0;
+    // Skalierung fuer feste Pixelmasse (Referenz: Edge 1040, 282px Breite; Edge 1050/1060: 480px)
+    private var uiScale as Float = 1.0f;
 
     // --- Layout Konstanten ---
     enum {
@@ -183,7 +185,15 @@ class ChargeView extends WatchUi.DataField {
         if (settings != null) {
             self.totalScreenWidth = settings.screenWidth;
             self.totalScreenHeight = settings.screenHeight;
+            var shortSide = (settings.screenWidth < settings.screenHeight) ? settings.screenWidth : settings.screenHeight;
+            uiScale = shortSide.toFloat() / 282.0f;
+            if (uiScale < 1.0f) { uiScale = 1.0f; }
         }
+    }
+
+    // Skaliert einen Pixelwert passend zur Aufloesung des Geraets
+    private function px(v as Number) as Number {
+        return (v * uiScale).toNumber();
     }
 
     function compute(info as Activity.Info) as Void {
@@ -430,7 +440,7 @@ class ChargeView extends WatchUi.DataField {
             } else {
                 // Normales großes Layout mit Graph
                 drawMainValues(dc, w, ratioStr, displayLabel, avgStr, driftInfo, statusInfo);
-                painter.draw(dc, graphHistory, 0, h - 45, w, 40, isDarkMode);
+                painter.draw(dc, graphHistory, 0, h - px(45), w, px(40), isDarkMode, px(30));
             }
 
         } else if (layoutType == LAYOUT_MEDIUM) {
@@ -484,33 +494,33 @@ private function drawMainValues(dc as Dc, w as Number, ratioStr as String, label
         var valueH = dc.getFontHeight(fontValue);
         var detailsH = dc.getFontHeight(fontDetails);
 
-        var yTop = 2; // Leicht vom oberen Rand abgesetzt
+        var yTop = px(2); // Leicht vom oberen Rand abgesetzt
 
         // --- LINKS: LABEL (OBEN) & HAUPTWERT (DARUNTER) ---
         dc.setColor(mainColor, Graphics.COLOR_TRANSPARENT);
         
         // Label (z.B. "W/HR") oben links
-        dc.drawText(5, yTop, fontLabel, labelStr, Graphics.TEXT_JUSTIFY_LEFT);
+        dc.drawText(px(5), yTop, fontLabel, labelStr, Graphics.TEXT_JUSTIFY_LEFT);
         
         // Hauptwert passgenau direkt unter das Label setzen
-        dc.drawText(5, yTop + labelH, fontValue, ratioStr, Graphics.TEXT_JUSTIFY_LEFT);
+        dc.drawText(px(5), yTop + labelH, fontValue, ratioStr, Graphics.TEXT_JUSTIFY_LEFT);
 
         // --- RECHTS: DASHBOARD (Status & Drift) ---
-        var xRight = w - 5;
+        var xRight = w - px(5);
         
         // A) Reactivity Status (Oben rechts, auf Höhe des Labels)
         var statusText = statusInfo["state"];
         var statusColor = statusInfo["color"];
         
         // Status-Indikator (kleines Rechteck rechts außen)
-        var rectW = 6;
+        var rectW = px(6);
         var rectH = detailsH - 2; // Fast so hoch wie der Text
         dc.setColor(statusColor, Graphics.COLOR_TRANSPARENT);
         dc.fillRectangle(xRight - rectW, yTop + 1, rectW, rectH);
         
         // Status-Text links neben dem Rechteck
         dc.setColor(mainColor, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(xRight - rectW - 4, yTop, fontDetails, statusText, Graphics.TEXT_JUSTIFY_RIGHT);
+        dc.drawText(xRight - rectW - px(4), yTop, fontDetails, statusText, Graphics.TEXT_JUSTIFY_RIGHT);
 
         // B) Drift Wert (Unter dem Status)
         var driftText = "Drift: " + driftInfo[:text];
@@ -526,7 +536,7 @@ private function drawMainValues(dc as Dc, w as Number, ratioStr as String, label
         if (h > 100) { 
             // Im großen Layout ist unten der Graph (ca. 45px hoch).
             // Wir setzen den Durchschnittstext exakt über den Graphen.
-            var graphMarginBottom = 45; 
+            var graphMarginBottom = px(45); 
             yAvg = h - graphMarginBottom - detailsH - 2;
         } else {
             // Fallback
@@ -544,7 +554,7 @@ private function drawMainValues(dc as Dc, w as Number, ratioStr as String, label
 
         // 1. Status-Balken berechnen (unten, max 6px)
         var barHeight = (h * 0.08).toNumber();
-        if (barHeight > 6) { barHeight = 6; } 
+        if (barHeight > px(6)) { barHeight = px(6); } 
         if (barHeight < 2) { barHeight = 2; }
 
         // Balken zeichnen
@@ -555,7 +565,7 @@ private function drawMainValues(dc as Dc, w as Number, ratioStr as String, label
         // 2. Beschriftung (Label) OBEN zeichnen
         dc.setColor(mainColor, Graphics.COLOR_TRANSPARENT);
         var labelFont = Graphics.FONT_XTINY;
-        var labelY = 2; // Leicht vom oberen Rand abgesetzt
+        var labelY = px(2); // Leicht vom oberen Rand abgesetzt
         
         dc.drawText(w / 2, labelY, labelFont, labelStr, Graphics.TEXT_JUSTIFY_CENTER);
 
@@ -588,7 +598,7 @@ private function drawMainValues(dc as Dc, w as Number, ratioStr as String, label
 
         // 1. Status-Balken (unten am Rand, passend zum Small-Layout)
         var barHeight = (h * 0.08).toNumber();
-        if (barHeight > 6) { barHeight = 6; } 
+        if (barHeight > px(6)) { barHeight = px(6); } 
         if (barHeight < 2) { barHeight = 2; }
         
         var statusColor = statusInfo["color"];
@@ -598,7 +608,7 @@ private function drawMainValues(dc as Dc, w as Number, ratioStr as String, label
         // 2. Beschriftung (Label) OBEN zentriert
         dc.setColor(mainColor, Graphics.COLOR_TRANSPARENT);
         var labelFont = Graphics.FONT_TINY;
-        var labelY = 2;
+        var labelY = px(2);
         dc.drawText(w / 2, labelY, labelFont, labelStr, Graphics.TEXT_JUSTIFY_CENTER);
 
         var bottomText = Graphics.FONT_SMALL;
@@ -608,12 +618,12 @@ private function drawMainValues(dc as Dc, w as Number, ratioStr as String, label
         
         // Durchschnitt (Links)
         dc.setColor(Graphics.COLOR_DK_GRAY, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(5, bottomTextY, bottomText, avgStr, Graphics.TEXT_JUSTIFY_LEFT);
+        dc.drawText(px(5), bottomTextY, bottomText, avgStr, Graphics.TEXT_JUSTIFY_LEFT);
 
         // Drift (Rechts)
         var driftText = "Drift: " + driftInfo[:text];
         dc.setColor(driftInfo[:color], Graphics.COLOR_TRANSPARENT);
-        dc.drawText(w - 5, bottomTextY, bottomText, driftText, Graphics.TEXT_JUSTIFY_RIGHT);
+        dc.drawText(w - px(5), bottomTextY, bottomText, driftText, Graphics.TEXT_JUSTIFY_RIGHT);
 
         // 4. Hauptwert (maximiert und im verbleibenden Platz zentriert)
         var labelHeight = dc.getFontHeight(labelFont);

@@ -5,6 +5,8 @@ import Toybox.WatchUi;
 
 class ChargeApp extends Application.AppBase {
 
+    private var mView as ChargeView?;
+
     function initialize() {
         AppBase.initialize();
     }
@@ -21,15 +23,14 @@ class ChargeApp extends Application.AppBase {
 
     //! Return the initial view of your application here
     function getInitialView() as [Views] or [Views, InputDelegates] {
-        return [ new ChargeView() ];
+        mView = new ChargeView();
+        return [ mView ];
     }
 
-    function onSettingsChanged() {
-        
-        if (ChargeView != null) {
-            ChargeView.loadUserData();
+    function onSettingsChanged() as Void {
+        if (mView != null) {
+            mView.onSettingsChanged();
         }
-        
         WatchUi.requestUpdate();
     }
 

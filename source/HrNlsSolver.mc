@@ -362,9 +362,9 @@ class HrNlsSolver {
     // A wird zerstört, gibt x zurück.
     private function solveGaussian(A, b, n) {
         // Kopie erstellen, da wir A verändern (Pivoting)
-        var mat = new [n];
+        var mat = new [n] as Array<Array<Double>>;
         for(var i=0; i<n; i++) {
-            mat[i] = new [n+1]; // Augmented Matrix [A|b]
+            mat[i] = new [n+1] as Array<Double>; // Augmented Matrix [A|b]
             for(var j=0; j<n; j++) { mat[i][j] = A[i][j]; }
             mat[i][n] = b[i];
         }
@@ -401,7 +401,7 @@ class HrNlsSolver {
         }
 
         // Rückwärtseinsetzen
-        var x = new [n];
+        var x = new [n] as Array<Double>;
         for (var i = n - 1; i >= 0; i--) {
             x[i] = mat[i][n] / mat[i][i];
             for (var k = i - 1; k >= 0; k--) {

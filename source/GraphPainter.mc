@@ -4,7 +4,7 @@ import Toybox.Math;
 
 class GraphPainter {
     
-    function draw(dc as Dc, history as Array<Float>, x as Number, y as Number, w as Number, h as Number, isDarkMode as Boolean) as Void {
+    function draw(dc as Dc, history as Array<Float>, x as Number, y as Number, w as Number, h as Number, isDarkMode as Boolean, scaleWidth as Number) as Void {
         if (history.size() < 2) { return; }
 
         // Farben Setup
@@ -13,7 +13,6 @@ class GraphPainter {
         var fillColor = isDarkMode ? Graphics.COLOR_DK_BLUE : Graphics.COLOR_BLUE; // Ggf. heller im Tagmodus
 
         // Layout
-        var scaleWidth = 30;
         var graphX = x + scaleWidth;
         var graphW = w - scaleWidth;
         var graphBottom = y + h;
@@ -72,7 +71,7 @@ class GraphPainter {
 
         // 3. Kurve
         dc.setColor(fgColor, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(2);
+        dc.setPenWidth((h >= 60) ? 3 : 2);
         for(var i=1; i<history.size(); i++) {
             var y1 = graphBottom - ((history[i-1] - dMin) / valRange * h);
             var y2 = graphBottom - ((history[i] - dMin) / valRange * h);
