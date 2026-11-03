@@ -1,1 +1,5 @@
 project.manifest = manifest.xml
+
+# Nur diese Ordner kompilieren (sonst werden z.B. Kopien unter .claude/worktrees mitgebaut)
+base.sourcePath = source
+base.resourcePath = resources
