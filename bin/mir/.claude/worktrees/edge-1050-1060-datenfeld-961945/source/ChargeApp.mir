@@ -1,0 +1,102 @@
+[ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/.claude/worktrees/edge-1050-1060-datenfeld-961945/source/ChargeApp.mc"; @line = 1; @symbol_importdef<0> = [Toybox,1,7,13]; @symbol_importdef<1> = [Application,1,14,25]; ]
+import Toybox.Application;
+[ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/.claude/worktrees/edge-1050-1060-datenfeld-961945/source/ChargeApp.mc"; @line = 2; @symbol_importdef<0> = [Toybox,2,7,13]; @symbol_importdef<1> = [Lang,2,14,18]; ]
+import Toybox.Lang;
+[ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/.claude/worktrees/edge-1050-1060-datenfeld-961945/source/ChargeApp.mc"; @line = 3; @symbol_importdef<0> = [Toybox,3,7,13]; @symbol_importdef<1> = [WatchUi,3,14,21]; ]
+import Toybox.WatchUi;
+[ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/.claude/worktrees/edge-1050-1060-datenfeld-961945/source/ChargeApp.mc"; @line = 6; @symbol_classdef = [ChargeApp,6,6,15]; @symbol_extends<0> = [Application,6,24,35]; @symbol_extends<1> = [AppBase,6,36,43]; ]
+class ChargeApp extends Application.AppBase {
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/.claude/worktrees/edge-1050-1060-datenfeld-961945/source/ChargeApp.mc"; @line = 6; ]
+    <init> {
+    }
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/.claude/worktrees/edge-1050-1060-datenfeld-961945/source/ChargeApp.mc"; @line = 6; ]
+    static
+    <init> {
+    }
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/.claude/worktrees/edge-1050-1060-datenfeld-961945/source/ChargeApp.mc"; @line = 8; @position = 16; @symbol_vardef = [mView,8,16,21]; @symbol_type<0> = [ChargeView,8,25,35]; ]
+    private
+    var mView as ChargeView or Null;
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/.claude/worktrees/edge-1050-1060-datenfeld-961945/source/ChargeApp.mc"; @line = 10; @symbol_functiondef = [initialize,10,13,23]; ]
+    function initialize() as Void {
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power__claude_worktrees_edge_1050_1060_datenfeld_961945_source_ChargeApp_mc_10_26_12_4_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/.claude/worktrees/edge-1050-1060-datenfeld-961945/source/ChargeApp.mc" 11 8 ]
+        symbol [ AppBase %tmp.2 11 8 15 ];
+        %tmp.2 = getv ? :AppBase;
+        symbol [ initialize %tmp.3 11 16 26 ];
+        %tmp.3 = getv function %tmp.2 :initialize;
+        invoke %tmp.2 %tmp.3();
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power__claude_worktrees_edge_1050_1060_datenfeld_961945_source_ChargeApp_mc_10_26_12_4_stop:
+    }
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/.claude/worktrees/edge-1050-1060-datenfeld-961945/source/ChargeApp.mc"; @line = 15; @symbol_functiondef = [onStart,15,13,20]; @symbol_param<0> = [state,15,21,26]; @symbol_param<0>_type<0> = [Dictionary,15,30,40]; ]
+    function onStart(state as Dictionary or Null) as Void {
+    }
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/.claude/worktrees/edge-1050-1060-datenfeld-961945/source/ChargeApp.mc"; @line = 19; @symbol_functiondef = [onStop,19,13,19]; @symbol_param<0> = [state,19,20,25]; @symbol_param<0>_type<0> = [Dictionary,19,29,39]; ]
+    function onStop(state as Dictionary or Null) as Void {
+    }
+    //! Return the initial view of your application here
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/.claude/worktrees/edge-1050-1060-datenfeld-961945/source/ChargeApp.mc"; @line = 25; @symbol_functiondef = [getInitialView,25,13,27]; @symbol_return<0> = [Views,25,34,39]; @symbol_return<1> = [Views,25,45,50]; @symbol_return<2> = [InputDelegates,25,52,66]; ]
+    function getInitialView() as [Views] or [Views, InputDelegates] {
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power__claude_worktrees_edge_1050_1060_datenfeld_961945_source_ChargeApp_mc_25_68_28_4_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/.claude/worktrees/edge-1050-1060-datenfeld-961945/source/ChargeApp.mc" 26 8 ]
+        symbol [ ChargeView %tmp.4 26 20 30 ];
+        %tmp.4 = getv ? :ChargeView;
+        %tmp.1 = newc %tmp.4 ();
+        symbol [ mView ? 26 8 13 ];
+        putv self :mView %tmp.1;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/.claude/worktrees/edge-1050-1060-datenfeld-961945/source/ChargeApp.mc" 27 8 ]
+        %tmp.5 = newa 1;
+        symbol [ mView %tmp.7 27 17 22 ];
+        %tmp.7 = getv ? :mView;
+        %tmp.8 = dup %tmp.5;
+        %tmp.9 = aputv %tmp.8 0 %tmp.7;
+        ret %tmp.9;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power__claude_worktrees_edge_1050_1060_datenfeld_961945_source_ChargeApp_mc_25_68_28_4_stop:
+    }
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/.claude/worktrees/edge-1050-1060-datenfeld-961945/source/ChargeApp.mc"; @line = 30; @symbol_functiondef = [onSettingsChanged,30,13,30]; ]
+    function onSettingsChanged() as Void {
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power__claude_worktrees_edge_1050_1060_datenfeld_961945_source_ChargeApp_mc_30_41_35_4_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/.claude/worktrees/edge-1050-1060-datenfeld-961945/source/ChargeApp.mc" 31 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power__claude_worktrees_edge_1050_1060_datenfeld_961945_source_ChargeApp_mc_31_8_33_8_if_stmt:
+        symbol [ mView %tmp.2 31 12 17 ];
+        %tmp.2 = getv ? :mView;
+        %tmp.3 = null;
+        %tmp.4 = ne %tmp.2 %tmp.3;
+        bf %tmp.4 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power__claude_worktrees_edge_1050_1060_datenfeld_961945_source_ChargeApp_mc_31_8_33_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power__claude_worktrees_edge_1050_1060_datenfeld_961945_source_ChargeApp_mc_31_8_33_8_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power__claude_worktrees_edge_1050_1060_datenfeld_961945_source_ChargeApp_mc_31_27_33_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/.claude/worktrees/edge-1050-1060-datenfeld-961945/source/ChargeApp.mc" 32 12 ]
+        symbol [ mView %tmp.6 32 12 17 ];
+        %tmp.6 = getv ? :mView;
+        %tmp.7 = as %tmp.6 { (!Null) };
+        symbol [ onSettingsChanged %tmp.8 32 18 35 ];
+        %tmp.8 = getv function %tmp.7 :onSettingsChanged;
+        invoke %tmp.7 %tmp.8();
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power__claude_worktrees_edge_1050_1060_datenfeld_961945_source_ChargeApp_mc_31_27_33_8_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power__claude_worktrees_edge_1050_1060_datenfeld_961945_source_ChargeApp_mc_31_8_33_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power__claude_worktrees_edge_1050_1060_datenfeld_961945_source_ChargeApp_mc_31_8_33_8_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/.claude/worktrees/edge-1050-1060-datenfeld-961945/source/ChargeApp.mc" 34 8 ]
+        symbol [ WatchUi %tmp.9 34 8 15 ];
+        %tmp.9 = getm $.Toybox.WatchUi;
+        symbol [ requestUpdate %tmp.10 34 16 29 ];
+        %tmp.10 = getv function %tmp.9 :requestUpdate;
+        invoke %tmp.9 %tmp.10();
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power__claude_worktrees_edge_1050_1060_datenfeld_961945_source_ChargeApp_mc_30_41_35_4_stop:
+    }
+}
+[ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/.claude/worktrees/edge-1050-1060-datenfeld-961945/source/ChargeApp.mc"; @line = 40; @symbol_functiondef = [getApp,40,9,15]; @symbol_return<0> = [ChargeApp,40,21,30]; ]
+function getApp() as ChargeApp {
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power__claude_worktrees_edge_1050_1060_datenfeld_961945_source_ChargeApp_mc_40_31_42_0_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/.claude/worktrees/edge-1050-1060-datenfeld-961945/source/ChargeApp.mc" 41 4 ]
+    symbol [ Application %tmp.1 41 11 22 ];
+    %tmp.1 = getm $.Toybox.Application;
+    symbol [ getApp %tmp.2 41 23 29 ];
+    %tmp.2 = getv function %tmp.1 :getApp;
+    %tmp.3 = invoke %tmp.1 %tmp.2();
+    %tmp.4 = as %tmp.3 ChargeApp;
+    symbol [ ChargeApp %tmp.4 41 35 44 ];
+    ret %tmp.4;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power__claude_worktrees_edge_1050_1060_datenfeld_961945_source_ChargeApp_mc_40_31_42_0_stop:
+}
+[ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/.claude/worktrees/edge-1050-1060-datenfeld-961945/source/ChargeApp.mc"; @line = 1; ]
+<init> {
+}

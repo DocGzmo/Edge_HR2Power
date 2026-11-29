@@ -22,7 +22,7 @@
     "precision" : 2,
     "fill-color" : null
   }, {
-    "id" : 4,
+    "id" : 5,
     "chart-visible" : true,
     "activity-visible" : false,
     "lap-visible" : false,
@@ -33,7 +33,7 @@
     "precision" : 2,
     "fill-color" : "rgba(0, 255, 0, 1.0)"
   }, {
-    "id" : 5,
+    "id" : 6,
     "chart-visible" : false,
     "activity-visible" : true,
     "lap-visible" : false,
@@ -55,7 +55,7 @@
     "precision" : 1,
     "fill-color" : "rgba(255, 0, 0, 1.0)"
   }, {
-    "id" : 3,
+    "id" : 4,
     "chart-visible" : false,
     "activity-visible" : true,
     "lap-visible" : false,
@@ -66,7 +66,7 @@
     "precision" : 2,
     "fill-color" : null
   }, {
-    "id" : 6,
+    "id" : 7,
     "chart-visible" : true,
     "activity-visible" : false,
     "lap-visible" : false,
@@ -77,7 +77,7 @@
     "precision" : 0,
     "fill-color" : "rgba(255, 165, 0, 1.0)"
   }, {
-    "id" : 7,
+    "id" : 8,
     "chart-visible" : true,
     "activity-visible" : true,
     "lap-visible" : false,
@@ -88,7 +88,7 @@
     "precision" : 2,
     "fill-color" : "rgba(128, 0, 128, 1.0)"
   }, {
-    "id" : 8,
+    "id" : 9,
     "chart-visible" : true,
     "activity-visible" : false,
     "lap-visible" : false,
@@ -99,7 +99,7 @@
     "precision" : 1,
     "fill-color" : "rgba(0, 128, 128, 1.0)"
   }, {
-    "id" : 9,
+    "id" : 10,
     "chart-visible" : false,
     "activity-visible" : false,
     "lap-visible" : false,
@@ -110,7 +110,7 @@
     "precision" : 0,
     "fill-color" : "rgba(136, 136, 136, 1.0)"
   }, {
-    "id" : 10,
+    "id" : 11,
     "chart-visible" : false,
     "activity-visible" : true,
     "lap-visible" : false,
@@ -121,7 +121,7 @@
     "precision" : 2,
     "fill-color" : null
   }, {
-    "id" : 11,
+    "id" : 12,
     "chart-visible" : false,
     "activity-visible" : true,
     "lap-visible" : false,

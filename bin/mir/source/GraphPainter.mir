@@ -13,9 +13,9 @@ class GraphPainter {
     static
     <init> {
     }
-    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc"; @line = 7; @symbol_functiondef = [draw,7,13,17]; @symbol_param<0> = [dc,7,18,20]; @symbol_param<0>_type<0> = [Dc,7,24,26]; @symbol_param<1> = [history,7,28,35]; @symbol_param<1>_type<0> = [Array,7,39,44]; @symbol_param<1>_type<1> = [Float,7,45,50]; @symbol_param<2> = [x,7,53,54]; @symbol_param<2>_type<0> = [Number,7,58,64]; @symbol_param<3> = [y,7,66,67]; @symbol_param<3>_type<0> = [Number,7,71,77]; @symbol_param<4> = [w,7,79,80]; @symbol_param<4>_type<0> = [Number,7,84,90]; @symbol_param<5> = [h,7,92,93]; @symbol_param<5>_type<0> = [Number,7,97,103]; @symbol_param<6> = [isDarkMode,7,105,115]; @symbol_param<6>_type<0> = [Boolean,7,119,126]; ]
-    function draw(dc as Dc, history as Array<Float>, x as Number, y as Number, w as Number, h as Number, isDarkMode as Boolean) as Void {
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_136_84_4_start:
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc"; @line = 7; @symbol_functiondef = [draw,7,13,17]; @symbol_param<0> = [dc,7,18,20]; @symbol_param<0>_type<0> = [Dc,7,24,26]; @symbol_param<1> = [history,7,28,35]; @symbol_param<1>_type<0> = [Array,7,39,44]; @symbol_param<1>_type<1> = [Float,7,45,50]; @symbol_param<2> = [x,7,53,54]; @symbol_param<2>_type<0> = [Number,7,58,64]; @symbol_param<3> = [y,7,66,67]; @symbol_param<3>_type<0> = [Number,7,71,77]; @symbol_param<4> = [w,7,79,80]; @symbol_param<4>_type<0> = [Number,7,84,90]; @symbol_param<5> = [h,7,92,93]; @symbol_param<5>_type<0> = [Number,7,97,103]; @symbol_param<6> = [isDarkMode,7,105,115]; @symbol_param<6>_type<0> = [Boolean,7,119,126]; @symbol_param<7> = [scaleWidth,7,128,138]; @symbol_param<7>_type<0> = [Number,7,142,148]; ]
+    function draw(dc as Dc, history as Array<Float>, x as Number, y as Number, w as Number, h as Number, isDarkMode as Boolean, scaleWidth as Number) as Void {
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_158_83_4_start:
 [ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 8 8 ]
 _Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_8_8_8_42_if_stmt:
         %tmp.1 = lgetv %history;
@@ -34,7 +34,7 @@ _Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainte
         goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_8_8_8_42_if_end;
 _Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_8_8_8_42_if_end:
 [ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 11 8 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_136_84_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_136_84_4_stop" ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_158_83_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_158_83_4_stop" ]
         %fgColor.1 = local;
         symbol [ fgColor %fgColor.1 11 12 19 ];
 _Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_11_22_11_67_begin:
@@ -59,7 +59,7 @@ _Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainte
         lputv %fgColor.1 %tmp.11;
         symbol [ fgColor %fgColor.1 11 12 19 ];
 [ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 12 8 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_136_84_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_136_84_4_stop" ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_158_83_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_158_83_4_stop" ]
         %gridColor.2 = local;
         symbol [ gridColor %gridColor.2 12 12 21 ];
 _Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_12_24_12_71_begin:
@@ -84,7 +84,7 @@ _Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainte
         lputv %gridColor.2 %tmp.17;
         symbol [ gridColor %gridColor.2 12 12 21 ];
 [ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 13 8 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_136_84_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_136_84_4_stop" ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_158_83_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_158_83_4_stop" ]
         %fillColor.3 = local;
         symbol [ fillColor %fillColor.3 13 12 21 ];
 _Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_13_24_13_71_begin:
@@ -109,743 +109,750 @@ _Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainte
         lputv %fillColor.3 %tmp.23;
         symbol [ fillColor %fillColor.3 13 12 21 ];
 [ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 16 8 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_136_84_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_136_84_4_stop" ]
-        %scaleWidth.4 = local;
-        symbol [ scaleWidth %scaleWidth.4 16 12 22 ];
-        %tmp.24 = 30;
-        lputv %scaleWidth.4 %tmp.24;
-        symbol [ scaleWidth %scaleWidth.4 16 12 22 ];
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_158_83_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_158_83_4_stop" ]
+        %graphX.4 = local;
+        symbol [ graphX %graphX.4 16 12 18 ];
+        %tmp.24 = lgetv %x;
+        symbol [ x %tmp.24 16 21 22 ];
+        %tmp.25 = lgetv %scaleWidth;
+        symbol [ scaleWidth %tmp.25 16 25 35 ];
+        %tmp.26 = add %tmp.24 %tmp.25;
+        lputv %graphX.4 %tmp.26;
+        symbol [ graphX %graphX.4 16 12 18 ];
 [ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 17 8 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_136_84_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_136_84_4_stop" ]
-        %graphX.5 = local;
-        symbol [ graphX %graphX.5 17 12 18 ];
-        %tmp.25 = lgetv %x;
-        symbol [ x %tmp.25 17 21 22 ];
-        %tmp.26 = lgetv %scaleWidth.4;
-        symbol [ scaleWidth %tmp.26 17 25 35 ];
-        %tmp.27 = add %tmp.25 %tmp.26;
-        lputv %graphX.5 %tmp.27;
-        symbol [ graphX %graphX.5 17 12 18 ];
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_158_83_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_158_83_4_stop" ]
+        %graphW.5 = local;
+        symbol [ graphW %graphW.5 17 12 18 ];
+        %tmp.27 = lgetv %w;
+        symbol [ w %tmp.27 17 21 22 ];
+        %tmp.28 = lgetv %scaleWidth;
+        symbol [ scaleWidth %tmp.28 17 25 35 ];
+        %tmp.29 = sub %tmp.27 %tmp.28;
+        lputv %graphW.5 %tmp.29;
+        symbol [ graphW %graphW.5 17 12 18 ];
 [ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 18 8 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_136_84_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_136_84_4_stop" ]
-        %graphW.6 = local;
-        symbol [ graphW %graphW.6 18 12 18 ];
-        %tmp.28 = lgetv %w;
-        symbol [ w %tmp.28 18 21 22 ];
-        %tmp.29 = lgetv %scaleWidth.4;
-        symbol [ scaleWidth %tmp.29 18 25 35 ];
-        %tmp.30 = sub %tmp.28 %tmp.29;
-        lputv %graphW.6 %tmp.30;
-        symbol [ graphW %graphW.6 18 12 18 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 19 8 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_136_84_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_136_84_4_stop" ]
-        %graphBottom.7 = local;
-        symbol [ graphBottom %graphBottom.7 19 12 23 ];
-        %tmp.31 = lgetv %y;
-        symbol [ y %tmp.31 19 26 27 ];
-        %tmp.32 = lgetv %h;
-        symbol [ h %tmp.32 19 30 31 ];
-        %tmp.33 = add %tmp.31 %tmp.32;
-        lputv %graphBottom.7 %tmp.33;
-        symbol [ graphBottom %graphBottom.7 19 12 23 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 21 8 ]
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_21_8_21_35_if_stmt:
-        %tmp.34 = lgetv %graphW.6;
-        symbol [ graphW %tmp.34 21 12 18 ];
-        %tmp.35 = 0;
-        %tmp.36 = lte %tmp.34 %tmp.35;
-        bf %tmp.36 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_21_8_21_35_if_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_21_8_21_35_if_true:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_21_25_21_35_start:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 21 27 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_158_83_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_158_83_4_stop" ]
+        %graphBottom.6 = local;
+        symbol [ graphBottom %graphBottom.6 18 12 23 ];
+        %tmp.30 = lgetv %y;
+        symbol [ y %tmp.30 18 26 27 ];
+        %tmp.31 = lgetv %h;
+        symbol [ h %tmp.31 18 30 31 ];
+        %tmp.32 = add %tmp.30 %tmp.31;
+        lputv %graphBottom.6 %tmp.32;
+        symbol [ graphBottom %graphBottom.6 18 12 23 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 20 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_20_8_20_35_if_stmt:
+        %tmp.33 = lgetv %graphW.5;
+        symbol [ graphW %tmp.33 20 12 18 ];
+        %tmp.34 = 0;
+        %tmp.35 = lte %tmp.33 %tmp.34;
+        bf %tmp.35 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_20_8_20_35_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_20_8_20_35_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_20_25_20_35_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 20 27 ]
         ret ?;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_21_25_21_35_stop:
-        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_21_8_21_35_if_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_21_8_21_35_if_end:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_20_25_20_35_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_20_8_20_35_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_20_8_20_35_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 23 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_158_83_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_158_83_4_stop" ]
+        %minVal.7 = local;
+        symbol [ minVal %minVal.7 23 12 18 ];
+        %tmp.36 = lgetv %history;
+        symbol [ history %tmp.36 23 21 28 ];
+        %tmp.37 = 0;
+        %tmp.38 = agetv %tmp.36 %tmp.37;
+        lputv %minVal.7 %tmp.38;
+        symbol [ minVal %minVal.7 23 12 18 ];
 [ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 24 8 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_136_84_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_136_84_4_stop" ]
-        %minVal.8 = local;
-        symbol [ minVal %minVal.8 24 12 18 ];
-        %tmp.37 = lgetv %history;
-        symbol [ history %tmp.37 24 21 28 ];
-        %tmp.38 = 0;
-        %tmp.39 = agetv %tmp.37 %tmp.38;
-        lputv %minVal.8 %tmp.39;
-        symbol [ minVal %minVal.8 24 12 18 ];
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_158_83_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_158_83_4_stop" ]
+        %maxVal.8 = local;
+        symbol [ maxVal %maxVal.8 24 12 18 ];
+        %tmp.39 = lgetv %history;
+        symbol [ history %tmp.39 24 21 28 ];
+        %tmp.40 = 0;
+        %tmp.41 = agetv %tmp.39 %tmp.40;
+        lputv %maxVal.8 %tmp.41;
+        symbol [ maxVal %maxVal.8 24 12 18 ];
 [ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 25 8 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_136_84_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_136_84_4_stop" ]
-        %maxVal.9 = local;
-        symbol [ maxVal %maxVal.9 25 12 18 ];
-        %tmp.40 = lgetv %history;
-        symbol [ history %tmp.40 25 21 28 ];
-        %tmp.41 = 0;
-        %tmp.42 = agetv %tmp.40 %tmp.41;
-        lputv %maxVal.9 %tmp.42;
-        symbol [ maxVal %maxVal.9 25 12 18 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 26 8 ]
-        for @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_26_8_29_8_for_test @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_26_8_29_8_for_incr @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_26_8_29_8_for_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_26_8_29_8_for_init:
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_26_8_29_8_for_begin" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_26_8_29_8_for_end" ]
-        %i.10 = local;
-        symbol [ i %i.10 26 16 17 ];
-        %tmp.43 = 1;
-        lputv %i.10 %tmp.43;
-        symbol [ i %i.10 26 16 17 ];
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_26_8_29_8_for_test:
-        %tmp.44 = lgetv %i.10;
-        symbol [ i %tmp.44 26 21 22 ];
-        %tmp.45 = lgetv %history;
-        symbol [ history %tmp.45 26 23 30 ];
-        symbol [ size %tmp.46 26 31 35 ];
-        %tmp.46 = getv function %tmp.45 :size;
-        %tmp.47 = invoke %tmp.45 %tmp.46();
-        %tmp.48 = lt %tmp.44 %tmp.47;
-        bf %tmp.48 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_26_8_29_8_for_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_26_8_29_8_for_begin:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_26_44_29_8_start:
+        for @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_25_8_28_8_for_test @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_25_8_28_8_for_incr @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_25_8_28_8_for_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_25_8_28_8_for_init:
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_25_8_28_8_for_begin" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_25_8_28_8_for_end" ]
+        %i.9 = local;
+        symbol [ i %i.9 25 16 17 ];
+        %tmp.42 = 1;
+        lputv %i.9 %tmp.42;
+        symbol [ i %i.9 25 16 17 ];
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_25_8_28_8_for_test:
+        %tmp.43 = lgetv %i.9;
+        symbol [ i %tmp.43 25 21 22 ];
+        %tmp.44 = lgetv %history;
+        symbol [ history %tmp.44 25 23 30 ];
+        symbol [ size %tmp.45 25 31 35 ];
+        %tmp.45 = getv function %tmp.44 :size;
+        %tmp.46 = invoke %tmp.44 %tmp.45();
+        %tmp.47 = lt %tmp.43 %tmp.46;
+        bf %tmp.47 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_25_8_28_8_for_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_25_8_28_8_for_begin:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_25_44_28_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 26 12 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_26_12_26_59_if_stmt:
+        %tmp.48 = lgetv %history;
+        symbol [ history %tmp.48 26 15 22 ];
+        %tmp.49 = lgetv %i.9;
+        symbol [ i %tmp.49 26 23 24 ];
+        %tmp.50 = agetv %tmp.48 %tmp.49;
+        %tmp.51 = lgetv %maxVal.8;
+        symbol [ maxVal %tmp.51 26 28 34 ];
+        %tmp.52 = gt %tmp.50 %tmp.51;
+        bf %tmp.52 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_26_12_26_59_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_26_12_26_59_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_26_36_26_59_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 26 38 ]
+        %tmp.53 = lgetv %history;
+        symbol [ history %tmp.53 26 47 54 ];
+        %tmp.54 = lgetv %i.9;
+        symbol [ i %tmp.54 26 55 56 ];
+        %tmp.55 = agetv %tmp.53 %tmp.54;
+        lputv %maxVal.8 %tmp.55;
+        symbol [ maxVal %maxVal.8 26 38 44 ];
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_26_36_26_59_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_26_12_26_59_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_26_12_26_59_if_end:
 [ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 27 12 ]
 _Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_27_12_27_59_if_stmt:
-        %tmp.49 = lgetv %history;
-        symbol [ history %tmp.49 27 15 22 ];
-        %tmp.50 = lgetv %i.10;
-        symbol [ i %tmp.50 27 23 24 ];
-        %tmp.51 = agetv %tmp.49 %tmp.50;
-        %tmp.52 = lgetv %maxVal.9;
-        symbol [ maxVal %tmp.52 27 28 34 ];
-        %tmp.53 = gt %tmp.51 %tmp.52;
-        bf %tmp.53 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_27_12_27_59_if_end;
+        %tmp.56 = lgetv %history;
+        symbol [ history %tmp.56 27 15 22 ];
+        %tmp.57 = lgetv %i.9;
+        symbol [ i %tmp.57 27 23 24 ];
+        %tmp.58 = agetv %tmp.56 %tmp.57;
+        %tmp.59 = lgetv %minVal.7;
+        symbol [ minVal %tmp.59 27 28 34 ];
+        %tmp.60 = lt %tmp.58 %tmp.59;
+        bf %tmp.60 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_27_12_27_59_if_end;
 _Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_27_12_27_59_if_true:
 _Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_27_36_27_59_start:
 [ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 27 38 ]
-        %tmp.54 = lgetv %history;
-        symbol [ history %tmp.54 27 47 54 ];
-        %tmp.55 = lgetv %i.10;
-        symbol [ i %tmp.55 27 55 56 ];
-        %tmp.56 = agetv %tmp.54 %tmp.55;
-        lputv %maxVal.9 %tmp.56;
-        symbol [ maxVal %maxVal.9 27 38 44 ];
+        %tmp.61 = lgetv %history;
+        symbol [ history %tmp.61 27 47 54 ];
+        %tmp.62 = lgetv %i.9;
+        symbol [ i %tmp.62 27 55 56 ];
+        %tmp.63 = agetv %tmp.61 %tmp.62;
+        lputv %minVal.7 %tmp.63;
+        symbol [ minVal %minVal.7 27 38 44 ];
 _Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_27_36_27_59_stop:
         goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_27_12_27_59_if_end;
 _Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_27_12_27_59_if_end:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 28 12 ]
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_28_12_28_59_if_stmt:
-        %tmp.57 = lgetv %history;
-        symbol [ history %tmp.57 28 15 22 ];
-        %tmp.58 = lgetv %i.10;
-        symbol [ i %tmp.58 28 23 24 ];
-        %tmp.59 = agetv %tmp.57 %tmp.58;
-        %tmp.60 = lgetv %minVal.8;
-        symbol [ minVal %tmp.60 28 28 34 ];
-        %tmp.61 = lt %tmp.59 %tmp.60;
-        bf %tmp.61 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_28_12_28_59_if_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_28_12_28_59_if_true:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_28_36_28_59_start:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 28 38 ]
-        %tmp.62 = lgetv %history;
-        symbol [ history %tmp.62 28 47 54 ];
-        %tmp.63 = lgetv %i.10;
-        symbol [ i %tmp.63 28 55 56 ];
-        %tmp.64 = agetv %tmp.62 %tmp.63;
-        lputv %minVal.8 %tmp.64;
-        symbol [ minVal %minVal.8 28 38 44 ];
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_28_36_28_59_stop:
-        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_28_12_28_59_if_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_28_12_28_59_if_end:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_26_44_29_8_stop:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_26_8_29_8_for_incr:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 26 ]
-        %tmp.67 = lgetv %i.10;
-        symbol [ i %tmp.67 26 39 40 ];
-        %tmp.68 = add %tmp.67 1;
-        lputv %i.10 %tmp.68;
-        symbol [ i %i.10 26 39 40 ];
-        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_26_8_29_8_for_test;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_26_8_29_8_for_end:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_25_44_28_8_stop:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_25_8_28_8_for_incr:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 25 ]
+        %tmp.66 = lgetv %i.9;
+        symbol [ i %tmp.66 25 39 40 ];
+        %tmp.67 = add %tmp.66 1;
+        lputv %i.9 %tmp.67;
+        symbol [ i %i.9 25 39 40 ];
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_25_8_28_8_for_test;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_25_8_28_8_for_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 30 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_158_83_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_158_83_4_stop" ]
+        %minRange.10 = local;
+        symbol [ minRange %minRange.10 30 12 20 ];
+        %tmp.68 = 1.5;
+        lputv %minRange.10 %tmp.68;
+        symbol [ minRange %minRange.10 30 12 20 ];
 [ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 31 8 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_136_84_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_136_84_4_stop" ]
-        %minRange.11 = local;
-        symbol [ minRange %minRange.11 31 12 20 ];
-        %tmp.69 = 1.5;
-        lputv %minRange.11 %tmp.69;
-        symbol [ minRange %minRange.11 31 12 20 ];
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_158_83_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_158_83_4_stop" ]
+        %range.11 = local;
+        symbol [ range %range.11 31 12 17 ];
+        %tmp.69 = lgetv %maxVal.8;
+        symbol [ maxVal %tmp.69 31 20 26 ];
+        %tmp.70 = lgetv %minVal.7;
+        symbol [ minVal %tmp.70 31 29 35 ];
+        %tmp.71 = sub %tmp.69 %tmp.70;
+        lputv %range.11 %tmp.71;
+        symbol [ range %range.11 31 12 17 ];
 [ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 32 8 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_136_84_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_136_84_4_stop" ]
-        %range.12 = local;
-        symbol [ range %range.12 32 12 17 ];
-        %tmp.70 = lgetv %maxVal.9;
-        symbol [ maxVal %tmp.70 32 20 26 ];
-        %tmp.71 = lgetv %minVal.8;
-        symbol [ minVal %tmp.71 32 29 35 ];
-        %tmp.72 = sub %tmp.70 %tmp.71;
-        lputv %range.12 %tmp.72;
-        symbol [ range %range.12 32 12 17 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 33 8 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_136_84_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_136_84_4_stop" ]
-        %padding.13 = local;
-        symbol [ padding %padding.13 33 12 19 ];
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_33_22_33_74_begin:
-        %tmp.73 = lgetv %range.12;
-        symbol [ range %tmp.73 33 23 28 ];
-        %tmp.74 = lgetv %minRange.11;
-        symbol [ minRange %tmp.74 33 31 39 ];
-        %tmp.75 = lt %tmp.73 %tmp.74;
-        bf %tmp.75 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_33_22_33_74_else_false;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_33_22_33_74_true:
-        %tmp.76 = lgetv %minRange.11;
-        symbol [ minRange %tmp.76 33 44 52 ];
-        %tmp.77 = 0.1;
-        %tmp.78 = mul %tmp.76 %tmp.77;
-        push %tmp.78;
-        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_33_22_33_74_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_33_22_33_74_else_false:
-        %tmp.79 = lgetv %range.12;
-        symbol [ range %tmp.79 33 63 68 ];
-        %tmp.80 = 0.1;
-        %tmp.81 = mul %tmp.79 %tmp.80;
-        push %tmp.81;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_33_22_33_74_end:
-        %tmp.82 = phi [%tmp.75 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_33_22_33_74_begin] [%tmp.78 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_33_22_33_74_true] [%tmp.81 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_33_22_33_74_else_false] [%tmp.82 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_33_22_33_74_end];
-        lputv %padding.13 %tmp.82;
-        symbol [ padding %padding.13 33 12 19 ];
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_158_83_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_158_83_4_stop" ]
+        %padding.12 = local;
+        symbol [ padding %padding.12 32 12 19 ];
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_32_22_32_74_begin:
+        %tmp.72 = lgetv %range.11;
+        symbol [ range %tmp.72 32 23 28 ];
+        %tmp.73 = lgetv %minRange.10;
+        symbol [ minRange %tmp.73 32 31 39 ];
+        %tmp.74 = lt %tmp.72 %tmp.73;
+        bf %tmp.74 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_32_22_32_74_else_false;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_32_22_32_74_true:
+        %tmp.75 = lgetv %minRange.10;
+        symbol [ minRange %tmp.75 32 44 52 ];
+        %tmp.76 = 0.1;
+        %tmp.77 = mul %tmp.75 %tmp.76;
+        push %tmp.77;
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_32_22_32_74_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_32_22_32_74_else_false:
+        %tmp.78 = lgetv %range.11;
+        symbol [ range %tmp.78 32 63 68 ];
+        %tmp.79 = 0.1;
+        %tmp.80 = mul %tmp.78 %tmp.79;
+        push %tmp.80;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_32_22_32_74_end:
+        %tmp.81 = phi [%tmp.74 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_32_22_32_74_begin] [%tmp.77 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_32_22_32_74_true] [%tmp.80 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_32_22_32_74_else_false] [%tmp.81 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_32_22_32_74_end];
+        lputv %padding.12 %tmp.81;
+        symbol [ padding %padding.12 32 12 19 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 34 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_158_83_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_158_83_4_stop" ]
+        %dMax.13 = local;
+        symbol [ dMax %dMax.13 34 12 16 ];
+        %tmp.82 = lgetv %maxVal.8;
+        symbol [ maxVal %tmp.82 34 19 25 ];
+        %tmp.83 = lgetv %padding.12;
+        symbol [ padding %tmp.83 34 28 35 ];
+        %tmp.84 = add %tmp.82 %tmp.83;
+        lputv %dMax.13 %tmp.84;
+        symbol [ dMax %dMax.13 34 12 16 ];
 [ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 35 8 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_136_84_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_136_84_4_stop" ]
-        %dMax.14 = local;
-        symbol [ dMax %dMax.14 35 12 16 ];
-        %tmp.83 = lgetv %maxVal.9;
-        symbol [ maxVal %tmp.83 35 19 25 ];
-        %tmp.84 = lgetv %padding.13;
-        symbol [ padding %tmp.84 35 28 35 ];
-        %tmp.85 = add %tmp.83 %tmp.84;
-        lputv %dMax.14 %tmp.85;
-        symbol [ dMax %dMax.14 35 12 16 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 36 8 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_136_84_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_136_84_4_stop" ]
-        %dMin.15 = local;
-        symbol [ dMin %dMin.15 36 12 16 ];
-        %tmp.86 = lgetv %minVal.8;
-        symbol [ minVal %tmp.86 36 19 25 ];
-        %tmp.87 = lgetv %padding.13;
-        symbol [ padding %tmp.87 36 28 35 ];
-        %tmp.88 = sub %tmp.86 %tmp.87;
-        lputv %dMin.15 %tmp.88;
-        symbol [ dMin %dMin.15 36 12 16 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 39 8 ]
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_39_8_43_8_if_stmt:
-        %tmp.89 = lgetv %dMax.14;
-        symbol [ dMax %tmp.89 39 13 17 ];
-        %tmp.90 = lgetv %dMin.15;
-        symbol [ dMin %tmp.90 39 20 24 ];
-        %tmp.91 = sub %tmp.89 %tmp.90;
-        %tmp.92 = lgetv %minRange.11;
-        symbol [ minRange %tmp.92 39 28 36 ];
-        %tmp.93 = lt %tmp.91 %tmp.92;
-        bf %tmp.93 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_39_8_43_8_if_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_39_8_43_8_if_true:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_39_38_43_8_start:
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_158_83_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_158_83_4_stop" ]
+        %dMin.14 = local;
+        symbol [ dMin %dMin.14 35 12 16 ];
+        %tmp.85 = lgetv %minVal.7;
+        symbol [ minVal %tmp.85 35 19 25 ];
+        %tmp.86 = lgetv %padding.12;
+        symbol [ padding %tmp.86 35 28 35 ];
+        %tmp.87 = sub %tmp.85 %tmp.86;
+        lputv %dMin.14 %tmp.87;
+        symbol [ dMin %dMin.14 35 12 16 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 38 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_38_8_42_8_if_stmt:
+        %tmp.88 = lgetv %dMax.13;
+        symbol [ dMax %tmp.88 38 13 17 ];
+        %tmp.89 = lgetv %dMin.14;
+        symbol [ dMin %tmp.89 38 20 24 ];
+        %tmp.90 = sub %tmp.88 %tmp.89;
+        %tmp.91 = lgetv %minRange.10;
+        symbol [ minRange %tmp.91 38 28 36 ];
+        %tmp.92 = lt %tmp.90 %tmp.91;
+        bf %tmp.92 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_38_8_42_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_38_8_42_8_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_38_38_42_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 39 12 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_38_38_42_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_38_38_42_8_stop" ]
+        %center.15 = local;
+        symbol [ center %center.15 39 16 22 ];
+        %tmp.93 = lgetv %dMax.13;
+        symbol [ dMax %tmp.93 39 26 30 ];
+        %tmp.94 = lgetv %dMin.14;
+        symbol [ dMin %tmp.94 39 33 37 ];
+        %tmp.95 = add %tmp.93 %tmp.94;
+        %tmp.96 = 2.0;
+        %tmp.97 = div %tmp.95 %tmp.96;
+        lputv %center.15 %tmp.97;
+        symbol [ center %center.15 39 16 22 ];
 [ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 40 12 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_39_38_43_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_39_38_43_8_stop" ]
-        %center.16 = local;
-        symbol [ center %center.16 40 16 22 ];
-        %tmp.94 = lgetv %dMax.14;
-        symbol [ dMax %tmp.94 40 26 30 ];
-        %tmp.95 = lgetv %dMin.15;
-        symbol [ dMin %tmp.95 40 33 37 ];
-        %tmp.96 = add %tmp.94 %tmp.95;
-        %tmp.97 = 2.0;
-        %tmp.98 = div %tmp.96 %tmp.97;
-        lputv %center.16 %tmp.98;
-        symbol [ center %center.16 40 16 22 ];
+        %tmp.98 = lgetv %center.15;
+        symbol [ center %tmp.98 40 19 25 ];
+        %tmp.99 = lgetv %minRange.10;
+        symbol [ minRange %tmp.99 40 29 37 ];
+        %tmp.100 = 2.0;
+        %tmp.101 = div %tmp.99 %tmp.100;
+        %tmp.102 = add %tmp.98 %tmp.101;
+        lputv %dMax.13 %tmp.102;
+        symbol [ dMax %dMax.13 40 12 16 ];
 [ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 41 12 ]
-        %tmp.99 = lgetv %center.16;
-        symbol [ center %tmp.99 41 19 25 ];
-        %tmp.100 = lgetv %minRange.11;
-        symbol [ minRange %tmp.100 41 29 37 ];
-        %tmp.101 = 2.0;
-        %tmp.102 = div %tmp.100 %tmp.101;
-        %tmp.103 = add %tmp.99 %tmp.102;
-        lputv %dMax.14 %tmp.103;
-        symbol [ dMax %dMax.14 41 12 16 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 42 12 ]
-        %tmp.104 = lgetv %center.16;
-        symbol [ center %tmp.104 42 19 25 ];
-        %tmp.105 = lgetv %minRange.11;
-        symbol [ minRange %tmp.105 42 29 37 ];
-        %tmp.106 = 2.0;
-        %tmp.107 = div %tmp.105 %tmp.106;
-        %tmp.108 = sub %tmp.104 %tmp.107;
-        lputv %dMin.15 %tmp.108;
-        symbol [ dMin %dMin.15 42 12 16 ];
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_39_38_43_8_stop:
-        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_39_8_43_8_if_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_39_8_43_8_if_end:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 44 8 ]
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_44_8_44_37_if_stmt:
-        %tmp.109 = lgetv %dMin.15;
-        symbol [ dMin %tmp.109 44 12 16 ];
-        %tmp.110 = 0;
-        %tmp.111 = lt %tmp.109 %tmp.110;
-        bf %tmp.111 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_44_8_44_37_if_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_44_8_44_37_if_true:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_44_22_44_37_start:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 44 24 ]
-        %tmp.112 = 0.0f;
-        lputv %dMin.15 %tmp.112;
-        symbol [ dMin %dMin.15 44 24 28 ];
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_44_22_44_37_stop:
-        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_44_8_44_37_if_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_44_8_44_37_if_end:
+        %tmp.103 = lgetv %center.15;
+        symbol [ center %tmp.103 41 19 25 ];
+        %tmp.104 = lgetv %minRange.10;
+        symbol [ minRange %tmp.104 41 29 37 ];
+        %tmp.105 = 2.0;
+        %tmp.106 = div %tmp.104 %tmp.105;
+        %tmp.107 = sub %tmp.103 %tmp.106;
+        lputv %dMin.14 %tmp.107;
+        symbol [ dMin %dMin.14 41 12 16 ];
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_38_38_42_8_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_38_8_42_8_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_38_8_42_8_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 43 8 ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_43_8_43_37_if_stmt:
+        %tmp.108 = lgetv %dMin.14;
+        symbol [ dMin %tmp.108 43 12 16 ];
+        %tmp.109 = 0;
+        %tmp.110 = lt %tmp.108 %tmp.109;
+        bf %tmp.110 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_43_8_43_37_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_43_8_43_37_if_true:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_43_22_43_37_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 43 24 ]
+        %tmp.111 = 0.0f;
+        lputv %dMin.14 %tmp.111;
+        symbol [ dMin %dMin.14 43 24 28 ];
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_43_22_43_37_stop:
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_43_8_43_37_if_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_43_8_43_37_if_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 45 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_158_83_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_158_83_4_stop" ]
+        %valRange.16 = local;
+        symbol [ valRange %valRange.16 45 12 20 ];
+        %tmp.112 = lgetv %dMax.13;
+        symbol [ dMax %tmp.112 45 23 27 ];
+        %tmp.113 = lgetv %dMin.14;
+        symbol [ dMin %tmp.113 45 30 34 ];
+        %tmp.114 = sub %tmp.112 %tmp.113;
+        lputv %valRange.16 %tmp.114;
+        symbol [ valRange %valRange.16 45 12 20 ];
 [ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 46 8 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_136_84_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_136_84_4_stop" ]
-        %valRange.17 = local;
-        symbol [ valRange %valRange.17 46 12 20 ];
-        %tmp.113 = lgetv %dMax.14;
-        symbol [ dMax %tmp.113 46 23 27 ];
-        %tmp.114 = lgetv %dMin.15;
-        symbol [ dMin %tmp.114 46 30 34 ];
-        %tmp.115 = sub %tmp.113 %tmp.114;
-        lputv %valRange.17 %tmp.115;
-        symbol [ valRange %valRange.17 46 12 20 ];
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_158_83_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_158_83_4_stop" ]
+        %stepX.17 = local;
+        symbol [ stepX %stepX.17 46 12 17 ];
+        %tmp.115 = lgetv %graphW.5;
+        symbol [ graphW %tmp.115 46 20 26 ];
+        symbol [ toFloat %tmp.116 46 27 34 ];
+        %tmp.116 = getv function %tmp.115 :toFloat;
+        %tmp.117 = invoke %tmp.115 %tmp.116();
+        %tmp.118 = lgetv %history;
+        symbol [ history %tmp.118 46 40 47 ];
+        symbol [ size %tmp.119 46 48 52 ];
+        %tmp.119 = getv function %tmp.118 :size;
+        %tmp.120 = invoke %tmp.118 %tmp.119();
+        %tmp.121 = 1;
+        %tmp.122 = sub %tmp.120 %tmp.121;
+        %tmp.123 = div %tmp.117 %tmp.122;
+        lputv %stepX.17 %tmp.123;
+        symbol [ stepX %stepX.17 46 12 17 ];
 [ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 47 8 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_136_84_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_136_84_4_stop" ]
-        %stepX.18 = local;
-        symbol [ stepX %stepX.18 47 12 17 ];
-        %tmp.116 = lgetv %graphW.6;
-        symbol [ graphW %tmp.116 47 20 26 ];
-        symbol [ toFloat %tmp.117 47 27 34 ];
-        %tmp.117 = getv function %tmp.116 :toFloat;
-        %tmp.118 = invoke %tmp.116 %tmp.117();
-        %tmp.119 = lgetv %history;
-        symbol [ history %tmp.119 47 40 47 ];
-        symbol [ size %tmp.120 47 48 52 ];
-        %tmp.120 = getv function %tmp.119 :size;
-        %tmp.121 = invoke %tmp.119 %tmp.120();
-        %tmp.122 = 1;
-        %tmp.123 = sub %tmp.121 %tmp.122;
-        %tmp.124 = div %tmp.118 %tmp.123;
-        lputv %stepX.18 %tmp.124;
-        symbol [ stepX %stepX.18 47 12 17 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 48 8 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_136_84_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_136_84_4_stop" ]
-        %barWidth.19 = local;
-        symbol [ barWidth %barWidth.19 48 12 20 ];
-        symbol [ Math %tmp.125 48 23 27 ];
-        %tmp.125 = getm $.Toybox.Math;
-        symbol [ ceil %tmp.126 48 28 32 ];
-        %tmp.126 = getv function %tmp.125 :ceil;
-        %tmp.127 = lgetv %stepX.18;
-        symbol [ stepX %tmp.127 48 33 38 ];
-        %tmp.128 = invoke %tmp.125 %tmp.126(%tmp.127);
-        symbol [ toNumber %tmp.129 48 40 48 ];
-        %tmp.129 = getv function %tmp.128 :toNumber;
-        %tmp.130 = invoke %tmp.128 %tmp.129();
-        %tmp.131 = 1;
-        %tmp.132 = add %tmp.130 %tmp.131;
-        lputv %barWidth.19 %tmp.132;
-        symbol [ barWidth %barWidth.19 48 12 20 ];
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_158_83_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_158_83_4_stop" ]
+        %barWidth.18 = local;
+        symbol [ barWidth %barWidth.18 47 12 20 ];
+        symbol [ Math %tmp.124 47 23 27 ];
+        %tmp.124 = getm $.Toybox.Math;
+        symbol [ ceil %tmp.125 47 28 32 ];
+        %tmp.125 = getv function %tmp.124 :ceil;
+        %tmp.126 = lgetv %stepX.17;
+        symbol [ stepX %tmp.126 47 33 38 ];
+        %tmp.127 = invoke %tmp.124 %tmp.125(%tmp.126);
+        symbol [ toNumber %tmp.128 47 40 48 ];
+        %tmp.128 = getv function %tmp.127 :toNumber;
+        %tmp.129 = invoke %tmp.127 %tmp.128();
+        %tmp.130 = 1;
+        %tmp.131 = add %tmp.129 %tmp.130;
+        lputv %barWidth.18 %tmp.131;
+        symbol [ barWidth %barWidth.18 47 12 20 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 50 8 ]
+        %tmp.132 = lgetv %dc;
+        symbol [ dc %tmp.132 50 8 10 ];
+        symbol [ setColor %tmp.133 50 11 19 ];
+        %tmp.133 = getv function %tmp.132 :setColor;
+        %tmp.134 = lgetv %fillColor.3;
+        symbol [ fillColor %tmp.134 50 20 29 ];
+        symbol [ Graphics %tmp.135 50 31 39 ];
+        %tmp.135 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.136 50 40 57 ];
+        %tmp.136 = getv %tmp.135 :COLOR_TRANSPARENT;
+        invoke %tmp.132 %tmp.133(%tmp.134, %tmp.136);
 [ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 51 8 ]
-        %tmp.133 = lgetv %dc;
-        symbol [ dc %tmp.133 51 8 10 ];
-        symbol [ setColor %tmp.134 51 11 19 ];
-        %tmp.134 = getv function %tmp.133 :setColor;
-        %tmp.135 = lgetv %fillColor.3;
-        symbol [ fillColor %tmp.135 51 20 29 ];
-        symbol [ Graphics %tmp.136 51 31 39 ];
-        %tmp.136 = getm $.Toybox.Graphics;
-        symbol [ COLOR_TRANSPARENT %tmp.137 51 40 57 ];
-        %tmp.137 = getv %tmp.136 :COLOR_TRANSPARENT;
-        invoke %tmp.133 %tmp.134(%tmp.135, %tmp.137);
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 52 8 ]
-        for @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_52_8_56_8_for_test @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_52_8_56_8_for_incr @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_52_8_56_8_for_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_52_8_56_8_for_init:
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_52_8_56_8_for_begin" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_52_8_56_8_for_end" ]
-        %i.20 = local;
-        symbol [ i %i.20 52 16 17 ];
-        %tmp.138 = 0;
-        lputv %i.20 %tmp.138;
-        symbol [ i %i.20 52 16 17 ];
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_52_8_56_8_for_test:
-        %tmp.139 = lgetv %i.20;
-        symbol [ i %tmp.139 52 21 22 ];
-        %tmp.140 = lgetv %history;
-        symbol [ history %tmp.140 52 23 30 ];
-        symbol [ size %tmp.141 52 31 35 ];
-        %tmp.141 = getv function %tmp.140 :size;
-        %tmp.142 = invoke %tmp.140 %tmp.141();
-        %tmp.143 = lt %tmp.139 %tmp.142;
-        bf %tmp.143 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_52_8_56_8_for_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_52_8_56_8_for_begin:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_52_44_56_8_start:
+        for @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_51_8_55_8_for_test @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_51_8_55_8_for_incr @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_51_8_55_8_for_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_51_8_55_8_for_init:
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_51_8_55_8_for_begin" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_51_8_55_8_for_end" ]
+        %i.19 = local;
+        symbol [ i %i.19 51 16 17 ];
+        %tmp.137 = 0;
+        lputv %i.19 %tmp.137;
+        symbol [ i %i.19 51 16 17 ];
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_51_8_55_8_for_test:
+        %tmp.138 = lgetv %i.19;
+        symbol [ i %tmp.138 51 21 22 ];
+        %tmp.139 = lgetv %history;
+        symbol [ history %tmp.139 51 23 30 ];
+        symbol [ size %tmp.140 51 31 35 ];
+        %tmp.140 = getv function %tmp.139 :size;
+        %tmp.141 = invoke %tmp.139 %tmp.140();
+        %tmp.142 = lt %tmp.138 %tmp.141;
+        bf %tmp.142 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_51_8_55_8_for_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_51_8_55_8_for_begin:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_51_44_55_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 52 12 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_51_44_55_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_51_44_55_8_stop" ]
+        %px.20 = local;
+        symbol [ px %px.20 52 16 18 ];
+        %tmp.143 = lgetv %graphX.4;
+        symbol [ graphX %tmp.143 52 21 27 ];
+        %tmp.144 = lgetv %i.19;
+        symbol [ i %tmp.144 52 31 32 ];
+        %tmp.145 = lgetv %stepX.17;
+        symbol [ stepX %tmp.145 52 35 40 ];
+        %tmp.146 = mul %tmp.144 %tmp.145;
+        symbol [ toNumber %tmp.147 52 42 50 ];
+        %tmp.147 = getv function %tmp.146 :toNumber;
+        %tmp.148 = invoke %tmp.146 %tmp.147();
+        %tmp.149 = add %tmp.143 %tmp.148;
+        lputv %px.20 %tmp.149;
+        symbol [ px %px.20 52 16 18 ];
 [ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 53 12 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_52_44_56_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_52_44_56_8_stop" ]
-        %px.21 = local;
-        symbol [ px %px.21 53 16 18 ];
-        %tmp.144 = lgetv %graphX.5;
-        symbol [ graphX %tmp.144 53 21 27 ];
-        %tmp.145 = lgetv %i.20;
-        symbol [ i %tmp.145 53 31 32 ];
-        %tmp.146 = lgetv %stepX.18;
-        symbol [ stepX %tmp.146 53 35 40 ];
-        %tmp.147 = mul %tmp.145 %tmp.146;
-        symbol [ toNumber %tmp.148 53 42 50 ];
-        %tmp.148 = getv function %tmp.147 :toNumber;
-        %tmp.149 = invoke %tmp.147 %tmp.148();
-        %tmp.150 = add %tmp.144 %tmp.149;
-        lputv %px.21 %tmp.150;
-        symbol [ px %px.21 53 16 18 ];
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_51_44_55_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_51_44_55_8_stop" ]
+        %py.21 = local;
+        symbol [ py %py.21 53 16 18 ];
+        %tmp.150 = lgetv %graphBottom.6;
+        symbol [ graphBottom %tmp.150 53 21 32 ];
+        %tmp.151 = lgetv %history;
+        symbol [ history %tmp.151 53 37 44 ];
+        %tmp.152 = lgetv %i.19;
+        symbol [ i %tmp.152 53 45 46 ];
+        %tmp.153 = agetv %tmp.151 %tmp.152;
+        %tmp.154 = lgetv %dMin.14;
+        symbol [ dMin %tmp.154 53 50 54 ];
+        %tmp.155 = sub %tmp.153 %tmp.154;
+        %tmp.156 = lgetv %valRange.16;
+        symbol [ valRange %tmp.156 53 58 66 ];
+        %tmp.157 = div %tmp.155 %tmp.156;
+        %tmp.158 = lgetv %h;
+        symbol [ h %tmp.158 53 69 70 ];
+        %tmp.159 = mul %tmp.157 %tmp.158;
+        %tmp.160 = sub %tmp.150 %tmp.159;
+        lputv %py.21 %tmp.160;
+        symbol [ py %py.21 53 16 18 ];
 [ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 54 12 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_52_44_56_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_52_44_56_8_stop" ]
-        %py.22 = local;
-        symbol [ py %py.22 54 16 18 ];
-        %tmp.151 = lgetv %graphBottom.7;
-        symbol [ graphBottom %tmp.151 54 21 32 ];
-        %tmp.152 = lgetv %history;
-        symbol [ history %tmp.152 54 37 44 ];
-        %tmp.153 = lgetv %i.20;
-        symbol [ i %tmp.153 54 45 46 ];
-        %tmp.154 = agetv %tmp.152 %tmp.153;
-        %tmp.155 = lgetv %dMin.15;
-        symbol [ dMin %tmp.155 54 50 54 ];
-        %tmp.156 = sub %tmp.154 %tmp.155;
-        %tmp.157 = lgetv %valRange.17;
-        symbol [ valRange %tmp.157 54 58 66 ];
-        %tmp.158 = div %tmp.156 %tmp.157;
-        %tmp.159 = lgetv %h;
-        symbol [ h %tmp.159 54 69 70 ];
-        %tmp.160 = mul %tmp.158 %tmp.159;
-        %tmp.161 = sub %tmp.151 %tmp.160;
-        lputv %py.22 %tmp.161;
-        symbol [ py %py.22 54 16 18 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 55 12 ]
-        %tmp.162 = lgetv %dc;
-        symbol [ dc %tmp.162 55 12 14 ];
-        symbol [ fillRectangle %tmp.163 55 15 28 ];
-        %tmp.163 = getv function %tmp.162 :fillRectangle;
-        %tmp.164 = lgetv %px.21;
-        symbol [ px %tmp.164 55 29 31 ];
-        %tmp.165 = lgetv %py.22;
-        symbol [ py %tmp.165 55 33 35 ];
-        %tmp.166 = lgetv %barWidth.19;
-        symbol [ barWidth %tmp.166 55 37 45 ];
-        %tmp.167 = lgetv %graphBottom.7;
-        symbol [ graphBottom %tmp.167 55 48 59 ];
-        %tmp.168 = lgetv %py.22;
-        symbol [ py %tmp.168 55 62 64 ];
-        %tmp.169 = sub %tmp.167 %tmp.168;
-        symbol [ toNumber %tmp.170 55 66 74 ];
-        %tmp.170 = getv function %tmp.169 :toNumber;
-        %tmp.171 = invoke %tmp.169 %tmp.170();
-        invoke %tmp.162 %tmp.163(%tmp.164, %tmp.165, %tmp.166, %tmp.171);
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_52_44_56_8_stop:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_52_8_56_8_for_incr:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 52 ]
-        %tmp.174 = lgetv %i.20;
-        symbol [ i %tmp.174 52 39 40 ];
-        %tmp.175 = add %tmp.174 1;
-        lputv %i.20 %tmp.175;
-        symbol [ i %i.20 52 39 40 ];
-        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_52_8_56_8_for_test;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_52_8_56_8_for_end:
+        %tmp.161 = lgetv %dc;
+        symbol [ dc %tmp.161 54 12 14 ];
+        symbol [ fillRectangle %tmp.162 54 15 28 ];
+        %tmp.162 = getv function %tmp.161 :fillRectangle;
+        %tmp.163 = lgetv %px.20;
+        symbol [ px %tmp.163 54 29 31 ];
+        %tmp.164 = lgetv %py.21;
+        symbol [ py %tmp.164 54 33 35 ];
+        %tmp.165 = lgetv %barWidth.18;
+        symbol [ barWidth %tmp.165 54 37 45 ];
+        %tmp.166 = lgetv %graphBottom.6;
+        symbol [ graphBottom %tmp.166 54 48 59 ];
+        %tmp.167 = lgetv %py.21;
+        symbol [ py %tmp.167 54 62 64 ];
+        %tmp.168 = sub %tmp.166 %tmp.167;
+        symbol [ toNumber %tmp.169 54 66 74 ];
+        %tmp.169 = getv function %tmp.168 :toNumber;
+        %tmp.170 = invoke %tmp.168 %tmp.169();
+        invoke %tmp.161 %tmp.162(%tmp.163, %tmp.164, %tmp.165, %tmp.170);
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_51_44_55_8_stop:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_51_8_55_8_for_incr:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 51 ]
+        %tmp.173 = lgetv %i.19;
+        symbol [ i %tmp.173 51 39 40 ];
+        %tmp.174 = add %tmp.173 1;
+        lputv %i.19 %tmp.174;
+        symbol [ i %i.19 51 39 40 ];
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_51_8_55_8_for_test;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_51_8_55_8_for_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 58 8 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_158_83_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_158_83_4_stop" ]
+        %numLines.22 = local;
+        symbol [ numLines %numLines.22 58 12 20 ];
+        %tmp.175 = 3;
+        lputv %numLines.22 %tmp.175;
+        symbol [ numLines %numLines.22 58 12 20 ];
 [ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 59 8 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_136_84_4_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_136_84_4_stop" ]
-        %numLines.23 = local;
-        symbol [ numLines %numLines.23 59 12 20 ];
-        %tmp.176 = 3;
-        lputv %numLines.23 %tmp.176;
-        symbol [ numLines %numLines.23 59 12 20 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 60 8 ]
-        for @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_60_8_71_8_for_test @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_60_8_71_8_for_incr @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_60_8_71_8_for_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_60_8_71_8_for_init:
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_60_8_71_8_for_begin" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_60_8_71_8_for_end" ]
-        %i.24 = local;
-        symbol [ i %i.24 60 16 17 ];
-        %tmp.177 = 0;
-        lputv %i.24 %tmp.177;
-        symbol [ i %i.24 60 16 17 ];
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_60_8_71_8_for_test:
-        %tmp.178 = lgetv %i.24;
-        symbol [ i %tmp.178 60 21 22 ];
-        %tmp.179 = lgetv %numLines.23;
-        symbol [ numLines %tmp.179 60 23 31 ];
-        %tmp.180 = lt %tmp.178 %tmp.179;
-        bf %tmp.180 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_60_8_71_8_for_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_60_8_71_8_for_begin:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_60_38_71_8_start:
+        for @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_59_8_70_8_for_test @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_59_8_70_8_for_incr @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_59_8_70_8_for_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_59_8_70_8_for_init:
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_59_8_70_8_for_begin" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_59_8_70_8_for_end" ]
+        %i.23 = local;
+        symbol [ i %i.23 59 16 17 ];
+        %tmp.176 = 0;
+        lputv %i.23 %tmp.176;
+        symbol [ i %i.23 59 16 17 ];
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_59_8_70_8_for_test:
+        %tmp.177 = lgetv %i.23;
+        symbol [ i %tmp.177 59 21 22 ];
+        %tmp.178 = lgetv %numLines.22;
+        symbol [ numLines %tmp.178 59 23 31 ];
+        %tmp.179 = lt %tmp.177 %tmp.178;
+        bf %tmp.179 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_59_8_70_8_for_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_59_8_70_8_for_begin:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_59_38_70_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 60 12 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_59_38_70_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_59_38_70_8_stop" ]
+        %ly.24 = local;
+        symbol [ ly %ly.24 60 16 18 ];
+        %tmp.180 = lgetv %graphBottom.6;
+        symbol [ graphBottom %tmp.180 60 22 33 ];
+        %tmp.181 = lgetv %i.23;
+        symbol [ i %tmp.181 60 37 38 ];
+        symbol [ toFloat %tmp.182 60 39 46 ];
+        %tmp.182 = getv function %tmp.181 :toFloat;
+        %tmp.183 = invoke %tmp.181 %tmp.182();
+        %tmp.184 = lgetv %numLines.22;
+        symbol [ numLines %tmp.184 60 50 58 ];
+        %tmp.185 = 1;
+        %tmp.186 = sub %tmp.184 %tmp.185;
+        %tmp.187 = div %tmp.183 %tmp.186;
+        %tmp.188 = lgetv %h;
+        symbol [ h %tmp.188 60 62 63 ];
+        %tmp.189 = mul %tmp.187 %tmp.188;
+        %tmp.190 = sub %tmp.180 %tmp.189;
+        symbol [ toNumber %tmp.191 60 66 74 ];
+        %tmp.191 = getv function %tmp.190 :toNumber;
+        %tmp.192 = invoke %tmp.190 %tmp.191();
+        lputv %ly.24 %tmp.192;
+        symbol [ ly %ly.24 60 16 18 ];
 [ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 61 12 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_60_38_71_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_60_38_71_8_stop" ]
-        %ly.25 = local;
-        symbol [ ly %ly.25 61 16 18 ];
-        %tmp.181 = lgetv %graphBottom.7;
-        symbol [ graphBottom %tmp.181 61 22 33 ];
-        %tmp.182 = lgetv %i.24;
-        symbol [ i %tmp.182 61 37 38 ];
-        symbol [ toFloat %tmp.183 61 39 46 ];
-        %tmp.183 = getv function %tmp.182 :toFloat;
-        %tmp.184 = invoke %tmp.182 %tmp.183();
-        %tmp.185 = lgetv %numLines.23;
-        symbol [ numLines %tmp.185 61 50 58 ];
-        %tmp.186 = 1;
-        %tmp.187 = sub %tmp.185 %tmp.186;
-        %tmp.188 = div %tmp.184 %tmp.187;
-        %tmp.189 = lgetv %h;
-        symbol [ h %tmp.189 61 62 63 ];
-        %tmp.190 = mul %tmp.188 %tmp.189;
-        %tmp.191 = sub %tmp.181 %tmp.190;
-        symbol [ toNumber %tmp.192 61 66 74 ];
-        %tmp.192 = getv function %tmp.191 :toNumber;
-        %tmp.193 = invoke %tmp.191 %tmp.192();
-        lputv %ly.25 %tmp.193;
-        symbol [ ly %ly.25 61 16 18 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 62 12 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_60_38_71_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_60_38_71_8_stop" ]
-        %lVal.26 = local;
-        symbol [ lVal %lVal.26 62 16 20 ];
-        %tmp.194 = lgetv %dMin.15;
-        symbol [ dMin %tmp.194 62 23 27 ];
-        %tmp.195 = lgetv %valRange.17;
-        symbol [ valRange %tmp.195 62 31 39 ];
-        %tmp.196 = lgetv %i.24;
-        symbol [ i %tmp.196 62 42 43 ];
-        %tmp.197 = mul %tmp.195 %tmp.196;
-        %tmp.198 = lgetv %numLines.23;
-        symbol [ numLines %tmp.198 62 47 55 ];
-        %tmp.199 = 1;
-        %tmp.200 = sub %tmp.198 %tmp.199;
-        %tmp.201 = div %tmp.197 %tmp.200;
-        %tmp.202 = add %tmp.194 %tmp.201;
-        lputv %lVal.26 %tmp.202;
-        symbol [ lVal %lVal.26 62 16 20 ];
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_59_38_70_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_59_38_70_8_stop" ]
+        %lVal.25 = local;
+        symbol [ lVal %lVal.25 61 16 20 ];
+        %tmp.193 = lgetv %dMin.14;
+        symbol [ dMin %tmp.193 61 23 27 ];
+        %tmp.194 = lgetv %valRange.16;
+        symbol [ valRange %tmp.194 61 31 39 ];
+        %tmp.195 = lgetv %i.23;
+        symbol [ i %tmp.195 61 42 43 ];
+        %tmp.196 = mul %tmp.194 %tmp.195;
+        %tmp.197 = lgetv %numLines.22;
+        symbol [ numLines %tmp.197 61 47 55 ];
+        %tmp.198 = 1;
+        %tmp.199 = sub %tmp.197 %tmp.198;
+        %tmp.200 = div %tmp.196 %tmp.199;
+        %tmp.201 = add %tmp.193 %tmp.200;
+        lputv %lVal.25 %tmp.201;
+        symbol [ lVal %lVal.25 61 16 20 ];
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 64 12 ]
+        %tmp.202 = lgetv %dc;
+        symbol [ dc %tmp.202 64 12 14 ];
+        symbol [ setColor %tmp.203 64 15 23 ];
+        %tmp.203 = getv function %tmp.202 :setColor;
+        %tmp.204 = lgetv %gridColor.2;
+        symbol [ gridColor %tmp.204 64 24 33 ];
+        symbol [ Graphics %tmp.205 64 35 43 ];
+        %tmp.205 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.206 64 44 61 ];
+        %tmp.206 = getv %tmp.205 :COLOR_TRANSPARENT;
+        invoke %tmp.202 %tmp.203(%tmp.204, %tmp.206);
 [ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 65 12 ]
-        %tmp.203 = lgetv %dc;
-        symbol [ dc %tmp.203 65 12 14 ];
-        symbol [ setColor %tmp.204 65 15 23 ];
-        %tmp.204 = getv function %tmp.203 :setColor;
-        %tmp.205 = lgetv %gridColor.2;
-        symbol [ gridColor %tmp.205 65 24 33 ];
-        symbol [ Graphics %tmp.206 65 35 43 ];
-        %tmp.206 = getm $.Toybox.Graphics;
-        symbol [ COLOR_TRANSPARENT %tmp.207 65 44 61 ];
-        %tmp.207 = getv %tmp.206 :COLOR_TRANSPARENT;
-        invoke %tmp.203 %tmp.204(%tmp.205, %tmp.207);
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 66 12 ]
-        %tmp.208 = lgetv %dc;
-        symbol [ dc %tmp.208 66 12 14 ];
-        symbol [ drawLine %tmp.209 66 15 23 ];
-        %tmp.209 = getv function %tmp.208 :drawLine;
-        %tmp.210 = lgetv %graphX.5;
-        symbol [ graphX %tmp.210 66 24 30 ];
-        %tmp.211 = lgetv %ly.25;
-        symbol [ ly %tmp.211 66 32 34 ];
-        %tmp.212 = lgetv %x;
-        symbol [ x %tmp.212 66 36 37 ];
-        %tmp.213 = lgetv %w;
-        symbol [ w %tmp.213 66 38 39 ];
-        %tmp.214 = add %tmp.212 %tmp.213;
-        %tmp.215 = lgetv %ly.25;
-        symbol [ ly %tmp.215 66 41 43 ];
-        invoke %tmp.208 %tmp.209(%tmp.210, %tmp.211, %tmp.214, %tmp.215);
+        %tmp.207 = lgetv %dc;
+        symbol [ dc %tmp.207 65 12 14 ];
+        symbol [ drawLine %tmp.208 65 15 23 ];
+        %tmp.208 = getv function %tmp.207 :drawLine;
+        %tmp.209 = lgetv %graphX.4;
+        symbol [ graphX %tmp.209 65 24 30 ];
+        %tmp.210 = lgetv %ly.24;
+        symbol [ ly %tmp.210 65 32 34 ];
+        %tmp.211 = lgetv %x;
+        symbol [ x %tmp.211 65 36 37 ];
+        %tmp.212 = lgetv %w;
+        symbol [ w %tmp.212 65 38 39 ];
+        %tmp.213 = add %tmp.211 %tmp.212;
+        %tmp.214 = lgetv %ly.24;
+        symbol [ ly %tmp.214 65 41 43 ];
+        invoke %tmp.207 %tmp.208(%tmp.209, %tmp.210, %tmp.213, %tmp.214);
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 68 12 ]
+        %tmp.215 = lgetv %dc;
+        symbol [ dc %tmp.215 68 12 14 ];
+        symbol [ setColor %tmp.216 68 15 23 ];
+        %tmp.216 = getv function %tmp.215 :setColor;
+        %tmp.217 = lgetv %fgColor.1;
+        symbol [ fgColor %tmp.217 68 24 31 ];
+        symbol [ Graphics %tmp.218 68 33 41 ];
+        %tmp.218 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.219 68 42 59 ];
+        %tmp.219 = getv %tmp.218 :COLOR_TRANSPARENT;
+        invoke %tmp.215 %tmp.216(%tmp.217, %tmp.219);
 [ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 69 12 ]
-        %tmp.216 = lgetv %dc;
-        symbol [ dc %tmp.216 69 12 14 ];
-        symbol [ setColor %tmp.217 69 15 23 ];
-        %tmp.217 = getv function %tmp.216 :setColor;
-        %tmp.218 = lgetv %fgColor.1;
-        symbol [ fgColor %tmp.218 69 24 31 ];
-        symbol [ Graphics %tmp.219 69 33 41 ];
-        %tmp.219 = getm $.Toybox.Graphics;
-        symbol [ COLOR_TRANSPARENT %tmp.220 69 42 59 ];
-        %tmp.220 = getv %tmp.219 :COLOR_TRANSPARENT;
-        invoke %tmp.216 %tmp.217(%tmp.218, %tmp.220);
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 70 12 ]
-        %tmp.221 = lgetv %dc;
-        symbol [ dc %tmp.221 70 12 14 ];
-        symbol [ drawText %tmp.222 70 15 23 ];
-        %tmp.222 = getv function %tmp.221 :drawText;
-        %tmp.223 = lgetv %graphX.5;
-        symbol [ graphX %tmp.223 70 24 30 ];
-        %tmp.224 = 4;
-        %tmp.225 = sub %tmp.223 %tmp.224;
-        %tmp.226 = lgetv %ly.25;
-        symbol [ ly %tmp.226 70 36 38 ];
-        symbol [ Graphics %tmp.227 70 40 48 ];
-        %tmp.227 = getm $.Toybox.Graphics;
-        symbol [ FONT_XTINY %tmp.228 70 49 59 ];
-        %tmp.228 = getv %tmp.227 :FONT_XTINY;
-        %tmp.229 = lgetv %lVal.26;
-        symbol [ lVal %tmp.229 70 61 65 ];
-        symbol [ format %tmp.230 70 66 72 ];
-        %tmp.230 = getv function %tmp.229 :format;
-        %tmp.231 = "%.2f";
-        %tmp.232 = invoke %tmp.229 %tmp.230(%tmp.231);
-        symbol [ Graphics %tmp.233 70 82 90 ];
-        %tmp.233 = getm $.Toybox.Graphics;
-        symbol [ TEXT_JUSTIFY_RIGHT %tmp.234 70 91 109 ];
-        %tmp.234 = getv %tmp.233 :TEXT_JUSTIFY_RIGHT;
-        symbol [ Graphics %tmp.235 70 112 120 ];
-        %tmp.235 = getm $.Toybox.Graphics;
-        symbol [ TEXT_JUSTIFY_VCENTER %tmp.236 70 121 141 ];
-        %tmp.236 = getv %tmp.235 :TEXT_JUSTIFY_VCENTER;
-        %tmp.237 = bitor %tmp.234 %tmp.236;
-        invoke %tmp.221 %tmp.222(%tmp.225, %tmp.226, %tmp.228, %tmp.232, %tmp.237);
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_60_38_71_8_stop:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_60_8_71_8_for_incr:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 60 ]
-        %tmp.240 = lgetv %i.24;
-        symbol [ i %tmp.240 60 33 34 ];
-        %tmp.241 = add %tmp.240 1;
-        lputv %i.24 %tmp.241;
-        symbol [ i %i.24 60 33 34 ];
-        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_60_8_71_8_for_test;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_60_8_71_8_for_end:
+        %tmp.220 = lgetv %dc;
+        symbol [ dc %tmp.220 69 12 14 ];
+        symbol [ drawText %tmp.221 69 15 23 ];
+        %tmp.221 = getv function %tmp.220 :drawText;
+        %tmp.222 = lgetv %graphX.4;
+        symbol [ graphX %tmp.222 69 24 30 ];
+        %tmp.223 = 4;
+        %tmp.224 = sub %tmp.222 %tmp.223;
+        %tmp.225 = lgetv %ly.24;
+        symbol [ ly %tmp.225 69 36 38 ];
+        symbol [ Graphics %tmp.226 69 40 48 ];
+        %tmp.226 = getm $.Toybox.Graphics;
+        symbol [ FONT_XTINY %tmp.227 69 49 59 ];
+        %tmp.227 = getv %tmp.226 :FONT_XTINY;
+        %tmp.228 = lgetv %lVal.25;
+        symbol [ lVal %tmp.228 69 61 65 ];
+        symbol [ format %tmp.229 69 66 72 ];
+        %tmp.229 = getv function %tmp.228 :format;
+        %tmp.230 = "%.2f";
+        %tmp.231 = invoke %tmp.228 %tmp.229(%tmp.230);
+        symbol [ Graphics %tmp.232 69 82 90 ];
+        %tmp.232 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_RIGHT %tmp.233 69 91 109 ];
+        %tmp.233 = getv %tmp.232 :TEXT_JUSTIFY_RIGHT;
+        symbol [ Graphics %tmp.234 69 112 120 ];
+        %tmp.234 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_VCENTER %tmp.235 69 121 141 ];
+        %tmp.235 = getv %tmp.234 :TEXT_JUSTIFY_VCENTER;
+        %tmp.236 = bitor %tmp.233 %tmp.235;
+        invoke %tmp.220 %tmp.221(%tmp.224, %tmp.225, %tmp.227, %tmp.231, %tmp.236);
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_59_38_70_8_stop:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_59_8_70_8_for_incr:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 59 ]
+        %tmp.239 = lgetv %i.23;
+        symbol [ i %tmp.239 59 33 34 ];
+        %tmp.240 = add %tmp.239 1;
+        lputv %i.23 %tmp.240;
+        symbol [ i %i.23 59 33 34 ];
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_59_8_70_8_for_test;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_59_8_70_8_for_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 73 8 ]
+        %tmp.241 = lgetv %dc;
+        symbol [ dc %tmp.241 73 8 10 ];
+        symbol [ setColor %tmp.242 73 11 19 ];
+        %tmp.242 = getv function %tmp.241 :setColor;
+        %tmp.243 = lgetv %fgColor.1;
+        symbol [ fgColor %tmp.243 73 20 27 ];
+        symbol [ Graphics %tmp.244 73 29 37 ];
+        %tmp.244 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.245 73 38 55 ];
+        %tmp.245 = getv %tmp.244 :COLOR_TRANSPARENT;
+        invoke %tmp.241 %tmp.242(%tmp.243, %tmp.245);
 [ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 74 8 ]
-        %tmp.242 = lgetv %dc;
-        symbol [ dc %tmp.242 74 8 10 ];
-        symbol [ setColor %tmp.243 74 11 19 ];
-        %tmp.243 = getv function %tmp.242 :setColor;
-        %tmp.244 = lgetv %fgColor.1;
-        symbol [ fgColor %tmp.244 74 20 27 ];
-        symbol [ Graphics %tmp.245 74 29 37 ];
-        %tmp.245 = getm $.Toybox.Graphics;
-        symbol [ COLOR_TRANSPARENT %tmp.246 74 38 55 ];
-        %tmp.246 = getv %tmp.245 :COLOR_TRANSPARENT;
-        invoke %tmp.242 %tmp.243(%tmp.244, %tmp.246);
+        %tmp.246 = lgetv %dc;
+        symbol [ dc %tmp.246 74 8 10 ];
+        symbol [ setPenWidth %tmp.247 74 11 22 ];
+        %tmp.247 = getv function %tmp.246 :setPenWidth;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_74_23_74_39_begin:
+        %tmp.248 = lgetv %h;
+        symbol [ h %tmp.248 74 24 25 ];
+        %tmp.249 = 60;
+        %tmp.250 = gte %tmp.248 %tmp.249;
+        bf %tmp.250 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_74_23_74_39_else_false;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_74_23_74_39_true:
+        %tmp.251 = 3;
+        push %tmp.251;
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_74_23_74_39_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_74_23_74_39_else_false:
+        %tmp.252 = 2;
+        push %tmp.252;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_74_23_74_39_end:
+        %tmp.253 = phi [%tmp.250 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_74_23_74_39_begin] [%tmp.251 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_74_23_74_39_true] [%tmp.252 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_74_23_74_39_else_false] [%tmp.253 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_74_23_74_39_end];
+        invoke %tmp.246 %tmp.247(%tmp.253);
 [ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 75 8 ]
-        %tmp.247 = lgetv %dc;
-        symbol [ dc %tmp.247 75 8 10 ];
-        symbol [ setPenWidth %tmp.248 75 11 22 ];
-        %tmp.248 = getv function %tmp.247 :setPenWidth;
-        %tmp.249 = 2;
-        invoke %tmp.247 %tmp.248(%tmp.249);
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 76 8 ]
-        for @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_76_8_82_8_for_test @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_76_8_82_8_for_incr @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_76_8_82_8_for_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_76_8_82_8_for_init:
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_76_8_82_8_for_begin" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_76_8_82_8_for_end" ]
-        %i.27 = local;
-        symbol [ i %i.27 76 16 17 ];
-        %tmp.250 = 1;
-        lputv %i.27 %tmp.250;
-        symbol [ i %i.27 76 16 17 ];
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_76_8_82_8_for_test:
-        %tmp.251 = lgetv %i.27;
-        symbol [ i %tmp.251 76 21 22 ];
-        %tmp.252 = lgetv %history;
-        symbol [ history %tmp.252 76 23 30 ];
-        symbol [ size %tmp.253 76 31 35 ];
-        %tmp.253 = getv function %tmp.252 :size;
-        %tmp.254 = invoke %tmp.252 %tmp.253();
-        %tmp.255 = lt %tmp.251 %tmp.254;
-        bf %tmp.255 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_76_8_82_8_for_end;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_76_8_82_8_for_begin:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_76_44_82_8_start:
+        for @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_75_8_81_8_for_test @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_75_8_81_8_for_incr @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_75_8_81_8_for_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_75_8_81_8_for_init:
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_75_8_81_8_for_begin" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_75_8_81_8_for_end" ]
+        %i.26 = local;
+        symbol [ i %i.26 75 16 17 ];
+        %tmp.254 = 1;
+        lputv %i.26 %tmp.254;
+        symbol [ i %i.26 75 16 17 ];
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_75_8_81_8_for_test:
+        %tmp.255 = lgetv %i.26;
+        symbol [ i %tmp.255 75 21 22 ];
+        %tmp.256 = lgetv %history;
+        symbol [ history %tmp.256 75 23 30 ];
+        symbol [ size %tmp.257 75 31 35 ];
+        %tmp.257 = getv function %tmp.256 :size;
+        %tmp.258 = invoke %tmp.256 %tmp.257();
+        %tmp.259 = lt %tmp.255 %tmp.258;
+        bf %tmp.259 @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_75_8_81_8_for_end;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_75_8_81_8_for_begin:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_75_44_81_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 76 12 ]
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_75_44_81_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_75_44_81_8_stop" ]
+        %y1.27 = local;
+        symbol [ y1 %y1.27 76 16 18 ];
+        %tmp.260 = lgetv %graphBottom.6;
+        symbol [ graphBottom %tmp.260 76 21 32 ];
+        %tmp.261 = lgetv %history;
+        symbol [ history %tmp.261 76 37 44 ];
+        %tmp.262 = lgetv %i.26;
+        symbol [ i %tmp.262 76 45 46 ];
+        %tmp.263 = 1;
+        %tmp.264 = sub %tmp.262 %tmp.263;
+        %tmp.265 = agetv %tmp.261 %tmp.264;
+        %tmp.266 = lgetv %dMin.14;
+        symbol [ dMin %tmp.266 76 52 56 ];
+        %tmp.267 = sub %tmp.265 %tmp.266;
+        %tmp.268 = lgetv %valRange.16;
+        symbol [ valRange %tmp.268 76 60 68 ];
+        %tmp.269 = div %tmp.267 %tmp.268;
+        %tmp.270 = lgetv %h;
+        symbol [ h %tmp.270 76 71 72 ];
+        %tmp.271 = mul %tmp.269 %tmp.270;
+        %tmp.272 = sub %tmp.260 %tmp.271;
+        lputv %y1.27 %tmp.272;
+        symbol [ y1 %y1.27 76 16 18 ];
 [ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 77 12 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_76_44_82_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_76_44_82_8_stop" ]
-        %y1.28 = local;
-        symbol [ y1 %y1.28 77 16 18 ];
-        %tmp.256 = lgetv %graphBottom.7;
-        symbol [ graphBottom %tmp.256 77 21 32 ];
-        %tmp.257 = lgetv %history;
-        symbol [ history %tmp.257 77 37 44 ];
-        %tmp.258 = lgetv %i.27;
-        symbol [ i %tmp.258 77 45 46 ];
-        %tmp.259 = 1;
-        %tmp.260 = sub %tmp.258 %tmp.259;
-        %tmp.261 = agetv %tmp.257 %tmp.260;
-        %tmp.262 = lgetv %dMin.15;
-        symbol [ dMin %tmp.262 77 52 56 ];
-        %tmp.263 = sub %tmp.261 %tmp.262;
-        %tmp.264 = lgetv %valRange.17;
-        symbol [ valRange %tmp.264 77 60 68 ];
-        %tmp.265 = div %tmp.263 %tmp.264;
-        %tmp.266 = lgetv %h;
-        symbol [ h %tmp.266 77 71 72 ];
-        %tmp.267 = mul %tmp.265 %tmp.266;
-        %tmp.268 = sub %tmp.256 %tmp.267;
-        lputv %y1.28 %tmp.268;
-        symbol [ y1 %y1.28 77 16 18 ];
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_75_44_81_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_75_44_81_8_stop" ]
+        %y2.28 = local;
+        symbol [ y2 %y2.28 77 16 18 ];
+        %tmp.273 = lgetv %graphBottom.6;
+        symbol [ graphBottom %tmp.273 77 21 32 ];
+        %tmp.274 = lgetv %history;
+        symbol [ history %tmp.274 77 37 44 ];
+        %tmp.275 = lgetv %i.26;
+        symbol [ i %tmp.275 77 45 46 ];
+        %tmp.276 = agetv %tmp.274 %tmp.275;
+        %tmp.277 = lgetv %dMin.14;
+        symbol [ dMin %tmp.277 77 50 54 ];
+        %tmp.278 = sub %tmp.276 %tmp.277;
+        %tmp.279 = lgetv %valRange.16;
+        symbol [ valRange %tmp.279 77 58 66 ];
+        %tmp.280 = div %tmp.278 %tmp.279;
+        %tmp.281 = lgetv %h;
+        symbol [ h %tmp.281 77 69 70 ];
+        %tmp.282 = mul %tmp.280 %tmp.281;
+        %tmp.283 = sub %tmp.273 %tmp.282;
+        lputv %y2.28 %tmp.283;
+        symbol [ y2 %y2.28 77 16 18 ];
 [ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 78 12 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_76_44_82_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_76_44_82_8_stop" ]
-        %y2.29 = local;
-        symbol [ y2 %y2.29 78 16 18 ];
-        %tmp.269 = lgetv %graphBottom.7;
-        symbol [ graphBottom %tmp.269 78 21 32 ];
-        %tmp.270 = lgetv %history;
-        symbol [ history %tmp.270 78 37 44 ];
-        %tmp.271 = lgetv %i.27;
-        symbol [ i %tmp.271 78 45 46 ];
-        %tmp.272 = agetv %tmp.270 %tmp.271;
-        %tmp.273 = lgetv %dMin.15;
-        symbol [ dMin %tmp.273 78 50 54 ];
-        %tmp.274 = sub %tmp.272 %tmp.273;
-        %tmp.275 = lgetv %valRange.17;
-        symbol [ valRange %tmp.275 78 58 66 ];
-        %tmp.276 = div %tmp.274 %tmp.275;
-        %tmp.277 = lgetv %h;
-        symbol [ h %tmp.277 78 69 70 ];
-        %tmp.278 = mul %tmp.276 %tmp.277;
-        %tmp.279 = sub %tmp.269 %tmp.278;
-        lputv %y2.29 %tmp.279;
-        symbol [ y2 %y2.29 78 16 18 ];
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_75_44_81_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_75_44_81_8_stop" ]
+        %x1.29 = local;
+        symbol [ x1 %x1.29 78 16 18 ];
+        %tmp.284 = lgetv %graphX.4;
+        symbol [ graphX %tmp.284 78 21 27 ];
+        %tmp.285 = lgetv %i.26;
+        symbol [ i %tmp.285 78 32 33 ];
+        %tmp.286 = 1;
+        %tmp.287 = sub %tmp.285 %tmp.286;
+        %tmp.288 = lgetv %stepX.17;
+        symbol [ stepX %tmp.288 78 39 44 ];
+        %tmp.289 = mul %tmp.287 %tmp.288;
+        %tmp.290 = add %tmp.284 %tmp.289;
+        lputv %x1.29 %tmp.290;
+        symbol [ x1 %x1.29 78 16 18 ];
 [ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 79 12 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_76_44_82_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_76_44_82_8_stop" ]
-        %x1.30 = local;
-        symbol [ x1 %x1.30 79 16 18 ];
-        %tmp.280 = lgetv %graphX.5;
-        symbol [ graphX %tmp.280 79 21 27 ];
-        %tmp.281 = lgetv %i.27;
-        symbol [ i %tmp.281 79 32 33 ];
-        %tmp.282 = 1;
-        %tmp.283 = sub %tmp.281 %tmp.282;
-        %tmp.284 = lgetv %stepX.18;
-        symbol [ stepX %tmp.284 79 39 44 ];
-        %tmp.285 = mul %tmp.283 %tmp.284;
-        %tmp.286 = add %tmp.280 %tmp.285;
-        lputv %x1.30 %tmp.286;
-        symbol [ x1 %x1.30 79 16 18 ];
+        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_75_44_81_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_75_44_81_8_stop" ]
+        %x2.30 = local;
+        symbol [ x2 %x2.30 79 16 18 ];
+        %tmp.291 = lgetv %graphX.4;
+        symbol [ graphX %tmp.291 79 21 27 ];
+        %tmp.292 = lgetv %i.26;
+        symbol [ i %tmp.292 79 31 32 ];
+        %tmp.293 = lgetv %stepX.17;
+        symbol [ stepX %tmp.293 79 35 40 ];
+        %tmp.294 = mul %tmp.292 %tmp.293;
+        %tmp.295 = add %tmp.291 %tmp.294;
+        lputv %x2.30 %tmp.295;
+        symbol [ x2 %x2.30 79 16 18 ];
 [ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 80 12 ]
-        [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_76_44_82_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_76_44_82_8_stop" ]
-        %x2.31 = local;
-        symbol [ x2 %x2.31 80 16 18 ];
-        %tmp.287 = lgetv %graphX.5;
-        symbol [ graphX %tmp.287 80 21 27 ];
-        %tmp.288 = lgetv %i.27;
-        symbol [ i %tmp.288 80 31 32 ];
-        %tmp.289 = lgetv %stepX.18;
-        symbol [ stepX %tmp.289 80 35 40 ];
-        %tmp.290 = mul %tmp.288 %tmp.289;
-        %tmp.291 = add %tmp.287 %tmp.290;
-        lputv %x2.31 %tmp.291;
-        symbol [ x2 %x2.31 80 16 18 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 81 12 ]
-        %tmp.292 = lgetv %dc;
-        symbol [ dc %tmp.292 81 12 14 ];
-        symbol [ drawLine %tmp.293 81 15 23 ];
-        %tmp.293 = getv function %tmp.292 :drawLine;
-        %tmp.294 = lgetv %x1.30;
-        symbol [ x1 %tmp.294 81 24 26 ];
-        %tmp.295 = lgetv %y1.28;
-        symbol [ y1 %tmp.295 81 28 30 ];
-        %tmp.296 = lgetv %x2.31;
-        symbol [ x2 %tmp.296 81 32 34 ];
-        %tmp.297 = lgetv %y2.29;
-        symbol [ y2 %tmp.297 81 36 38 ];
-        invoke %tmp.292 %tmp.293(%tmp.294, %tmp.295, %tmp.296, %tmp.297);
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_76_44_82_8_stop:
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_76_8_82_8_for_incr:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 76 ]
-        %tmp.300 = lgetv %i.27;
-        symbol [ i %tmp.300 76 39 40 ];
-        %tmp.301 = add %tmp.300 1;
-        lputv %i.27 %tmp.301;
-        symbol [ i %i.27 76 39 40 ];
-        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_76_8_82_8_for_test;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_76_8_82_8_for_end:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 83 8 ]
-        %tmp.302 = lgetv %dc;
-        symbol [ dc %tmp.302 83 8 10 ];
-        symbol [ setPenWidth %tmp.303 83 11 22 ];
-        %tmp.303 = getv function %tmp.302 :setPenWidth;
-        %tmp.304 = 1;
-        invoke %tmp.302 %tmp.303(%tmp.304);
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_136_84_4_stop:
+        %tmp.296 = lgetv %dc;
+        symbol [ dc %tmp.296 80 12 14 ];
+        symbol [ drawLine %tmp.297 80 15 23 ];
+        %tmp.297 = getv function %tmp.296 :drawLine;
+        %tmp.298 = lgetv %x1.29;
+        symbol [ x1 %tmp.298 80 24 26 ];
+        %tmp.299 = lgetv %y1.27;
+        symbol [ y1 %tmp.299 80 28 30 ];
+        %tmp.300 = lgetv %x2.30;
+        symbol [ x2 %tmp.300 80 32 34 ];
+        %tmp.301 = lgetv %y2.28;
+        symbol [ y2 %tmp.301 80 36 38 ];
+        invoke %tmp.296 %tmp.297(%tmp.298, %tmp.299, %tmp.300, %tmp.301);
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_75_44_81_8_stop:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_75_8_81_8_for_incr:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 75 ]
+        %tmp.304 = lgetv %i.26;
+        symbol [ i %tmp.304 75 39 40 ];
+        %tmp.305 = add %tmp.304 1;
+        lputv %i.26 %tmp.305;
+        symbol [ i %i.26 75 39 40 ];
+        goto @_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_75_8_81_8_for_test;
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_75_8_81_8_for_end:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc" 82 8 ]
+        %tmp.306 = lgetv %dc;
+        symbol [ dc %tmp.306 82 8 10 ];
+        symbol [ setPenWidth %tmp.307 82 11 22 ];
+        %tmp.307 = getv function %tmp.306 :setPenWidth;
+        %tmp.308 = 1;
+        invoke %tmp.306 %tmp.307(%tmp.308);
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_source_GraphPainter_mc_7_158_83_4_stop:
     }
 }
 [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/source/GraphPainter.mc"; @line = 1; ]

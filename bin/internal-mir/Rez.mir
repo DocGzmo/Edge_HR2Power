@@ -1,36 +1,36 @@
-[ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen"; @line = 1; @symbol_importdef<0> = [Toybox,1,7,13]; @symbol_importdef<1> = [Lang,1,14,18]; ]
+[ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 1; @symbol_importdef<0> = [Toybox,1,7,13]; @symbol_importdef<1> = [Lang,1,14,18]; ]
 import Toybox.Lang;
-[ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen"; @line = 2; @symbol_usingdef<0> = [Toybox,2,6,12]; @symbol_usingdef<1> = [WatchUi,2,13,20]; ]
+[ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 2; @symbol_usingdef<0> = [Toybox,2,6,12]; @symbol_usingdef<1> = [WatchUi,2,13,20]; ]
 using Toybox.WatchUi;
-[ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen"; @line = 3; @symbol_usingdef<0> = [Toybox,3,6,12]; @symbol_usingdef<1> = [WatchUi,3,13,20]; @symbol_usingAlias = [Ui,3,24,26]; ]
+[ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 3; @symbol_usingdef<0> = [Toybox,3,6,12]; @symbol_usingdef<1> = [WatchUi,3,13,20]; @symbol_usingAlias = [Ui,3,24,26]; ]
 using Toybox.WatchUi as :Ui;
-[ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen"; @line = 4; @symbol_usingdef<0> = [Toybox,4,6,12]; @symbol_usingdef<1> = [Graphics,4,13,21]; ]
+[ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 4; @symbol_usingdef<0> = [Toybox,4,6,12]; @symbol_usingdef<1> = [Graphics,4,13,21]; ]
 using Toybox.Graphics;
-[ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen"; @line = 5; @symbol_usingdef<0> = [Toybox,5,6,12]; @symbol_usingdef<1> = [Graphics,5,13,21]; @symbol_usingAlias = [Gfx,5,25,28]; ]
+[ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 5; @symbol_usingdef<0> = [Toybox,5,6,12]; @symbol_usingdef<1> = [Graphics,5,13,21]; @symbol_usingAlias = [Gfx,5,25,28]; ]
 using Toybox.Graphics as :Gfx;
-[ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen"; @line = 7; @symbol_moduledef = [Rez,7,7,10]; ]
+[ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 7; @symbol_moduledef = [Rez,7,7,10]; ]
 module Rez {
-    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen"; @line = 7; ]
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 7; ]
     <init> {
     }
-    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen"; @line = 8; @symbol_moduledef = [Drawables,8,11,20]; ]
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 8; @symbol_moduledef = [Drawables,8,11,20]; ]
     module Drawables {
-        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen"; @line = 8; ]
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 8; ]
         <init> {
         }
-        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen"; @line = 9; @position = 27; initialized = true; @symbol_vardef = [LauncherIcon,9,27,39]; @symbol_type<0> = [ResourceId,9,43,53]; ]
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 9; @position = 27; initialized = true; @symbol_vardef = [LauncherIcon,9,27,39]; @symbol_type<0> = [ResourceId,9,43,53]; ]
         var LauncherIcon as ResourceId;
     }
-    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen"; @line = 12; @symbol_moduledef = [Layouts,12,11,18]; ]
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 12; @symbol_moduledef = [Layouts,12,11,18]; ]
     module Layouts {
-        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen"; @line = 12; ]
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 12; ]
         <init> {
         }
-        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen"; @line = 13; @symbol_functiondef = [MainLayout,13,17,27]; @symbol_param<0> = [dc,13,28,30]; @symbol_param<0>_type<0> = [Graphics,13,34,42]; @symbol_param<0>_type<1> = [Dc,13,43,45]; @symbol_return<0> = [Array,13,50,55]; @symbol_return<1> = [WatchUi,13,56,63]; @symbol_return<2> = [Drawable,13,64,72]; ]
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 13; @symbol_functiondef = [MainLayout,13,17,27]; @symbol_param<0> = [dc,13,28,30]; @symbol_param<0>_type<0> = [Graphics,13,34,42]; @symbol_param<0>_type<1> = [Dc,13,43,45]; @symbol_return<0> = [Array,13,50,55]; @symbol_return<1> = [WatchUi,13,56,63]; @symbol_return<2> = [Drawable,13,64,72]; ]
         function MainLayout(dc as Graphics.Dc) as Array<WatchUi.Drawable> {
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_00_source_Rez_mcgen_13_74_25_8_start:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen" 14 12 ]
-            [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_00_source_Rez_mcgen_13_74_25_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_00_source_Rez_mcgen_13_74_25_8_stop" ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B4962_00_source_Rez_mcgen_13_74_25_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen" 14 12 ]
+            [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B4962_00_source_Rez_mcgen_13_74_25_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B4962_00_source_Rez_mcgen_13_74_25_8_stop" ]
             %rez_cmp_local_var_dc_getHeight.1 = local;
             symbol [ rez_cmp_local_var_dc_getHeight %rez_cmp_local_var_dc_getHeight.1 14 16 46 ];
             %tmp.1 = lgetv %dc;
@@ -40,8 +40,8 @@ _Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_
             %tmp.3 = invoke %tmp.1 %tmp.2();
             lputv %rez_cmp_local_var_dc_getHeight.1 %tmp.3;
             symbol [ rez_cmp_local_var_dc_getHeight %rez_cmp_local_var_dc_getHeight.1 14 16 46 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen" 16 12 ]
-            [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_00_source_Rez_mcgen_13_74_25_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_00_source_Rez_mcgen_13_74_25_8_stop" ]
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen" 16 12 ]
+            [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B4962_00_source_Rez_mcgen_13_74_25_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B4962_00_source_Rez_mcgen_13_74_25_8_stop" ]
             %rez_cmp_local_var_dc_getWidth.2 = local;
             symbol [ rez_cmp_local_var_dc_getWidth %rez_cmp_local_var_dc_getWidth.2 16 16 45 ];
             %tmp.4 = lgetv %dc;
@@ -51,8 +51,8 @@ _Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_
             %tmp.6 = invoke %tmp.4 %tmp.5();
             lputv %rez_cmp_local_var_dc_getWidth.2 %tmp.6;
             symbol [ rez_cmp_local_var_dc_getWidth %rez_cmp_local_var_dc_getWidth.2 16 16 45 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen" 18 12 ]
-            [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_00_source_Rez_mcgen_13_74_25_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_00_source_Rez_mcgen_13_74_25_8_stop" ]
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen" 18 12 ]
+            [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B4962_00_source_Rez_mcgen_13_74_25_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B4962_00_source_Rez_mcgen_13_74_25_8_stop" ]
             %rez_cmp_local_custom_drawable_11939594661139614796.3 = local;
             symbol [ rez_cmp_local_custom_drawable_11939594661139614796 %rez_cmp_local_custom_drawable_11939594661139614796.3 18 16 66 ];
             symbol [ Background %tmp.10 18 73 83 ];
@@ -60,8 +60,8 @@ _Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_
             %tmp.7 = newc %tmp.10 ();
             lputv %rez_cmp_local_custom_drawable_11939594661139614796.3 %tmp.7;
             symbol [ rez_cmp_local_custom_drawable_11939594661139614796 %rez_cmp_local_custom_drawable_11939594661139614796.3 18 16 66 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen" 20 12 ]
-            [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_00_source_Rez_mcgen_13_74_25_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_00_source_Rez_mcgen_13_74_25_8_stop" ]
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen" 20 12 ]
+            [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B4962_00_source_Rez_mcgen_13_74_25_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B4962_00_source_Rez_mcgen_13_74_25_8_stop" ]
             %rez_cmp_local_text_label.4 = local;
             symbol [ rez_cmp_local_text_label %rez_cmp_local_text_label.4 20 16 40 ];
             symbol [ WatchUi %tmp.13 20 47 54 ];
@@ -127,8 +127,8 @@ _Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_
             %tmp.11 = newc %tmp.14 (%tmp.58);
             lputv %rez_cmp_local_text_label.4 %tmp.11;
             symbol [ rez_cmp_local_text_label %rez_cmp_local_text_label.4 20 16 40 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen" 22 12 ]
-            [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_00_source_Rez_mcgen_13_74_25_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_00_source_Rez_mcgen_13_74_25_8_stop" ]
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen" 22 12 ]
+            [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B4962_00_source_Rez_mcgen_13_74_25_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B4962_00_source_Rez_mcgen_13_74_25_8_stop" ]
             %rez_cmp_local_text_value.5 = local;
             symbol [ rez_cmp_local_text_value %rez_cmp_local_text_value.5 22 16 40 ];
             symbol [ WatchUi %tmp.61 22 47 54 ];
@@ -194,7 +194,7 @@ _Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_
             %tmp.59 = newc %tmp.62 (%tmp.106);
             lputv %rez_cmp_local_text_value.5 %tmp.59;
             symbol [ rez_cmp_local_text_value %rez_cmp_local_text_value.5 22 16 40 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen" 24 12 ]
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen" 24 12 ]
             %tmp.107 = newa 3 Array<WatchUi.Drawable>;
             symbol [ Array %tmp.107 24 127 132 ];
             symbol [ WatchUi %tmp.107 24 133 140 ];
@@ -212,13 +212,13 @@ _Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_
             %tmp.115 = dup %tmp.113;
             %tmp.116 = aputv %tmp.115 2 %tmp.114;
             ret %tmp.116;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_00_source_Rez_mcgen_13_74_25_8_stop:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B4962_00_source_Rez_mcgen_13_74_25_8_stop:
         }
-        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen"; @line = 27; @symbol_functiondef = [TopLeftLayout,27,17,30]; @symbol_param<0> = [dc,27,31,33]; @symbol_param<0>_type<0> = [Graphics,27,37,45]; @symbol_param<0>_type<1> = [Dc,27,46,48]; @symbol_return<0> = [Array,27,53,58]; @symbol_return<1> = [WatchUi,27,59,66]; @symbol_return<2> = [Drawable,27,67,75]; ]
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 27; @symbol_functiondef = [TopLeftLayout,27,17,30]; @symbol_param<0> = [dc,27,31,33]; @symbol_param<0>_type<0> = [Graphics,27,37,45]; @symbol_param<0>_type<1> = [Dc,27,46,48]; @symbol_return<0> = [Array,27,53,58]; @symbol_return<1> = [WatchUi,27,59,66]; @symbol_return<2> = [Drawable,27,67,75]; ]
         function TopLeftLayout(dc as Graphics.Dc) as Array<WatchUi.Drawable> {
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_00_source_Rez_mcgen_27_77_35_8_start:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen" 28 12 ]
-            [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_00_source_Rez_mcgen_27_77_35_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_00_source_Rez_mcgen_27_77_35_8_stop" ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B4962_00_source_Rez_mcgen_27_77_35_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen" 28 12 ]
+            [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B4962_00_source_Rez_mcgen_27_77_35_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B4962_00_source_Rez_mcgen_27_77_35_8_stop" ]
             %rez_cmp_local_custom_drawable_83741574912206153191.1 = local;
             symbol [ rez_cmp_local_custom_drawable_83741574912206153191 %rez_cmp_local_custom_drawable_83741574912206153191.1 28 16 66 ];
             symbol [ Background %tmp.4 28 73 83 ];
@@ -226,8 +226,8 @@ _Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_
             %tmp.1 = newc %tmp.4 ();
             lputv %rez_cmp_local_custom_drawable_83741574912206153191.1 %tmp.1;
             symbol [ rez_cmp_local_custom_drawable_83741574912206153191 %rez_cmp_local_custom_drawable_83741574912206153191.1 28 16 66 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen" 30 12 ]
-            [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_00_source_Rez_mcgen_27_77_35_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_00_source_Rez_mcgen_27_77_35_8_stop" ]
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen" 30 12 ]
+            [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B4962_00_source_Rez_mcgen_27_77_35_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B4962_00_source_Rez_mcgen_27_77_35_8_stop" ]
             %rez_cmp_local_text_label.2 = local;
             symbol [ rez_cmp_local_text_label %rez_cmp_local_text_label.2 30 16 40 ];
             symbol [ WatchUi %tmp.7 30 47 54 ];
@@ -277,8 +277,8 @@ _Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_
             %tmp.5 = newc %tmp.8 (%tmp.42);
             lputv %rez_cmp_local_text_label.2 %tmp.5;
             symbol [ rez_cmp_local_text_label %rez_cmp_local_text_label.2 30 16 40 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen" 32 12 ]
-            [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_00_source_Rez_mcgen_27_77_35_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_00_source_Rez_mcgen_27_77_35_8_stop" ]
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen" 32 12 ]
+            [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B4962_00_source_Rez_mcgen_27_77_35_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B4962_00_source_Rez_mcgen_27_77_35_8_stop" ]
             %rez_cmp_local_text_value.3 = local;
             symbol [ rez_cmp_local_text_value %rez_cmp_local_text_value.3 32 16 40 ];
             symbol [ WatchUi %tmp.45 32 47 54 ];
@@ -328,7 +328,7 @@ _Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_
             %tmp.43 = newc %tmp.46 (%tmp.80);
             lputv %rez_cmp_local_text_value.3 %tmp.43;
             symbol [ rez_cmp_local_text_value %rez_cmp_local_text_value.3 32 16 40 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen" 34 12 ]
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen" 34 12 ]
             %tmp.81 = newa 3 Array<WatchUi.Drawable>;
             symbol [ Array %tmp.81 34 127 132 ];
             symbol [ WatchUi %tmp.81 34 133 140 ];
@@ -346,13 +346,13 @@ _Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_
             %tmp.89 = dup %tmp.87;
             %tmp.90 = aputv %tmp.89 2 %tmp.88;
             ret %tmp.90;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_00_source_Rez_mcgen_27_77_35_8_stop:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B4962_00_source_Rez_mcgen_27_77_35_8_stop:
         }
-        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen"; @line = 37; @symbol_functiondef = [TopRightLayout,37,17,31]; @symbol_param<0> = [dc,37,32,34]; @symbol_param<0>_type<0> = [Graphics,37,38,46]; @symbol_param<0>_type<1> = [Dc,37,47,49]; @symbol_return<0> = [Array,37,54,59]; @symbol_return<1> = [WatchUi,37,60,67]; @symbol_return<2> = [Drawable,37,68,76]; ]
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 37; @symbol_functiondef = [TopRightLayout,37,17,31]; @symbol_param<0> = [dc,37,32,34]; @symbol_param<0>_type<0> = [Graphics,37,38,46]; @symbol_param<0>_type<1> = [Dc,37,47,49]; @symbol_return<0> = [Array,37,54,59]; @symbol_return<1> = [WatchUi,37,60,67]; @symbol_return<2> = [Drawable,37,68,76]; ]
         function TopRightLayout(dc as Graphics.Dc) as Array<WatchUi.Drawable> {
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_00_source_Rez_mcgen_37_78_45_8_start:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen" 38 12 ]
-            [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_00_source_Rez_mcgen_37_78_45_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_00_source_Rez_mcgen_37_78_45_8_stop" ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B4962_00_source_Rez_mcgen_37_78_45_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen" 38 12 ]
+            [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B4962_00_source_Rez_mcgen_37_78_45_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B4962_00_source_Rez_mcgen_37_78_45_8_stop" ]
             %rez_cmp_local_custom_drawable_11824933295158922413.1 = local;
             symbol [ rez_cmp_local_custom_drawable_11824933295158922413 %rez_cmp_local_custom_drawable_11824933295158922413.1 38 16 66 ];
             symbol [ Background %tmp.4 38 73 83 ];
@@ -360,8 +360,8 @@ _Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_
             %tmp.1 = newc %tmp.4 ();
             lputv %rez_cmp_local_custom_drawable_11824933295158922413.1 %tmp.1;
             symbol [ rez_cmp_local_custom_drawable_11824933295158922413 %rez_cmp_local_custom_drawable_11824933295158922413.1 38 16 66 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen" 40 12 ]
-            [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_00_source_Rez_mcgen_37_78_45_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_00_source_Rez_mcgen_37_78_45_8_stop" ]
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen" 40 12 ]
+            [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B4962_00_source_Rez_mcgen_37_78_45_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B4962_00_source_Rez_mcgen_37_78_45_8_stop" ]
             %rez_cmp_local_text_label.2 = local;
             symbol [ rez_cmp_local_text_label %rez_cmp_local_text_label.2 40 16 40 ];
             symbol [ WatchUi %tmp.7 40 47 54 ];
@@ -411,8 +411,8 @@ _Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_
             %tmp.5 = newc %tmp.8 (%tmp.42);
             lputv %rez_cmp_local_text_label.2 %tmp.5;
             symbol [ rez_cmp_local_text_label %rez_cmp_local_text_label.2 40 16 40 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen" 42 12 ]
-            [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_00_source_Rez_mcgen_37_78_45_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_00_source_Rez_mcgen_37_78_45_8_stop" ]
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen" 42 12 ]
+            [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B4962_00_source_Rez_mcgen_37_78_45_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B4962_00_source_Rez_mcgen_37_78_45_8_stop" ]
             %rez_cmp_local_text_value.3 = local;
             symbol [ rez_cmp_local_text_value %rez_cmp_local_text_value.3 42 16 40 ];
             symbol [ WatchUi %tmp.45 42 47 54 ];
@@ -462,7 +462,7 @@ _Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_
             %tmp.43 = newc %tmp.46 (%tmp.80);
             lputv %rez_cmp_local_text_value.3 %tmp.43;
             symbol [ rez_cmp_local_text_value %rez_cmp_local_text_value.3 42 16 40 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen" 44 12 ]
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen" 44 12 ]
             %tmp.81 = newa 3 Array<WatchUi.Drawable>;
             symbol [ Array %tmp.81 44 127 132 ];
             symbol [ WatchUi %tmp.81 44 133 140 ];
@@ -480,13 +480,13 @@ _Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_
             %tmp.89 = dup %tmp.87;
             %tmp.90 = aputv %tmp.89 2 %tmp.88;
             ret %tmp.90;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_00_source_Rez_mcgen_37_78_45_8_stop:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B4962_00_source_Rez_mcgen_37_78_45_8_stop:
         }
-        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen"; @line = 47; @symbol_functiondef = [BottomLeftLayout,47,17,33]; @symbol_param<0> = [dc,47,34,36]; @symbol_param<0>_type<0> = [Graphics,47,40,48]; @symbol_param<0>_type<1> = [Dc,47,49,51]; @symbol_return<0> = [Array,47,56,61]; @symbol_return<1> = [WatchUi,47,62,69]; @symbol_return<2> = [Drawable,47,70,78]; ]
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 47; @symbol_functiondef = [BottomLeftLayout,47,17,33]; @symbol_param<0> = [dc,47,34,36]; @symbol_param<0>_type<0> = [Graphics,47,40,48]; @symbol_param<0>_type<1> = [Dc,47,49,51]; @symbol_return<0> = [Array,47,56,61]; @symbol_return<1> = [WatchUi,47,62,69]; @symbol_return<2> = [Drawable,47,70,78]; ]
         function BottomLeftLayout(dc as Graphics.Dc) as Array<WatchUi.Drawable> {
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_00_source_Rez_mcgen_47_80_55_8_start:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen" 48 12 ]
-            [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_00_source_Rez_mcgen_47_80_55_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_00_source_Rez_mcgen_47_80_55_8_stop" ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B4962_00_source_Rez_mcgen_47_80_55_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen" 48 12 ]
+            [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B4962_00_source_Rez_mcgen_47_80_55_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B4962_00_source_Rez_mcgen_47_80_55_8_stop" ]
             %rez_cmp_local_custom_drawable_16380678501279751870.1 = local;
             symbol [ rez_cmp_local_custom_drawable_16380678501279751870 %rez_cmp_local_custom_drawable_16380678501279751870.1 48 16 66 ];
             symbol [ Background %tmp.4 48 73 83 ];
@@ -494,8 +494,8 @@ _Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_
             %tmp.1 = newc %tmp.4 ();
             lputv %rez_cmp_local_custom_drawable_16380678501279751870.1 %tmp.1;
             symbol [ rez_cmp_local_custom_drawable_16380678501279751870 %rez_cmp_local_custom_drawable_16380678501279751870.1 48 16 66 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen" 50 12 ]
-            [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_00_source_Rez_mcgen_47_80_55_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_00_source_Rez_mcgen_47_80_55_8_stop" ]
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen" 50 12 ]
+            [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B4962_00_source_Rez_mcgen_47_80_55_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B4962_00_source_Rez_mcgen_47_80_55_8_stop" ]
             %rez_cmp_local_text_label.2 = local;
             symbol [ rez_cmp_local_text_label %rez_cmp_local_text_label.2 50 16 40 ];
             symbol [ WatchUi %tmp.7 50 47 54 ];
@@ -545,8 +545,8 @@ _Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_
             %tmp.5 = newc %tmp.8 (%tmp.42);
             lputv %rez_cmp_local_text_label.2 %tmp.5;
             symbol [ rez_cmp_local_text_label %rez_cmp_local_text_label.2 50 16 40 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen" 52 12 ]
-            [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_00_source_Rez_mcgen_47_80_55_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_00_source_Rez_mcgen_47_80_55_8_stop" ]
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen" 52 12 ]
+            [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B4962_00_source_Rez_mcgen_47_80_55_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B4962_00_source_Rez_mcgen_47_80_55_8_stop" ]
             %rez_cmp_local_text_value.3 = local;
             symbol [ rez_cmp_local_text_value %rez_cmp_local_text_value.3 52 16 40 ];
             symbol [ WatchUi %tmp.45 52 47 54 ];
@@ -596,7 +596,7 @@ _Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_
             %tmp.43 = newc %tmp.46 (%tmp.80);
             lputv %rez_cmp_local_text_value.3 %tmp.43;
             symbol [ rez_cmp_local_text_value %rez_cmp_local_text_value.3 52 16 40 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen" 54 12 ]
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen" 54 12 ]
             %tmp.81 = newa 3 Array<WatchUi.Drawable>;
             symbol [ Array %tmp.81 54 127 132 ];
             symbol [ WatchUi %tmp.81 54 133 140 ];
@@ -614,13 +614,13 @@ _Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_
             %tmp.89 = dup %tmp.87;
             %tmp.90 = aputv %tmp.89 2 %tmp.88;
             ret %tmp.90;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_00_source_Rez_mcgen_47_80_55_8_stop:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B4962_00_source_Rez_mcgen_47_80_55_8_stop:
         }
-        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen"; @line = 57; @symbol_functiondef = [BottomRightLayout,57,17,34]; @symbol_param<0> = [dc,57,35,37]; @symbol_param<0>_type<0> = [Graphics,57,41,49]; @symbol_param<0>_type<1> = [Dc,57,50,52]; @symbol_return<0> = [Array,57,57,62]; @symbol_return<1> = [WatchUi,57,63,70]; @symbol_return<2> = [Drawable,57,71,79]; ]
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 57; @symbol_functiondef = [BottomRightLayout,57,17,34]; @symbol_param<0> = [dc,57,35,37]; @symbol_param<0>_type<0> = [Graphics,57,41,49]; @symbol_param<0>_type<1> = [Dc,57,50,52]; @symbol_return<0> = [Array,57,57,62]; @symbol_return<1> = [WatchUi,57,63,70]; @symbol_return<2> = [Drawable,57,71,79]; ]
         function BottomRightLayout(dc as Graphics.Dc) as Array<WatchUi.Drawable> {
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_00_source_Rez_mcgen_57_81_65_8_start:
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen" 58 12 ]
-            [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_00_source_Rez_mcgen_57_81_65_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_00_source_Rez_mcgen_57_81_65_8_stop" ]
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B4962_00_source_Rez_mcgen_57_81_65_8_start:
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen" 58 12 ]
+            [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B4962_00_source_Rez_mcgen_57_81_65_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B4962_00_source_Rez_mcgen_57_81_65_8_stop" ]
             %rez_cmp_local_custom_drawable_16187860511068497434.1 = local;
             symbol [ rez_cmp_local_custom_drawable_16187860511068497434 %rez_cmp_local_custom_drawable_16187860511068497434.1 58 16 66 ];
             symbol [ Background %tmp.4 58 73 83 ];
@@ -628,8 +628,8 @@ _Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_
             %tmp.1 = newc %tmp.4 ();
             lputv %rez_cmp_local_custom_drawable_16187860511068497434.1 %tmp.1;
             symbol [ rez_cmp_local_custom_drawable_16187860511068497434 %rez_cmp_local_custom_drawable_16187860511068497434.1 58 16 66 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen" 60 12 ]
-            [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_00_source_Rez_mcgen_57_81_65_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_00_source_Rez_mcgen_57_81_65_8_stop" ]
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen" 60 12 ]
+            [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B4962_00_source_Rez_mcgen_57_81_65_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B4962_00_source_Rez_mcgen_57_81_65_8_stop" ]
             %rez_cmp_local_text_label.2 = local;
             symbol [ rez_cmp_local_text_label %rez_cmp_local_text_label.2 60 16 40 ];
             symbol [ WatchUi %tmp.7 60 47 54 ];
@@ -679,8 +679,8 @@ _Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_
             %tmp.5 = newc %tmp.8 (%tmp.42);
             lputv %rez_cmp_local_text_label.2 %tmp.5;
             symbol [ rez_cmp_local_text_label %rez_cmp_local_text_label.2 60 16 40 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen" 62 12 ]
-            [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_00_source_Rez_mcgen_57_81_65_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_00_source_Rez_mcgen_57_81_65_8_stop" ]
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen" 62 12 ]
+            [ "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B4962_00_source_Rez_mcgen_57_81_65_8_start" "_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B4962_00_source_Rez_mcgen_57_81_65_8_stop" ]
             %rez_cmp_local_text_value.3 = local;
             symbol [ rez_cmp_local_text_value %rez_cmp_local_text_value.3 62 16 40 ];
             symbol [ WatchUi %tmp.45 62 47 54 ];
@@ -730,7 +730,7 @@ _Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_
             %tmp.43 = newc %tmp.46 (%tmp.80);
             lputv %rez_cmp_local_text_value.3 %tmp.43;
             symbol [ rez_cmp_local_text_value %rez_cmp_local_text_value.3 62 16 40 ];
-[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen" 64 12 ]
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen" 64 12 ]
             %tmp.81 = newa 3 Array<WatchUi.Drawable>;
             symbol [ Array %tmp.81 64 127 132 ];
             symbol [ WatchUi %tmp.81 64 133 140 ];
@@ -748,84 +748,1491 @@ _Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_
             %tmp.89 = dup %tmp.87;
             %tmp.90 = aputv %tmp.89 2 %tmp.88;
             ret %tmp.90;
-_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B2713_00_source_Rez_mcgen_57_81_65_8_stop:
+_Users_fabiansperber_Documents_Uni_Master_Cloud_Edge_HR2Power_bin_gen_006_B4962_00_source_Rez_mcgen_57_81_65_8_stop:
         }
     }
-    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen"; @line = 68; @symbol_moduledef = [Strings,68,11,18]; ]
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 68; @symbol_moduledef = [Strings,68,11,18]; ]
     module Strings {
-        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen"; @line = 68; ]
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 68; ]
         <init> {
         }
-        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen"; @line = 69; @position = 27; initialized = true; @symbol_vardef = [graph_title,69,27,38]; @symbol_type<0> = [ResourceId,69,42,52]; ]
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 69; @position = 27; initialized = true; @symbol_vardef = [graph_title,69,27,38]; @symbol_type<0> = [ResourceId,69,42,52]; ]
         var graph_title as ResourceId;
-        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen"; @line = 70; @position = 27; initialized = true; @symbol_vardef = [norm_graph_title,70,27,43]; @symbol_type<0> = [ResourceId,70,47,57]; ]
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 70; @position = 27; initialized = true; @symbol_vardef = [norm_graph_title,70,27,43]; @symbol_type<0> = [ResourceId,70,47,57]; ]
         var norm_graph_title as ResourceId;
-        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen"; @line = 71; @position = 27; initialized = true; @symbol_vardef = [hrr_label,71,27,36]; @symbol_type<0> = [ResourceId,71,40,50]; ]
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 71; @position = 27; initialized = true; @symbol_vardef = [hrr_label,71,27,36]; @symbol_type<0> = [ResourceId,71,40,50]; ]
         var hrr_label as ResourceId;
-        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen"; @line = 72; @position = 27; initialized = true; @symbol_vardef = [lag_label,72,27,36]; @symbol_type<0> = [ResourceId,72,40,50]; ]
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 72; @position = 27; initialized = true; @symbol_vardef = [lag_label,72,27,36]; @symbol_type<0> = [ResourceId,72,40,50]; ]
         var lag_label as ResourceId;
-        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen"; @line = 73; @position = 27; initialized = true; @symbol_vardef = [set_resthr_title,73,27,43]; @symbol_type<0> = [ResourceId,73,47,57]; ]
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 73; @position = 27; initialized = true; @symbol_vardef = [set_resthr_title,73,27,43]; @symbol_type<0> = [ResourceId,73,47,57]; ]
         var set_resthr_title as ResourceId;
-        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen"; @line = 74; @position = 27; initialized = true; @symbol_vardef = [AppName,74,27,34]; @symbol_type<0> = [ResourceId,74,38,48]; ]
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 74; @position = 27; initialized = true; @symbol_vardef = [AppName,74,27,34]; @symbol_type<0> = [ResourceId,74,38,48]; ]
         var AppName as ResourceId;
-        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen"; @line = 75; @position = 27; initialized = true; @symbol_vardef = [units_ratio,75,27,38]; @symbol_type<0> = [ResourceId,75,42,52]; ]
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 75; @position = 27; initialized = true; @symbol_vardef = [units_ratio,75,27,38]; @symbol_type<0> = [ResourceId,75,42,52]; ]
         var units_ratio as ResourceId;
-        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen"; @line = 76; @position = 27; initialized = true; @symbol_vardef = [avg_label,76,27,36]; @symbol_type<0> = [ResourceId,76,40,50]; ]
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 76; @position = 27; initialized = true; @symbol_vardef = [avg_label,76,27,36]; @symbol_type<0> = [ResourceId,76,40,50]; ]
         var avg_label as ResourceId;
-        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen"; @line = 77; @position = 27; initialized = true; @symbol_vardef = [units_percent,77,27,40]; @symbol_type<0> = [ResourceId,77,44,54]; ]
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 77; @position = 27; initialized = true; @symbol_vardef = [units_percent,77,27,40]; @symbol_type<0> = [ResourceId,77,44,54]; ]
         var units_percent as ResourceId;
-        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen"; @line = 78; @position = 27; initialized = true; @symbol_vardef = [tau_label,78,27,36]; @symbol_type<0> = [ResourceId,78,40,50]; ]
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 78; @position = 27; initialized = true; @symbol_vardef = [tau_label,78,27,36]; @symbol_type<0> = [ResourceId,78,40,50]; ]
         var tau_label as ResourceId;
-        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen"; @line = 79; @position = 27; initialized = true; @symbol_vardef = [set_ftp_title,79,27,40]; @symbol_type<0> = [ResourceId,79,44,54]; ]
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 79; @position = 27; initialized = true; @symbol_vardef = [set_ftp_title,79,27,40]; @symbol_type<0> = [ResourceId,79,44,54]; ]
         var set_ftp_title as ResourceId;
-        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen"; @line = 80; @position = 27; initialized = true; @symbol_vardef = [set_if_zero,80,27,38]; @symbol_type<0> = [ResourceId,80,42,52]; ]
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 80; @position = 27; initialized = true; @symbol_vardef = [set_if_zero,80,27,38]; @symbol_type<0> = [ResourceId,80,42,52]; ]
         var set_if_zero as ResourceId;
-        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen"; @line = 81; @position = 27; initialized = true; @symbol_vardef = [units_whr,81,27,36]; @symbol_type<0> = [ResourceId,81,40,50]; ]
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 81; @position = 27; initialized = true; @symbol_vardef = [units_whr,81,27,36]; @symbol_type<0> = [ResourceId,81,40,50]; ]
         var units_whr as ResourceId;
-        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen"; @line = 82; @position = 27; initialized = true; @symbol_vardef = [set_mode_abs,82,27,39]; @symbol_type<0> = [ResourceId,82,43,53]; ]
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 82; @position = 27; initialized = true; @symbol_vardef = [set_mode_abs,82,27,39]; @symbol_type<0> = [ResourceId,82,43,53]; ]
         var set_mode_abs as ResourceId;
-        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen"; @line = 83; @position = 27; initialized = true; @symbol_vardef = [abs_z2_label,83,27,39]; @symbol_type<0> = [ResourceId,83,43,53]; ]
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 83; @position = 27; initialized = true; @symbol_vardef = [abs_z2_label,83,27,39]; @symbol_type<0> = [ResourceId,83,43,53]; ]
         var abs_z2_label as ResourceId;
-        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen"; @line = 84; @position = 27; initialized = true; @symbol_vardef = [set_ftp_prompt,84,27,41]; @symbol_type<0> = [ResourceId,84,45,55]; ]
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 84; @position = 27; initialized = true; @symbol_vardef = [set_ftp_prompt,84,27,41]; @symbol_type<0> = [ResourceId,84,45,55]; ]
         var set_ftp_prompt as ResourceId;
-        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen"; @line = 85; @position = 27; initialized = true; @symbol_vardef = [algo_version_label,85,27,45]; @symbol_type<0> = [ResourceId,85,49,59]; ]
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 85; @position = 27; initialized = true; @symbol_vardef = [algo_version_label,85,27,45]; @symbol_type<0> = [ResourceId,85,49,59]; ]
         var algo_version_label as ResourceId;
-        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen"; @line = 86; @position = 27; initialized = true; @symbol_vardef = [version_label,86,27,40]; @symbol_type<0> = [ResourceId,86,44,54]; ]
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 86; @position = 27; initialized = true; @symbol_vardef = [version_label,86,27,40]; @symbol_type<0> = [ResourceId,86,44,54]; ]
         var version_label as ResourceId;
-        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen"; @line = 87; @position = 27; initialized = true; @symbol_vardef = [set_mode_title,87,27,41]; @symbol_type<0> = [ResourceId,87,45,55]; ]
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 87; @position = 27; initialized = true; @symbol_vardef = [set_mode_title,87,27,41]; @symbol_type<0> = [ResourceId,87,45,55]; ]
         var set_mode_title as ResourceId;
-        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen"; @line = 88; @position = 27; initialized = true; @symbol_vardef = [units_jpb,88,27,36]; @symbol_type<0> = [ResourceId,88,40,50]; ]
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 88; @position = 27; initialized = true; @symbol_vardef = [units_jpb,88,27,36]; @symbol_type<0> = [ResourceId,88,40,50]; ]
         var units_jpb as ResourceId;
-        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen"; @line = 89; @position = 27; initialized = true; @symbol_vardef = [units_bpm,89,27,36]; @symbol_type<0> = [ResourceId,89,40,50]; ]
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 89; @position = 27; initialized = true; @symbol_vardef = [units_bpm,89,27,36]; @symbol_type<0> = [ResourceId,89,40,50]; ]
         var units_bpm as ResourceId;
-        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen"; @line = 90; @position = 27; initialized = true; @symbol_vardef = [units_watts,90,27,38]; @symbol_type<0> = [ResourceId,90,42,52]; ]
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 90; @position = 27; initialized = true; @symbol_vardef = [units_watts,90,27,38]; @symbol_type<0> = [ResourceId,90,42,52]; ]
         var units_watts as ResourceId;
-        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen"; @line = 91; @position = 27; initialized = true; @symbol_vardef = [units_seconds,91,27,40]; @symbol_type<0> = [ResourceId,91,44,54]; ]
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 91; @position = 27; initialized = true; @symbol_vardef = [units_seconds,91,27,40]; @symbol_type<0> = [ResourceId,91,44,54]; ]
         var units_seconds as ResourceId;
-        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen"; @line = 92; @position = 27; initialized = true; @symbol_vardef = [label,92,27,32]; @symbol_type<0> = [ResourceId,92,36,46]; ]
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 92; @position = 27; initialized = true; @symbol_vardef = [label,92,27,32]; @symbol_type<0> = [ResourceId,92,36,46]; ]
         var label as ResourceId;
-        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen"; @line = 93; @position = 27; initialized = true; @symbol_vardef = [norm_avg_label,93,27,41]; @symbol_type<0> = [ResourceId,93,45,55]; ]
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 93; @position = 27; initialized = true; @symbol_vardef = [norm_avg_label,93,27,41]; @symbol_type<0> = [ResourceId,93,45,55]; ]
         var norm_avg_label as ResourceId;
-        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen"; @line = 94; @position = 27; initialized = true; @symbol_vardef = [graph_label,94,27,38]; @symbol_type<0> = [ResourceId,94,42,52]; ]
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 94; @position = 27; initialized = true; @symbol_vardef = [graph_label,94,27,38]; @symbol_type<0> = [ResourceId,94,42,52]; ]
         var graph_label as ResourceId;
-        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen"; @line = 95; @position = 27; initialized = true; @symbol_vardef = [step_amp_label,95,27,41]; @symbol_type<0> = [ResourceId,95,45,55]; ]
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 95; @position = 27; initialized = true; @symbol_vardef = [step_amp_label,95,27,41]; @symbol_type<0> = [ResourceId,95,45,55]; ]
         var step_amp_label as ResourceId;
-        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen"; @line = 96; @position = 27; initialized = true; @symbol_vardef = [set_mode_rel,96,27,39]; @symbol_type<0> = [ResourceId,96,43,53]; ]
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 96; @position = 27; initialized = true; @symbol_vardef = [set_mode_rel,96,27,39]; @symbol_type<0> = [ResourceId,96,43,53]; ]
         var set_mode_rel as ResourceId;
-        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen"; @line = 97; @position = 27; initialized = true; @symbol_vardef = [norm_label,97,27,37]; @symbol_type<0> = [ResourceId,97,41,51]; ]
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 97; @position = 27; initialized = true; @symbol_vardef = [norm_label,97,27,37]; @symbol_type<0> = [ResourceId,97,41,51]; ]
         var norm_label as ResourceId;
-        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen"; @line = 98; @position = 27; initialized = true; @symbol_vardef = [eff_label,98,27,36]; @symbol_type<0> = [ResourceId,98,40,50]; ]
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 98; @position = 27; initialized = true; @symbol_vardef = [eff_label,98,27,36]; @symbol_type<0> = [ResourceId,98,40,50]; ]
         var eff_label as ResourceId;
-        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen"; @line = 99; @position = 27; initialized = true; @symbol_vardef = [units_score,99,27,38]; @symbol_type<0> = [ResourceId,99,42,52]; ]
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 99; @position = 27; initialized = true; @symbol_vardef = [units_score,99,27,38]; @symbol_type<0> = [ResourceId,99,42,52]; ]
         var units_score as ResourceId;
-        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen"; @line = 100; @position = 27; initialized = true; @symbol_vardef = [decoupling_label,100,27,43]; @symbol_type<0> = [ResourceId,100,47,57]; ]
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 100; @position = 27; initialized = true; @symbol_vardef = [decoupling_label,100,27,43]; @symbol_type<0> = [ResourceId,100,47,57]; ]
         var decoupling_label as ResourceId;
-        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen"; @line = 101; @position = 27; initialized = true; @symbol_vardef = [drift_label,101,27,38]; @symbol_type<0> = [ResourceId,101,42,52]; ]
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 101; @position = 27; initialized = true; @symbol_vardef = [drift_label,101,27,38]; @symbol_type<0> = [ResourceId,101,42,52]; ]
         var drift_label as ResourceId;
-        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen"; @line = 102; @position = 27; initialized = true; @symbol_vardef = [set_maxhr_title,102,27,42]; @symbol_type<0> = [ResourceId,102,46,56]; ]
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 102; @position = 27; initialized = true; @symbol_vardef = [set_maxhr_title,102,27,42]; @symbol_type<0> = [ResourceId,102,46,56]; ]
         var set_maxhr_title as ResourceId;
     }
+    [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 105; @symbol_moduledef = [Styles,105,11,17]; ]
+    module Styles {
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 105; ]
+        <init> {
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 106; @symbol_moduledef = [prompt_font_enhanced_readability__body_with_title,106,15,64]; ]
+        module prompt_font_enhanced_readability__body_with_title {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 106; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 107; @position = 18; @symbol_constdef = [exclude,107,18,25]; @symbol_type<0> = [Boolean,107,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 110; @symbol_moduledef = [system_size__menu_header,110,15,39]; ]
+        module system_size__menu_header {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 110; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 111; @position = 18; @symbol_constdef = [height,111,18,24]; @symbol_type<0> = [Number,111,28,34]; ]
+            const height as Number = 0;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 114; @symbol_moduledef = [system_loc__hint_button_left_bottom,114,15,50]; ]
+        module system_loc__hint_button_left_bottom {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 114; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 115; @position = 18; @symbol_constdef = [exclude,115,18,25]; @symbol_type<0> = [Boolean,115,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 118; @symbol_moduledef = [prompt_font_enhanced_readability__body_no_title,118,15,62]; ]
+        module prompt_font_enhanced_readability__body_no_title {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 118; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 119; @position = 18; @symbol_constdef = [exclude,119,18,25]; @symbol_type<0> = [Boolean,119,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 122; @symbol_moduledef = [prompt_loc__body_no_title,122,15,40]; ]
+        module prompt_loc__body_no_title {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 122; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 123; @position = 18; @symbol_constdef = [x,123,18,19]; @symbol_type<0> = [Number,123,23,29]; ]
+            const x as Number = 20;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 124; @position = 18; @symbol_constdef = [y,124,18,19]; @symbol_type<0> = [Number,124,23,29]; ]
+            const y as Number = 20;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 127; @symbol_moduledef = [system_icon_dark__about,127,15,38]; ]
+        module system_icon_dark__about {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 127; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 128; @position = 18; @symbol_constdef = [filename,128,18,26]; @symbol_type<0> = [String,128,30,36]; ]
+            const filename as String = "/Users/fabiansperber/Library/Application Support/Garmin/ConnectIQ/Devices/edge1060/system_icon_dark__about.svg";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 129; @position = 18; @symbol_constdef = [disableTransparency,129,18,37]; @symbol_type<0> = [Boolean,129,41,48]; ]
+            const disableTransparency as Boolean = true;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 130; @position = 18; @symbol_constdef = [dithering,130,18,27]; @symbol_type<0> = [String,130,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 131; @position = 18; @symbol_constdef = [automaticPalette,131,18,34]; @symbol_type<0> = [Boolean,131,38,45]; ]
+            const automaticPalette as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 134; @symbol_moduledef = [system_icon_light__question,134,15,42]; ]
+        module system_icon_light__question {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 134; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 135; @position = 18; @symbol_constdef = [filename,135,18,26]; @symbol_type<0> = [String,135,30,36]; ]
+            const filename as String = "/Users/fabiansperber/Library/Application Support/Garmin/ConnectIQ/Devices/edge1060/system_icon_light__question.svg";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 136; @position = 18; @symbol_constdef = [disableTransparency,136,18,37]; @symbol_type<0> = [Boolean,136,41,48]; ]
+            const disableTransparency as Boolean = true;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 137; @position = 18; @symbol_constdef = [dithering,137,18,27]; @symbol_type<0> = [String,137,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 138; @position = 18; @symbol_constdef = [automaticPalette,138,18,34]; @symbol_type<0> = [Boolean,138,38,45]; ]
+            const automaticPalette as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 141; @symbol_moduledef = [system_loc__hint_button_left_top,141,15,47]; ]
+        module system_loc__hint_button_left_top {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 141; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 142; @position = 18; @symbol_constdef = [exclude,142,18,25]; @symbol_type<0> = [Boolean,142,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 145; @symbol_moduledef = [prompt_font__title,145,15,33]; ]
+        module prompt_font__title {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 145; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 146; @position = 18; @symbol_constdef = [exclude,146,18,25]; @symbol_type<0> = [Boolean,146,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 149; @symbol_moduledef = [system_icon_dark__discard,149,15,40]; ]
+        module system_icon_dark__discard {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 149; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 150; @position = 18; @symbol_constdef = [filename,150,18,26]; @symbol_type<0> = [String,150,30,36]; ]
+            const filename as String = "/Users/fabiansperber/Library/Application Support/Garmin/ConnectIQ/Devices/edge1060/system_icon_dark__discard.svg";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 151; @position = 18; @symbol_constdef = [disableTransparency,151,18,37]; @symbol_type<0> = [Boolean,151,41,48]; ]
+            const disableTransparency as Boolean = true;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 152; @position = 18; @symbol_constdef = [dithering,152,18,27]; @symbol_type<0> = [String,152,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 153; @position = 18; @symbol_constdef = [automaticPalette,153,18,34]; @symbol_type<0> = [Boolean,153,38,45]; ]
+            const automaticPalette as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 156; @symbol_moduledef = [system_size__menu_item,156,15,37]; ]
+        module system_size__menu_item {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 156; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 157; @position = 18; @symbol_constdef = [width,157,18,23]; @symbol_type<0> = [Number,157,27,33]; ]
+            const width as Number = 480;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 158; @position = 18; @symbol_constdef = [height,158,18,24]; @symbol_type<0> = [Number,158,28,34]; ]
+            const height as Number = 117;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 161; @symbol_moduledef = [system_color_dark__text,161,15,38]; ]
+        module system_color_dark__text {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 161; ]
+            <init> {
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen" 163 18 ]
+                symbol [ Graphics %tmp.91 163 31 39 ];
+                %tmp.91 = getm $.Toybox.Graphics;
+                symbol [ COLOR_TRANSPARENT %tmp.92 163 40 57 ];
+                %tmp.92 = getv %tmp.91 :COLOR_TRANSPARENT;
+                putv self :background %tmp.92;
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 162; @position = 18; @symbol_constdef = [color,162,18,23]; @symbol_type<0> = [Number,162,27,33]; ]
+            const color as Number = 0xFFFFFF;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 163; @position = 18; @symbol_constdef = [background,163,18,28]; ]
+            const background;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 166; @symbol_moduledef = [system_icon_destructive__discard,166,15,47]; ]
+        module system_icon_destructive__discard {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 166; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 167; @position = 18; @symbol_constdef = [filename,167,18,26]; @symbol_type<0> = [String,167,30,36]; ]
+            const filename as String = "/Users/fabiansperber/Library/Application Support/Garmin/ConnectIQ/Devices/edge1060/system_icon_destructive__discard.svg";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 168; @position = 18; @symbol_constdef = [disableTransparency,168,18,37]; @symbol_type<0> = [Boolean,168,41,48]; ]
+            const disableTransparency as Boolean = true;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 169; @position = 18; @symbol_constdef = [dithering,169,18,27]; @symbol_type<0> = [String,169,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 170; @position = 18; @symbol_constdef = [automaticPalette,170,18,34]; @symbol_type<0> = [Boolean,170,38,45]; ]
+            const automaticPalette as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 173; @symbol_moduledef = [system_icon_dark__hint_action_menu,173,15,49]; ]
+        module system_icon_dark__hint_action_menu {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 173; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 174; @position = 18; @symbol_constdef = [exclude,174,18,25]; @symbol_type<0> = [Boolean,174,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 177; @symbol_moduledef = [prompt_size__title,177,15,33]; ]
+        module prompt_size__title {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 177; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 178; @position = 18; @symbol_constdef = [exclude,178,18,25]; @symbol_type<0> = [Boolean,178,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 181; @symbol_moduledef = [confirmation_font__body,181,15,38]; ]
+        module confirmation_font__body {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 181; ]
+            <init> {
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen" 182 18 ]
+                symbol [ Graphics %tmp.93 182 34 42 ];
+                %tmp.93 = getm $.Toybox.Graphics;
+                symbol [ TEXT_JUSTIFY_CENTER %tmp.94 182 43 62 ];
+                %tmp.94 = getv %tmp.93 :TEXT_JUSTIFY_CENTER;
+                symbol [ Graphics %tmp.95 182 63 71 ];
+                %tmp.95 = getm $.Toybox.Graphics;
+                symbol [ TEXT_JUSTIFY_VCENTER %tmp.96 182 72 92 ];
+                %tmp.96 = getv %tmp.95 :TEXT_JUSTIFY_VCENTER;
+                %tmp.97 = bitor %tmp.94 %tmp.96;
+                putv self :justification %tmp.97;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen" 183 18 ]
+                symbol [ Graphics %tmp.98 183 25 33 ];
+                %tmp.98 = getm $.Toybox.Graphics;
+                symbol [ FONT_GLANCE_NUMBER %tmp.99 183 34 52 ];
+                %tmp.99 = getv %tmp.98 :FONT_GLANCE_NUMBER;
+                putv self :font %tmp.99;
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 182; @position = 18; @symbol_constdef = [justification,182,18,31]; ]
+            const justification;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 183; @position = 18; @symbol_constdef = [font,183,18,22]; ]
+            const font;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 186; @symbol_moduledef = [system_color_dark__background,186,15,44]; ]
+        module system_color_dark__background {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 186; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 187; @position = 18; @symbol_constdef = [color,187,18,23]; @symbol_type<0> = [Number,187,27,33]; ]
+            const color as Number = 0x191919;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 188; @position = 18; @symbol_constdef = [background,188,18,28]; @symbol_type<0> = [Number,188,32,38]; ]
+            const background as Number = 0x191919;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 191; @symbol_moduledef = [system_icon_destructive__hint_button_left_top,191,15,60]; ]
+        module system_icon_destructive__hint_button_left_top {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 191; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 192; @position = 18; @symbol_constdef = [exclude,192,18,25]; @symbol_type<0> = [Boolean,192,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 195; @symbol_moduledef = [system_size__launch_icon,195,15,39]; ]
+        module system_size__launch_icon {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 195; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 196; @position = 18; @symbol_constdef = [scaleX,196,18,24]; @symbol_type<0> = [Number,196,28,34]; ]
+            const scaleX as Number = 62;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 197; @position = 18; @symbol_constdef = [scaleY,197,18,24]; @symbol_type<0> = [Number,197,28,34]; ]
+            const scaleY as Number = 62;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 198; @position = 18; @symbol_constdef = [scaleRelativeTo,198,18,33]; @symbol_type<0> = [String,198,37,43]; ]
+            const scaleRelativeTo as String = "screen";
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 201; @symbol_moduledef = [confirmation_input__confirm,201,15,42]; ]
+        module confirmation_input__confirm {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 201; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 202; @position = 18; @symbol_constdef = [y1,202,18,20]; @symbol_type<0> = [Number,202,24,30]; ]
+            const y1 as Number = 592;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 203; @position = 18; @symbol_constdef = [x1,203,18,20]; @symbol_type<0> = [Number,203,24,30]; ]
+            const x1 as Number = 253;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 204; @position = 18; @symbol_constdef = [y2,204,18,20]; @symbol_type<0> = [Number,204,24,30]; ]
+            const y2 as Number = 689;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 205; @position = 18; @symbol_constdef = [x2,205,18,20]; @symbol_type<0> = [Number,205,24,30]; ]
+            const x2 as Number = 460;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 208; @symbol_moduledef = [prompt_font__body_with_title,208,15,43]; ]
+        module prompt_font__body_with_title {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 208; ]
+            <init> {
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen" 209 18 ]
+                symbol [ Graphics %tmp.100 209 34 42 ];
+                %tmp.100 = getm $.Toybox.Graphics;
+                symbol [ TEXT_JUSTIFY_CENTER %tmp.101 209 43 62 ];
+                %tmp.101 = getv %tmp.100 :TEXT_JUSTIFY_CENTER;
+                symbol [ Graphics %tmp.102 209 63 71 ];
+                %tmp.102 = getm $.Toybox.Graphics;
+                symbol [ TEXT_JUSTIFY_VCENTER %tmp.103 209 72 92 ];
+                %tmp.103 = getv %tmp.102 :TEXT_JUSTIFY_VCENTER;
+                %tmp.104 = bitor %tmp.101 %tmp.103;
+                putv self :justification %tmp.104;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen" 210 18 ]
+                symbol [ Graphics %tmp.105 210 25 33 ];
+                %tmp.105 = getm $.Toybox.Graphics;
+                symbol [ FONT_GLANCE_NUMBER %tmp.106 210 34 52 ];
+                %tmp.106 = getv %tmp.105 :FONT_GLANCE_NUMBER;
+                putv self :font %tmp.106;
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 209; @position = 18; @symbol_constdef = [justification,209,18,31]; ]
+            const justification;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 210; @position = 18; @symbol_constdef = [font,210,18,22]; ]
+            const font;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 213; @symbol_moduledef = [confirmation_loc__body,213,15,37]; ]
+        module confirmation_loc__body {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 213; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 214; @position = 18; @symbol_constdef = [x,214,18,19]; @symbol_type<0> = [Number,214,23,29]; ]
+            const x as Number = 20;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 215; @position = 18; @symbol_constdef = [y,215,18,19]; @symbol_type<0> = [Number,215,23,29]; ]
+            const y as Number = 20;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 218; @symbol_moduledef = [system_icon_destructive__hint_button_left_bottom,218,15,63]; ]
+        module system_icon_destructive__hint_button_left_bottom {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 218; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 219; @position = 18; @symbol_constdef = [exclude,219,18,25]; @symbol_type<0> = [Boolean,219,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 222; @symbol_moduledef = [prompt_color_dark__background,222,15,44]; ]
+        module prompt_color_dark__background {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 222; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 223; @position = 18; @symbol_constdef = [color,223,18,23]; @symbol_type<0> = [Number,223,27,33]; ]
+            const color as Number = 0x191919;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 224; @position = 18; @symbol_constdef = [background,224,18,28]; @symbol_type<0> = [Number,224,32,38]; ]
+            const background as Number = 0x191919;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 227; @symbol_moduledef = [system_icon_destructive__hint_action_menu,227,15,56]; ]
+        module system_icon_destructive__hint_action_menu {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 227; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 228; @position = 18; @symbol_constdef = [exclude,228,18,25]; @symbol_type<0> = [Boolean,228,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 231; @symbol_moduledef = [system_loc__hint_action_menu,231,15,43]; ]
+        module system_loc__hint_action_menu {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 231; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 232; @position = 18; @symbol_constdef = [exclude,232,18,25]; @symbol_type<0> = [Boolean,232,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 235; @symbol_moduledef = [confirmation_icon__hint_confirm,235,15,46]; ]
+        module confirmation_icon__hint_confirm {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 235; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 236; @position = 18; @symbol_constdef = [filename,236,18,26]; @symbol_type<0> = [String,236,30,36]; ]
+            const filename as String = "/Users/fabiansperber/Library/Application Support/Garmin/ConnectIQ/Devices/edge1060/confirmation_icon_dark__hint_completion.svg";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 237; @position = 18; @symbol_constdef = [disableTransparency,237,18,37]; @symbol_type<0> = [Boolean,237,41,48]; ]
+            const disableTransparency as Boolean = false;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 238; @position = 18; @symbol_constdef = [dithering,238,18,27]; @symbol_type<0> = [String,238,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 239; @position = 18; @symbol_constdef = [automaticPalette,239,18,34]; @symbol_type<0> = [Boolean,239,38,45]; ]
+            const automaticPalette as Boolean = false;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 242; @symbol_moduledef = [system_loc__hint_button_left_middle,242,15,50]; ]
+        module system_loc__hint_button_left_middle {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 242; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 243; @position = 18; @symbol_constdef = [exclude,243,18,25]; @symbol_type<0> = [Boolean,243,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 246; @symbol_moduledef = [prompt_size__body_no_title,246,15,41]; ]
+        module prompt_size__body_no_title {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 246; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 247; @position = 18; @symbol_constdef = [width,247,18,23]; @symbol_type<0> = [Number,247,27,33]; ]
+            const width as Number = 460;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 248; @position = 18; @symbol_constdef = [height,248,18,24]; @symbol_type<0> = [Number,248,28,34]; ]
+            const height as Number = 671;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 251; @symbol_moduledef = [system_icon_light__hint_button_left_top,251,15,54]; ]
+        module system_icon_light__hint_button_left_top {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 251; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 252; @position = 18; @symbol_constdef = [exclude,252,18,25]; @symbol_type<0> = [Boolean,252,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 255; @symbol_moduledef = [prompt_color_light__background,255,15,45]; ]
+        module prompt_color_light__background {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 255; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 256; @position = 18; @symbol_constdef = [color,256,18,23]; @symbol_type<0> = [Number,256,27,33]; ]
+            const color as Number = 0xEEEEEE;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 257; @position = 18; @symbol_constdef = [background,257,18,28]; @symbol_type<0> = [Number,257,32,38]; ]
+            const background as Number = 0xEEEEEE;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 260; @symbol_moduledef = [confirmation_input__delete,260,15,41]; ]
+        module confirmation_input__delete {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 260; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 261; @position = 18; @symbol_constdef = [y1,261,18,20]; @symbol_type<0> = [Number,261,24,30]; ]
+            const y1 as Number = 598;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 262; @position = 18; @symbol_constdef = [x1,262,18,20]; @symbol_type<0> = [Number,262,24,30]; ]
+            const x1 as Number = 13;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 263; @position = 18; @symbol_constdef = [y2,263,18,20]; @symbol_type<0> = [Number,263,24,30]; ]
+            const y2 as Number = 695;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 264; @position = 18; @symbol_constdef = [x2,264,18,20]; @symbol_type<0> = [Number,264,24,30]; ]
+            const x2 as Number = 468;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 267; @symbol_moduledef = [system_icon_dark__hint_button_left_top,267,15,53]; ]
+        module system_icon_dark__hint_button_left_top {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 267; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 268; @position = 18; @symbol_constdef = [exclude,268,18,25]; @symbol_type<0> = [Boolean,268,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 271; @symbol_moduledef = [system_input__action_menu,271,15,40]; ]
+        module system_input__action_menu {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 271; ]
+            <init> {
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen" 272 18 ]
+                symbol [ WatchUi %tmp.107 272 27 34 ];
+                %tmp.107 = getm $.Toybox.WatchUi;
+                symbol [ KEY_MENU %tmp.108 272 35 43 ];
+                %tmp.108 = getv %tmp.107 :KEY_MENU;
+                putv self :button %tmp.108;
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 272; @position = 18; @symbol_constdef = [button,272,18,24]; ]
+            const button;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 275; @symbol_moduledef = [system_icon_light__save,275,15,38]; ]
+        module system_icon_light__save {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 275; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 276; @position = 18; @symbol_constdef = [filename,276,18,26]; @symbol_type<0> = [String,276,30,36]; ]
+            const filename as String = "/Users/fabiansperber/Library/Application Support/Garmin/ConnectIQ/Devices/edge1060/system_icon_light__save.svg";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 277; @position = 18; @symbol_constdef = [disableTransparency,277,18,37]; @symbol_type<0> = [Boolean,277,41,48]; ]
+            const disableTransparency as Boolean = true;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 278; @position = 18; @symbol_constdef = [dithering,278,18,27]; @symbol_type<0> = [String,278,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 279; @position = 18; @symbol_constdef = [automaticPalette,279,18,34]; @symbol_type<0> = [Boolean,279,38,45]; ]
+            const automaticPalette as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 282; @symbol_moduledef = [prompt_color_light__body,282,15,39]; ]
+        module prompt_color_light__body {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 282; ]
+            <init> {
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen" 284 18 ]
+                symbol [ Graphics %tmp.109 284 31 39 ];
+                %tmp.109 = getm $.Toybox.Graphics;
+                symbol [ COLOR_TRANSPARENT %tmp.110 284 40 57 ];
+                %tmp.110 = getv %tmp.109 :COLOR_TRANSPARENT;
+                putv self :background %tmp.110;
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 283; @position = 18; @symbol_constdef = [color,283,18,23]; @symbol_type<0> = [Number,283,27,33]; ]
+            const color as Number = 0x000000;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 284; @position = 18; @symbol_constdef = [background,284,18,28]; ]
+            const background;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 287; @symbol_moduledef = [system_loc__subwindow,287,15,36]; ]
+        module system_loc__subwindow {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 287; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 288; @position = 18; @symbol_constdef = [exclude,288,18,25]; @symbol_type<0> = [Boolean,288,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 291; @symbol_moduledef = [system_icon_light__warning,291,15,41]; ]
+        module system_icon_light__warning {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 291; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 292; @position = 18; @symbol_constdef = [filename,292,18,26]; @symbol_type<0> = [String,292,30,36]; ]
+            const filename as String = "/Users/fabiansperber/Library/Application Support/Garmin/ConnectIQ/Devices/edge1060/system_icon_light__warning.svg";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 293; @position = 18; @symbol_constdef = [disableTransparency,293,18,37]; @symbol_type<0> = [Boolean,293,41,48]; ]
+            const disableTransparency as Boolean = true;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 294; @position = 18; @symbol_constdef = [dithering,294,18,27]; @symbol_type<0> = [String,294,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 295; @position = 18; @symbol_constdef = [automaticPalette,295,18,34]; @symbol_type<0> = [Boolean,295,38,45]; ]
+            const automaticPalette as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 298; @symbol_moduledef = [confirmation_color_light__body,298,15,45]; ]
+        module confirmation_color_light__body {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 298; ]
+            <init> {
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen" 300 18 ]
+                symbol [ Graphics %tmp.111 300 31 39 ];
+                %tmp.111 = getm $.Toybox.Graphics;
+                symbol [ COLOR_TRANSPARENT %tmp.112 300 40 57 ];
+                %tmp.112 = getv %tmp.111 :COLOR_TRANSPARENT;
+                putv self :background %tmp.112;
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 299; @position = 18; @symbol_constdef = [color,299,18,23]; @symbol_type<0> = [Number,299,27,33]; ]
+            const color as Number = 0x17181D;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 300; @position = 18; @symbol_constdef = [background,300,18,28]; ]
+            const background;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 303; @symbol_moduledef = [confirmation_icon_light__hint_keep,303,15,49]; ]
+        module confirmation_icon_light__hint_keep {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 303; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 304; @position = 18; @symbol_constdef = [exclude,304,18,25]; @symbol_type<0> = [Boolean,304,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 307; @symbol_moduledef = [activity_color_light__background,307,15,47]; ]
+        module activity_color_light__background {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 307; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 308; @position = 18; @symbol_constdef = [color,308,18,23]; @symbol_type<0> = [Number,308,27,33]; ]
+            const color as Number = 0xEEEEEE;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 309; @position = 18; @symbol_constdef = [background,309,18,28]; @symbol_type<0> = [Number,309,32,38]; ]
+            const background as Number = 0xEEEEEE;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 312; @symbol_moduledef = [system_icon_positive__hint_button_right_top,312,15,58]; ]
+        module system_icon_positive__hint_button_right_top {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 312; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 313; @position = 18; @symbol_constdef = [exclude,313,18,25]; @symbol_type<0> = [Boolean,313,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 316; @symbol_moduledef = [system_size__screen,316,15,34]; ]
+        module system_size__screen {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 316; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 317; @position = 18; @symbol_constdef = [width,317,18,23]; @symbol_type<0> = [Number,317,27,33]; ]
+            const width as Number = 480;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 318; @position = 18; @symbol_constdef = [height,318,18,24]; @symbol_type<0> = [Number,318,28,34]; ]
+            const height as Number = 800;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 321; @symbol_moduledef = [system_icon_destructive__hint_button_right_bottom,321,15,64]; ]
+        module system_icon_destructive__hint_button_right_bottom {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 321; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 322; @position = 18; @symbol_constdef = [exclude,322,18,25]; @symbol_type<0> = [Boolean,322,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 325; @symbol_moduledef = [system_color_light__background,325,15,45]; ]
+        module system_color_light__background {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 325; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 326; @position = 18; @symbol_constdef = [color,326,18,23]; @symbol_type<0> = [Number,326,27,33]; ]
+            const color as Number = 0xEEEEEE;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 327; @position = 18; @symbol_constdef = [background,327,18,28]; @symbol_type<0> = [Number,327,32,38]; ]
+            const background as Number = 0xEEEEEE;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 330; @symbol_moduledef = [system_icon_destructive__hint_button_right_top,330,15,61]; ]
+        module system_icon_destructive__hint_button_right_top {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 330; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 331; @position = 18; @symbol_constdef = [exclude,331,18,25]; @symbol_type<0> = [Boolean,331,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 334; @symbol_moduledef = [confirmation_loc__hint_confirm,334,15,45]; ]
+        module confirmation_loc__hint_confirm {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 334; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 335; @position = 18; @symbol_constdef = [x,335,18,19]; @symbol_type<0> = [Number,335,23,29]; ]
+            const x as Number = 356;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 336; @position = 18; @symbol_constdef = [y,336,18,19]; @symbol_type<0> = [Number,336,23,29]; ]
+            const y as Number = 639;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 337; @position = 18; @symbol_constdef = [horizontalJustification,337,18,41]; @symbol_type<0> = [String,337,45,51]; ]
+            const horizontalJustification as String = "center";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 338; @position = 18; @symbol_constdef = [verticalJustification,338,18,39]; @symbol_type<0> = [String,338,43,49]; ]
+            const verticalJustification as String = "center";
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 341; @symbol_moduledef = [activity_color_dark__text,341,15,40]; ]
+        module activity_color_dark__text {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 341; ]
+            <init> {
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen" 343 18 ]
+                symbol [ Graphics %tmp.113 343 31 39 ];
+                %tmp.113 = getm $.Toybox.Graphics;
+                symbol [ COLOR_TRANSPARENT %tmp.114 343 40 57 ];
+                %tmp.114 = getv %tmp.113 :COLOR_TRANSPARENT;
+                putv self :background %tmp.114;
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 342; @position = 18; @symbol_constdef = [color,342,18,23]; @symbol_type<0> = [Number,342,27,33]; ]
+            const color as Number = 0xFFFFFF;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 343; @position = 18; @symbol_constdef = [background,343,18,28]; ]
+            const background;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 346; @symbol_moduledef = [confirmation_input__keep,346,15,39]; ]
+        module confirmation_input__keep {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 346; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 347; @position = 18; @symbol_constdef = [exclude,347,18,25]; @symbol_type<0> = [Boolean,347,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 350; @symbol_moduledef = [prompt_loc__body_with_title,350,15,42]; ]
+        module prompt_loc__body_with_title {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 350; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 351; @position = 18; @symbol_constdef = [x,351,18,19]; @symbol_type<0> = [Number,351,23,29]; ]
+            const x as Number = 24;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 352; @position = 18; @symbol_constdef = [y,352,18,19]; @symbol_type<0> = [Number,352,23,29]; ]
+            const y as Number = 24;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 355; @symbol_moduledef = [system_icon_dark__search,355,15,39]; ]
+        module system_icon_dark__search {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 355; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 356; @position = 18; @symbol_constdef = [filename,356,18,26]; @symbol_type<0> = [String,356,30,36]; ]
+            const filename as String = "/Users/fabiansperber/Library/Application Support/Garmin/ConnectIQ/Devices/edge1060/system_icon_dark__search.svg";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 357; @position = 18; @symbol_constdef = [disableTransparency,357,18,37]; @symbol_type<0> = [Boolean,357,41,48]; ]
+            const disableTransparency as Boolean = true;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 358; @position = 18; @symbol_constdef = [dithering,358,18,27]; @symbol_type<0> = [String,358,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 359; @position = 18; @symbol_constdef = [automaticPalette,359,18,34]; @symbol_type<0> = [Boolean,359,38,45]; ]
+            const automaticPalette as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 362; @symbol_moduledef = [activity_color_light__text,362,15,41]; ]
+        module activity_color_light__text {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 362; ]
+            <init> {
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen" 364 18 ]
+                symbol [ Graphics %tmp.115 364 31 39 ];
+                %tmp.115 = getm $.Toybox.Graphics;
+                symbol [ COLOR_TRANSPARENT %tmp.116 364 40 57 ];
+                %tmp.116 = getv %tmp.115 :COLOR_TRANSPARENT;
+                putv self :background %tmp.116;
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 363; @position = 18; @symbol_constdef = [color,363,18,23]; @symbol_type<0> = [Number,363,27,33]; ]
+            const color as Number = 0x000000;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 364; @position = 18; @symbol_constdef = [background,364,18,28]; ]
+            const background;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 367; @symbol_moduledef = [confirmation_icon__hint_keep,367,15,43]; ]
+        module confirmation_icon__hint_keep {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 367; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 368; @position = 18; @symbol_constdef = [exclude,368,18,25]; @symbol_type<0> = [Boolean,368,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 371; @symbol_moduledef = [system_icon_dark__save,371,15,37]; ]
+        module system_icon_dark__save {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 371; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 372; @position = 18; @symbol_constdef = [filename,372,18,26]; @symbol_type<0> = [String,372,30,36]; ]
+            const filename as String = "/Users/fabiansperber/Library/Application Support/Garmin/ConnectIQ/Devices/edge1060/system_icon_dark__save.svg";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 373; @position = 18; @symbol_constdef = [disableTransparency,373,18,37]; @symbol_type<0> = [Boolean,373,41,48]; ]
+            const disableTransparency as Boolean = true;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 374; @position = 18; @symbol_constdef = [dithering,374,18,27]; @symbol_type<0> = [String,374,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 375; @position = 18; @symbol_constdef = [automaticPalette,375,18,34]; @symbol_type<0> = [Boolean,375,38,45]; ]
+            const automaticPalette as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 378; @symbol_moduledef = [system_icon_destructive__hint_button_left_middle,378,15,63]; ]
+        module system_icon_destructive__hint_button_left_middle {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 378; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 379; @position = 18; @symbol_constdef = [exclude,379,18,25]; @symbol_type<0> = [Boolean,379,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 382; @symbol_moduledef = [system_icon_light__search,382,15,40]; ]
+        module system_icon_light__search {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 382; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 383; @position = 18; @symbol_constdef = [filename,383,18,26]; @symbol_type<0> = [String,383,30,36]; ]
+            const filename as String = "/Users/fabiansperber/Library/Application Support/Garmin/ConnectIQ/Devices/edge1060/system_icon_light__search.svg";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 384; @position = 18; @symbol_constdef = [disableTransparency,384,18,37]; @symbol_type<0> = [Boolean,384,41,48]; ]
+            const disableTransparency as Boolean = true;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 385; @position = 18; @symbol_constdef = [dithering,385,18,27]; @symbol_type<0> = [String,385,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 386; @position = 18; @symbol_constdef = [automaticPalette,386,18,34]; @symbol_type<0> = [Boolean,386,38,45]; ]
+            const automaticPalette as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 389; @symbol_moduledef = [system_icon_dark__hint_button_left_bottom,389,15,56]; ]
+        module system_icon_dark__hint_button_left_bottom {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 389; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 390; @position = 18; @symbol_constdef = [exclude,390,18,25]; @symbol_type<0> = [Boolean,390,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 393; @symbol_moduledef = [system_icon_positive__hint_button_left_top,393,15,57]; ]
+        module system_icon_positive__hint_button_left_top {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 393; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 394; @position = 18; @symbol_constdef = [exclude,394,18,25]; @symbol_type<0> = [Boolean,394,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 397; @symbol_moduledef = [system_loc__hint_button_right_bottom,397,15,51]; ]
+        module system_loc__hint_button_right_bottom {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 397; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 398; @position = 18; @symbol_constdef = [exclude,398,18,25]; @symbol_type<0> = [Boolean,398,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 401; @symbol_moduledef = [confirmation_icon_dark__hint_reject,401,15,50]; ]
+        module confirmation_icon_dark__hint_reject {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 401; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 402; @position = 18; @symbol_constdef = [filename,402,18,26]; @symbol_type<0> = [String,402,30,36]; ]
+            const filename as String = "/Users/fabiansperber/Library/Application Support/Garmin/ConnectIQ/Devices/edge1060/confirmation_icon_dark__hint_reject.svg";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 403; @position = 18; @symbol_constdef = [disableTransparency,403,18,37]; @symbol_type<0> = [Boolean,403,41,48]; ]
+            const disableTransparency as Boolean = false;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 404; @position = 18; @symbol_constdef = [dithering,404,18,27]; @symbol_type<0> = [String,404,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 405; @position = 18; @symbol_constdef = [automaticPalette,405,18,34]; @symbol_type<0> = [Boolean,405,38,45]; ]
+            const automaticPalette as Boolean = false;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 408; @symbol_moduledef = [confirmation_color_dark__body,408,15,44]; ]
+        module confirmation_color_dark__body {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 408; ]
+            <init> {
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen" 410 18 ]
+                symbol [ Graphics %tmp.117 410 31 39 ];
+                %tmp.117 = getm $.Toybox.Graphics;
+                symbol [ COLOR_TRANSPARENT %tmp.118 410 40 57 ];
+                %tmp.118 = getv %tmp.117 :COLOR_TRANSPARENT;
+                putv self :background %tmp.118;
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 409; @position = 18; @symbol_constdef = [color,409,18,23]; @symbol_type<0> = [Number,409,27,33]; ]
+            const color as Number = 0xEEEEEE;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 410; @position = 18; @symbol_constdef = [background,410,18,28]; ]
+            const background;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 413; @symbol_moduledef = [confirmation_icon_light__hint_confirm,413,15,52]; ]
+        module confirmation_icon_light__hint_confirm {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 413; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 414; @position = 18; @symbol_constdef = [filename,414,18,26]; @symbol_type<0> = [String,414,30,36]; ]
+            const filename as String = "/Users/fabiansperber/Library/Application Support/Garmin/ConnectIQ/Devices/edge1060/confirmation_icon_light__hint_completion.svg";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 415; @position = 18; @symbol_constdef = [disableTransparency,415,18,37]; @symbol_type<0> = [Boolean,415,41,48]; ]
+            const disableTransparency as Boolean = false;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 416; @position = 18; @symbol_constdef = [dithering,416,18,27]; @symbol_type<0> = [String,416,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 417; @position = 18; @symbol_constdef = [automaticPalette,417,18,34]; @symbol_type<0> = [Boolean,417,38,45]; ]
+            const automaticPalette as Boolean = false;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 420; @symbol_moduledef = [prompt_color_dark__title,420,15,39]; ]
+        module prompt_color_dark__title {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 420; ]
+            <init> {
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen" 422 18 ]
+                symbol [ Graphics %tmp.119 422 31 39 ];
+                %tmp.119 = getm $.Toybox.Graphics;
+                symbol [ COLOR_TRANSPARENT %tmp.120 422 40 57 ];
+                %tmp.120 = getv %tmp.119 :COLOR_TRANSPARENT;
+                putv self :background %tmp.120;
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 421; @position = 18; @symbol_constdef = [color,421,18,23]; @symbol_type<0> = [Number,421,27,33]; ]
+            const color as Number = 0xFFFFFF;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 422; @position = 18; @symbol_constdef = [background,422,18,28]; ]
+            const background;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 425; @symbol_moduledef = [system_icon_destructive__cancel,425,15,46]; ]
+        module system_icon_destructive__cancel {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 425; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 426; @position = 18; @symbol_constdef = [filename,426,18,26]; @symbol_type<0> = [String,426,30,36]; ]
+            const filename as String = "/Users/fabiansperber/Library/Application Support/Garmin/ConnectIQ/Devices/edge1060/system_icon_destructive__cancel.svg";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 427; @position = 18; @symbol_constdef = [disableTransparency,427,18,37]; @symbol_type<0> = [Boolean,427,41,48]; ]
+            const disableTransparency as Boolean = true;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 428; @position = 18; @symbol_constdef = [dithering,428,18,27]; @symbol_type<0> = [String,428,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 429; @position = 18; @symbol_constdef = [automaticPalette,429,18,34]; @symbol_type<0> = [Boolean,429,38,45]; ]
+            const automaticPalette as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 432; @symbol_moduledef = [system_icon_light__hint_button_right_bottom,432,15,58]; ]
+        module system_icon_light__hint_button_right_bottom {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 432; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 433; @position = 18; @symbol_constdef = [exclude,433,18,25]; @symbol_type<0> = [Boolean,433,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 436; @symbol_moduledef = [prompt_loc__title,436,15,32]; ]
+        module prompt_loc__title {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 436; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 437; @position = 18; @symbol_constdef = [exclude,437,18,25]; @symbol_type<0> = [Boolean,437,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 440; @symbol_moduledef = [confirmation_font_enhanced_readability__body,440,15,59]; ]
+        module confirmation_font_enhanced_readability__body {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 440; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 441; @position = 18; @symbol_constdef = [exclude,441,18,25]; @symbol_type<0> = [Boolean,441,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 444; @symbol_moduledef = [prompt_color_light__title,444,15,40]; ]
+        module prompt_color_light__title {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 444; ]
+            <init> {
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen" 446 18 ]
+                symbol [ Graphics %tmp.121 446 31 39 ];
+                %tmp.121 = getm $.Toybox.Graphics;
+                symbol [ COLOR_TRANSPARENT %tmp.122 446 40 57 ];
+                %tmp.122 = getv %tmp.121 :COLOR_TRANSPARENT;
+                putv self :background %tmp.122;
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 445; @position = 18; @symbol_constdef = [color,445,18,23]; @symbol_type<0> = [Number,445,27,33]; ]
+            const color as Number = 0x000000;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 446; @position = 18; @symbol_constdef = [background,446,18,28]; ]
+            const background;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 449; @symbol_moduledef = [system_icon_dark__hint_button_right_top,449,15,54]; ]
+        module system_icon_dark__hint_button_right_top {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 449; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 450; @position = 18; @symbol_constdef = [exclude,450,18,25]; @symbol_type<0> = [Boolean,450,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 453; @symbol_moduledef = [system_icon_dark__hint_button_left_middle,453,15,56]; ]
+        module system_icon_dark__hint_button_left_middle {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 453; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 454; @position = 18; @symbol_constdef = [exclude,454,18,25]; @symbol_type<0> = [Boolean,454,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 457; @symbol_moduledef = [confirmation_icon_dark__hint_keep,457,15,48]; ]
+        module confirmation_icon_dark__hint_keep {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 457; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 458; @position = 18; @symbol_constdef = [exclude,458,18,25]; @symbol_type<0> = [Boolean,458,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 461; @symbol_moduledef = [system_icon_light__cancel,461,15,40]; ]
+        module system_icon_light__cancel {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 461; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 462; @position = 18; @symbol_constdef = [filename,462,18,26]; @symbol_type<0> = [String,462,30,36]; ]
+            const filename as String = "/Users/fabiansperber/Library/Application Support/Garmin/ConnectIQ/Devices/edge1060/system_icon_light__cancel.svg";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 463; @position = 18; @symbol_constdef = [disableTransparency,463,18,37]; @symbol_type<0> = [Boolean,463,41,48]; ]
+            const disableTransparency as Boolean = true;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 464; @position = 18; @symbol_constdef = [dithering,464,18,27]; @symbol_type<0> = [String,464,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 465; @position = 18; @symbol_constdef = [automaticPalette,465,18,34]; @symbol_type<0> = [Boolean,465,38,45]; ]
+            const automaticPalette as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 468; @symbol_moduledef = [confirmation_icon_light__hint_reject,468,15,51]; ]
+        module confirmation_icon_light__hint_reject {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 468; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 469; @position = 18; @symbol_constdef = [filename,469,18,26]; @symbol_type<0> = [String,469,30,36]; ]
+            const filename as String = "/Users/fabiansperber/Library/Application Support/Garmin/ConnectIQ/Devices/edge1060/confirmation_icon_light__hint_reject.svg";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 470; @position = 18; @symbol_constdef = [disableTransparency,470,18,37]; @symbol_type<0> = [Boolean,470,41,48]; ]
+            const disableTransparency as Boolean = false;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 471; @position = 18; @symbol_constdef = [dithering,471,18,27]; @symbol_type<0> = [String,471,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 472; @position = 18; @symbol_constdef = [automaticPalette,472,18,34]; @symbol_type<0> = [Boolean,472,38,45]; ]
+            const automaticPalette as Boolean = false;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 475; @symbol_moduledef = [system_icon_light__about,475,15,39]; ]
+        module system_icon_light__about {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 475; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 476; @position = 18; @symbol_constdef = [filename,476,18,26]; @symbol_type<0> = [String,476,30,36]; ]
+            const filename as String = "/Users/fabiansperber/Library/Application Support/Garmin/ConnectIQ/Devices/edge1060/system_icon_light__about.svg";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 477; @position = 18; @symbol_constdef = [disableTransparency,477,18,37]; @symbol_type<0> = [Boolean,477,41,48]; ]
+            const disableTransparency as Boolean = true;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 478; @position = 18; @symbol_constdef = [dithering,478,18,27]; @symbol_type<0> = [String,478,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 479; @position = 18; @symbol_constdef = [automaticPalette,479,18,34]; @symbol_type<0> = [Boolean,479,38,45]; ]
+            const automaticPalette as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 482; @symbol_moduledef = [system_size__toast_icon,482,15,38]; ]
+        module system_size__toast_icon {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 482; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 483; @position = 18; @symbol_constdef = [scaleX,483,18,24]; @symbol_type<0> = [Number,483,28,34]; ]
+            const scaleX as Number = 40;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 484; @position = 18; @symbol_constdef = [scaleRelativeTo,484,18,33]; @symbol_type<0> = [String,484,37,43]; ]
+            const scaleRelativeTo as String = "screen";
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 487; @symbol_moduledef = [system_icon_dark__hint_button_right_middle,487,15,57]; ]
+        module system_icon_dark__hint_button_right_middle {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 487; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 488; @position = 18; @symbol_constdef = [exclude,488,18,25]; @symbol_type<0> = [Boolean,488,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 491; @symbol_moduledef = [confirmation_icon__hint_reject,491,15,45]; ]
+        module confirmation_icon__hint_reject {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 491; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 492; @position = 18; @symbol_constdef = [filename,492,18,26]; @symbol_type<0> = [String,492,30,36]; ]
+            const filename as String = "/Users/fabiansperber/Library/Application Support/Garmin/ConnectIQ/Devices/edge1060/confirmation_icon_dark__hint_reject.svg";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 493; @position = 18; @symbol_constdef = [disableTransparency,493,18,37]; @symbol_type<0> = [Boolean,493,41,48]; ]
+            const disableTransparency as Boolean = false;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 494; @position = 18; @symbol_constdef = [dithering,494,18,27]; @symbol_type<0> = [String,494,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 495; @position = 18; @symbol_constdef = [automaticPalette,495,18,34]; @symbol_type<0> = [Boolean,495,38,45]; ]
+            const automaticPalette as Boolean = false;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 498; @symbol_moduledef = [system_icon_light__hint_action_menu,498,15,50]; ]
+        module system_icon_light__hint_action_menu {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 498; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 499; @position = 18; @symbol_constdef = [exclude,499,18,25]; @symbol_type<0> = [Boolean,499,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 502; @symbol_moduledef = [system_icon_light__hint_button_right_middle,502,15,58]; ]
+        module system_icon_light__hint_button_right_middle {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 502; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 503; @position = 18; @symbol_constdef = [exclude,503,18,25]; @symbol_type<0> = [Boolean,503,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 506; @symbol_moduledef = [system_icon_destructive__hint_button_right_middle,506,15,64]; ]
+        module system_icon_destructive__hint_button_right_middle {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 506; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 507; @position = 18; @symbol_constdef = [exclude,507,18,25]; @symbol_type<0> = [Boolean,507,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 510; @symbol_moduledef = [confirmation_loc__hint_reject,510,15,44]; ]
+        module confirmation_loc__hint_reject {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 510; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 511; @position = 18; @symbol_constdef = [x,511,18,19]; @symbol_type<0> = [Number,511,23,29]; ]
+            const x as Number = 124;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 512; @position = 18; @symbol_constdef = [y,512,18,19]; @symbol_type<0> = [Number,512,23,29]; ]
+            const y as Number = 639;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 513; @position = 18; @symbol_constdef = [horizontalJustification,513,18,41]; @symbol_type<0> = [String,513,45,51]; ]
+            const horizontalJustification as String = "center";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 514; @position = 18; @symbol_constdef = [verticalJustification,514,18,39]; @symbol_type<0> = [String,514,43,49]; ]
+            const verticalJustification as String = "center";
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 517; @symbol_moduledef = [confirmation_icon_dark__hint_delete,517,15,50]; ]
+        module confirmation_icon_dark__hint_delete {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 517; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 518; @position = 18; @symbol_constdef = [filename,518,18,26]; @symbol_type<0> = [String,518,30,36]; ]
+            const filename as String = "/Users/fabiansperber/Library/Application Support/Garmin/ConnectIQ/Devices/edge1060/confirmation_icon_dark__hint_delete.svg";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 519; @position = 18; @symbol_constdef = [disableTransparency,519,18,37]; @symbol_type<0> = [Boolean,519,41,48]; ]
+            const disableTransparency as Boolean = false;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 520; @position = 18; @symbol_constdef = [dithering,520,18,27]; @symbol_type<0> = [String,520,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 521; @position = 18; @symbol_constdef = [automaticPalette,521,18,34]; @symbol_type<0> = [Boolean,521,38,45]; ]
+            const automaticPalette as Boolean = false;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 524; @symbol_moduledef = [activity_color_dark__background,524,15,46]; ]
+        module activity_color_dark__background {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 524; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 525; @position = 18; @symbol_constdef = [color,525,18,23]; @symbol_type<0> = [Number,525,27,33]; ]
+            const color as Number = 0x191919;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 526; @position = 18; @symbol_constdef = [background,526,18,28]; @symbol_type<0> = [Number,526,32,38]; ]
+            const background as Number = 0x191919;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 529; @symbol_moduledef = [system_icon_light__hint_button_left_bottom,529,15,57]; ]
+        module system_icon_light__hint_button_left_bottom {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 529; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 530; @position = 18; @symbol_constdef = [exclude,530,18,25]; @symbol_type<0> = [Boolean,530,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 533; @symbol_moduledef = [system_icon_positive__hint_button_left_middle,533,15,60]; ]
+        module system_icon_positive__hint_button_left_middle {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 533; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 534; @position = 18; @symbol_constdef = [exclude,534,18,25]; @symbol_type<0> = [Boolean,534,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 537; @symbol_moduledef = [system_size__menu_icon,537,15,37]; ]
+        module system_size__menu_icon {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 537; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 538; @position = 18; @symbol_constdef = [scaleX,538,18,24]; @symbol_type<0> = [Number,538,28,34]; ]
+            const scaleX as Number = 80;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 539; @position = 18; @symbol_constdef = [scaleY,539,18,24]; @symbol_type<0> = [Number,539,28,34]; ]
+            const scaleY as Number = 80;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 540; @position = 18; @symbol_constdef = [scaleRelativeTo,540,18,33]; @symbol_type<0> = [String,540,37,43]; ]
+            const scaleRelativeTo as String = "screen";
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 543; @symbol_moduledef = [system_icon_destructive__warning,543,15,47]; ]
+        module system_icon_destructive__warning {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 543; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 544; @position = 18; @symbol_constdef = [filename,544,18,26]; @symbol_type<0> = [String,544,30,36]; ]
+            const filename as String = "/Users/fabiansperber/Library/Application Support/Garmin/ConnectIQ/Devices/edge1060/system_icon_destructive__warning.svg";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 545; @position = 18; @symbol_constdef = [disableTransparency,545,18,37]; @symbol_type<0> = [Boolean,545,41,48]; ]
+            const disableTransparency as Boolean = true;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 546; @position = 18; @symbol_constdef = [dithering,546,18,27]; @symbol_type<0> = [String,546,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 547; @position = 18; @symbol_constdef = [automaticPalette,547,18,34]; @symbol_type<0> = [Boolean,547,38,45]; ]
+            const automaticPalette as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 550; @symbol_moduledef = [system_loc__hint_button_right_middle,550,15,51]; ]
+        module system_loc__hint_button_right_middle {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 550; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 551; @position = 18; @symbol_constdef = [exclude,551,18,25]; @symbol_type<0> = [Boolean,551,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 554; @symbol_moduledef = [system_icon_dark__cancel,554,15,39]; ]
+        module system_icon_dark__cancel {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 554; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 555; @position = 18; @symbol_constdef = [filename,555,18,26]; @symbol_type<0> = [String,555,30,36]; ]
+            const filename as String = "/Users/fabiansperber/Library/Application Support/Garmin/ConnectIQ/Devices/edge1060/system_icon_dark__cancel.svg";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 556; @position = 18; @symbol_constdef = [disableTransparency,556,18,37]; @symbol_type<0> = [Boolean,556,41,48]; ]
+            const disableTransparency as Boolean = true;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 557; @position = 18; @symbol_constdef = [dithering,557,18,27]; @symbol_type<0> = [String,557,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 558; @position = 18; @symbol_constdef = [automaticPalette,558,18,34]; @symbol_type<0> = [Boolean,558,38,45]; ]
+            const automaticPalette as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 561; @symbol_moduledef = [prompt_size__body_with_title,561,15,43]; ]
+        module prompt_size__body_with_title {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 561; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 562; @position = 18; @symbol_constdef = [width,562,18,23]; @symbol_type<0> = [Number,562,27,33]; ]
+            const width as Number = 432;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 563; @position = 18; @symbol_constdef = [height,563,18,24]; @symbol_type<0> = [Number,563,28,34]; ]
+            const height as Number = 548;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 566; @symbol_moduledef = [system_loc__hint_button_right_top,566,15,48]; ]
+        module system_loc__hint_button_right_top {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 566; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 567; @position = 18; @symbol_constdef = [exclude,567,18,25]; @symbol_type<0> = [Boolean,567,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 570; @symbol_moduledef = [system_color_light__text,570,15,39]; ]
+        module system_color_light__text {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 570; ]
+            <init> {
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen" 572 18 ]
+                symbol [ Graphics %tmp.123 572 31 39 ];
+                %tmp.123 = getm $.Toybox.Graphics;
+                symbol [ COLOR_TRANSPARENT %tmp.124 572 40 57 ];
+                %tmp.124 = getv %tmp.123 :COLOR_TRANSPARENT;
+                putv self :background %tmp.124;
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 571; @position = 18; @symbol_constdef = [color,571,18,23]; @symbol_type<0> = [Number,571,27,33]; ]
+            const color as Number = 0x000000;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 572; @position = 18; @symbol_constdef = [background,572,18,28]; ]
+            const background;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 575; @symbol_moduledef = [system_icon_light__check,575,15,39]; ]
+        module system_icon_light__check {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 575; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 576; @position = 18; @symbol_constdef = [filename,576,18,26]; @symbol_type<0> = [String,576,30,36]; ]
+            const filename as String = "/Users/fabiansperber/Library/Application Support/Garmin/ConnectIQ/Devices/edge1060/system_icon_light__check.svg";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 577; @position = 18; @symbol_constdef = [disableTransparency,577,18,37]; @symbol_type<0> = [Boolean,577,41,48]; ]
+            const disableTransparency as Boolean = true;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 578; @position = 18; @symbol_constdef = [dithering,578,18,27]; @symbol_type<0> = [String,578,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 579; @position = 18; @symbol_constdef = [automaticPalette,579,18,34]; @symbol_type<0> = [Boolean,579,38,45]; ]
+            const automaticPalette as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 582; @symbol_moduledef = [confirmation_input__reject,582,15,41]; ]
+        module confirmation_input__reject {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 582; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 583; @position = 18; @symbol_constdef = [y1,583,18,20]; @symbol_type<0> = [Number,583,24,30]; ]
+            const y1 as Number = 592;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 584; @position = 18; @symbol_constdef = [x1,584,18,20]; @symbol_type<0> = [Number,584,24,30]; ]
+            const x1 as Number = 21;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 585; @position = 18; @symbol_constdef = [y2,585,18,20]; @symbol_type<0> = [Number,585,24,30]; ]
+            const y2 as Number = 689;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 586; @position = 18; @symbol_constdef = [x2,586,18,20]; @symbol_type<0> = [Number,586,24,30]; ]
+            const x2 as Number = 227;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 589; @symbol_moduledef = [system_icon_light__revert,589,15,40]; ]
+        module system_icon_light__revert {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 589; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 590; @position = 18; @symbol_constdef = [filename,590,18,26]; @symbol_type<0> = [String,590,30,36]; ]
+            const filename as String = "/Users/fabiansperber/Library/Application Support/Garmin/ConnectIQ/Devices/edge1060/system_icon_light__revert.svg";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 591; @position = 18; @symbol_constdef = [disableTransparency,591,18,37]; @symbol_type<0> = [Boolean,591,41,48]; ]
+            const disableTransparency as Boolean = true;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 592; @position = 18; @symbol_constdef = [dithering,592,18,27]; @symbol_type<0> = [String,592,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 593; @position = 18; @symbol_constdef = [automaticPalette,593,18,34]; @symbol_type<0> = [Boolean,593,38,45]; ]
+            const automaticPalette as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 596; @symbol_moduledef = [system_size__subwindow,596,15,37]; ]
+        module system_size__subwindow {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 596; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 597; @position = 18; @symbol_constdef = [exclude,597,18,25]; @symbol_type<0> = [Boolean,597,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 600; @symbol_moduledef = [system_icon_positive__hint_button_left_bottom,600,15,60]; ]
+        module system_icon_positive__hint_button_left_bottom {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 600; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 601; @position = 18; @symbol_constdef = [exclude,601,18,25]; @symbol_type<0> = [Boolean,601,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 604; @symbol_moduledef = [system_icon_dark__check,604,15,38]; ]
+        module system_icon_dark__check {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 604; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 605; @position = 18; @symbol_constdef = [filename,605,18,26]; @symbol_type<0> = [String,605,30,36]; ]
+            const filename as String = "/Users/fabiansperber/Library/Application Support/Garmin/ConnectIQ/Devices/edge1060/system_icon_dark__check.svg";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 606; @position = 18; @symbol_constdef = [disableTransparency,606,18,37]; @symbol_type<0> = [Boolean,606,41,48]; ]
+            const disableTransparency as Boolean = true;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 607; @position = 18; @symbol_constdef = [dithering,607,18,27]; @symbol_type<0> = [String,607,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 608; @position = 18; @symbol_constdef = [automaticPalette,608,18,34]; @symbol_type<0> = [Boolean,608,38,45]; ]
+            const automaticPalette as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 611; @symbol_moduledef = [confirmation_loc__hint_keep,611,15,42]; ]
+        module confirmation_loc__hint_keep {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 611; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 612; @position = 18; @symbol_constdef = [exclude,612,18,25]; @symbol_type<0> = [Boolean,612,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 615; @symbol_moduledef = [confirmation_loc__hint_delete,615,15,44]; ]
+        module confirmation_loc__hint_delete {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 615; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 616; @position = 18; @symbol_constdef = [x,616,18,19]; @symbol_type<0> = [Number,616,23,29]; ]
+            const x as Number = 240;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 617; @position = 18; @symbol_constdef = [y,617,18,19]; @symbol_type<0> = [Number,617,23,29]; ]
+            const y as Number = 646;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 618; @position = 18; @symbol_constdef = [horizontalJustification,618,18,41]; @symbol_type<0> = [String,618,45,51]; ]
+            const horizontalJustification as String = "center";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 619; @position = 18; @symbol_constdef = [verticalJustification,619,18,39]; @symbol_type<0> = [String,619,43,49]; ]
+            const verticalJustification as String = "center";
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 622; @symbol_moduledef = [system_icon_positive__hint_action_menu,622,15,53]; ]
+        module system_icon_positive__hint_action_menu {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 622; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 623; @position = 18; @symbol_constdef = [exclude,623,18,25]; @symbol_type<0> = [Boolean,623,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 626; @symbol_moduledef = [system_icon_positive__hint_button_right_middle,626,15,61]; ]
+        module system_icon_positive__hint_button_right_middle {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 626; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 627; @position = 18; @symbol_constdef = [exclude,627,18,25]; @symbol_type<0> = [Boolean,627,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 630; @symbol_moduledef = [system_icon_light__hint_button_left_middle,630,15,57]; ]
+        module system_icon_light__hint_button_left_middle {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 630; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 631; @position = 18; @symbol_constdef = [exclude,631,18,25]; @symbol_type<0> = [Boolean,631,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 634; @symbol_moduledef = [system_icon_dark__hint_button_right_bottom,634,15,57]; ]
+        module system_icon_dark__hint_button_right_bottom {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 634; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 635; @position = 18; @symbol_constdef = [exclude,635,18,25]; @symbol_type<0> = [Boolean,635,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 638; @symbol_moduledef = [system_icon_positive__hint_button_right_bottom,638,15,61]; ]
+        module system_icon_positive__hint_button_right_bottom {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 638; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 639; @position = 18; @symbol_constdef = [exclude,639,18,25]; @symbol_type<0> = [Boolean,639,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 642; @symbol_moduledef = [system_icon_dark__revert,642,15,39]; ]
+        module system_icon_dark__revert {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 642; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 643; @position = 18; @symbol_constdef = [filename,643,18,26]; @symbol_type<0> = [String,643,30,36]; ]
+            const filename as String = "/Users/fabiansperber/Library/Application Support/Garmin/ConnectIQ/Devices/edge1060/system_icon_dark__revert.svg";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 644; @position = 18; @symbol_constdef = [disableTransparency,644,18,37]; @symbol_type<0> = [Boolean,644,41,48]; ]
+            const disableTransparency as Boolean = true;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 645; @position = 18; @symbol_constdef = [dithering,645,18,27]; @symbol_type<0> = [String,645,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 646; @position = 18; @symbol_constdef = [automaticPalette,646,18,34]; @symbol_type<0> = [Boolean,646,38,45]; ]
+            const automaticPalette as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 649; @symbol_moduledef = [confirmation_icon_light__hint_delete,649,15,51]; ]
+        module confirmation_icon_light__hint_delete {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 649; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 650; @position = 18; @symbol_constdef = [filename,650,18,26]; @symbol_type<0> = [String,650,30,36]; ]
+            const filename as String = "/Users/fabiansperber/Library/Application Support/Garmin/ConnectIQ/Devices/edge1060/confirmation_icon_light__hint_delete.svg";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 651; @position = 18; @symbol_constdef = [disableTransparency,651,18,37]; @symbol_type<0> = [Boolean,651,41,48]; ]
+            const disableTransparency as Boolean = false;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 652; @position = 18; @symbol_constdef = [dithering,652,18,27]; @symbol_type<0> = [String,652,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 653; @position = 18; @symbol_constdef = [automaticPalette,653,18,34]; @symbol_type<0> = [Boolean,653,38,45]; ]
+            const automaticPalette as Boolean = false;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 656; @symbol_moduledef = [system_icon_dark__question,656,15,41]; ]
+        module system_icon_dark__question {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 656; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 657; @position = 18; @symbol_constdef = [filename,657,18,26]; @symbol_type<0> = [String,657,30,36]; ]
+            const filename as String = "/Users/fabiansperber/Library/Application Support/Garmin/ConnectIQ/Devices/edge1060/system_icon_dark__question.svg";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 658; @position = 18; @symbol_constdef = [disableTransparency,658,18,37]; @symbol_type<0> = [Boolean,658,41,48]; ]
+            const disableTransparency as Boolean = true;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 659; @position = 18; @symbol_constdef = [dithering,659,18,27]; @symbol_type<0> = [String,659,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 660; @position = 18; @symbol_constdef = [automaticPalette,660,18,34]; @symbol_type<0> = [Boolean,660,38,45]; ]
+            const automaticPalette as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 663; @symbol_moduledef = [system_icon_light__discard,663,15,41]; ]
+        module system_icon_light__discard {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 663; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 664; @position = 18; @symbol_constdef = [filename,664,18,26]; @symbol_type<0> = [String,664,30,36]; ]
+            const filename as String = "/Users/fabiansperber/Library/Application Support/Garmin/ConnectIQ/Devices/edge1060/system_icon_light__discard.svg";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 665; @position = 18; @symbol_constdef = [disableTransparency,665,18,37]; @symbol_type<0> = [Boolean,665,41,48]; ]
+            const disableTransparency as Boolean = true;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 666; @position = 18; @symbol_constdef = [dithering,666,18,27]; @symbol_type<0> = [String,666,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 667; @position = 18; @symbol_constdef = [automaticPalette,667,18,34]; @symbol_type<0> = [Boolean,667,38,45]; ]
+            const automaticPalette as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 670; @symbol_moduledef = [device_info,670,15,26]; ]
+        module device_info {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 670; ]
+            <init> {
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen" 672 18 ]
+                symbol [ Toybox %tmp.126 672 32 38 ];
+                %tmp.126 = getv ? :Toybox;
+                symbol [ System %tmp.127 672 39 45 ];
+                %tmp.127 = getv %tmp.126 :System;
+                symbol [ SCREEN_SHAPE_RECTANGLE %tmp.128 672 46 68 ];
+                %tmp.128 = getv %tmp.127 :SCREEN_SHAPE_RECTANGLE;
+                putv self :screenShape %tmp.128;
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 671; @position = 18; @symbol_constdef = [screenWidth,671,18,29]; @symbol_type<0> = [Number,671,33,39]; ]
+            const screenWidth as Number = 480;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 672; @position = 18; @symbol_constdef = [screenShape,672,18,29]; ]
+            const screenShape;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 673; @position = 18; @symbol_constdef = [hasNightMode,673,18,30]; @symbol_type<0> = [Boolean,673,34,41]; ]
+            const hasNightMode as Boolean = true;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 674; @position = 18; @symbol_constdef = [hasGpu,674,18,24]; @symbol_type<0> = [Boolean,674,28,35]; ]
+            const hasGpu as Boolean = false;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 675; @position = 18; @symbol_constdef = [screenHeight,675,18,30]; @symbol_type<0> = [Number,675,34,40]; ]
+            const screenHeight as Number = 800;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 676; @position = 18; @symbol_constdef = [hasTouchScreen,676,18,32]; @symbol_type<0> = [Boolean,676,36,43]; ]
+            const hasTouchScreen as Boolean = true;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 677; @position = 18; @symbol_constdef = [hasEnhancedReadabilityMode,677,18,44]; @symbol_type<0> = [Boolean,677,48,55]; ]
+            const hasEnhancedReadabilityMode as Boolean = false;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 680; @symbol_moduledef = [confirmation_icon_dark__hint_confirm,680,15,51]; ]
+        module confirmation_icon_dark__hint_confirm {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 680; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 681; @position = 18; @symbol_constdef = [filename,681,18,26]; @symbol_type<0> = [String,681,30,36]; ]
+            const filename as String = "/Users/fabiansperber/Library/Application Support/Garmin/ConnectIQ/Devices/edge1060/confirmation_icon_dark__hint_completion.svg";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 682; @position = 18; @symbol_constdef = [disableTransparency,682,18,37]; @symbol_type<0> = [Boolean,682,41,48]; ]
+            const disableTransparency as Boolean = false;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 683; @position = 18; @symbol_constdef = [dithering,683,18,27]; @symbol_type<0> = [String,683,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 684; @position = 18; @symbol_constdef = [automaticPalette,684,18,34]; @symbol_type<0> = [Boolean,684,38,45]; ]
+            const automaticPalette as Boolean = false;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 687; @symbol_moduledef = [prompt_font__body_no_title,687,15,41]; ]
+        module prompt_font__body_no_title {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 687; ]
+            <init> {
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen" 688 18 ]
+                symbol [ Graphics %tmp.129 688 34 42 ];
+                %tmp.129 = getm $.Toybox.Graphics;
+                symbol [ TEXT_JUSTIFY_CENTER %tmp.130 688 43 62 ];
+                %tmp.130 = getv %tmp.129 :TEXT_JUSTIFY_CENTER;
+                symbol [ Graphics %tmp.131 688 63 71 ];
+                %tmp.131 = getm $.Toybox.Graphics;
+                symbol [ TEXT_JUSTIFY_VCENTER %tmp.132 688 72 92 ];
+                %tmp.132 = getv %tmp.131 :TEXT_JUSTIFY_VCENTER;
+                %tmp.133 = bitor %tmp.130 %tmp.132;
+                putv self :justification %tmp.133;
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen" 689 18 ]
+                symbol [ Graphics %tmp.134 689 25 33 ];
+                %tmp.134 = getm $.Toybox.Graphics;
+                symbol [ FONT_GLANCE_NUMBER %tmp.135 689 34 52 ];
+                %tmp.135 = getv %tmp.134 :FONT_GLANCE_NUMBER;
+                putv self :font %tmp.135;
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 688; @position = 18; @symbol_constdef = [justification,688,18,31]; ]
+            const justification;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 689; @position = 18; @symbol_constdef = [font,689,18,22]; ]
+            const font;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 692; @symbol_moduledef = [prompt_size__title_icon,692,15,38]; ]
+        module prompt_size__title_icon {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 692; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 693; @position = 18; @symbol_constdef = [scaleX,693,18,24]; @symbol_type<0> = [Number,693,28,34]; ]
+            const scaleX as Number = 108;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 694; @position = 18; @symbol_constdef = [scaleY,694,18,24]; @symbol_type<0> = [Number,694,28,34]; ]
+            const scaleY as Number = 108;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 695; @position = 18; @symbol_constdef = [scaleRelativeTo,695,18,33]; @symbol_type<0> = [String,695,37,43]; ]
+            const scaleRelativeTo as String = "screen";
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 698; @symbol_moduledef = [system_icon_dark__warning,698,15,40]; ]
+        module system_icon_dark__warning {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 698; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 699; @position = 18; @symbol_constdef = [filename,699,18,26]; @symbol_type<0> = [String,699,30,36]; ]
+            const filename as String = "/Users/fabiansperber/Library/Application Support/Garmin/ConnectIQ/Devices/edge1060/system_icon_dark__warning.svg";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 700; @position = 18; @symbol_constdef = [disableTransparency,700,18,37]; @symbol_type<0> = [Boolean,700,41,48]; ]
+            const disableTransparency as Boolean = true;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 701; @position = 18; @symbol_constdef = [dithering,701,18,27]; @symbol_type<0> = [String,701,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 702; @position = 18; @symbol_constdef = [automaticPalette,702,18,34]; @symbol_type<0> = [Boolean,702,38,45]; ]
+            const automaticPalette as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 705; @symbol_moduledef = [prompt_loc__title_icon,705,15,37]; ]
+        module prompt_loc__title_icon {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 705; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 706; @position = 18; @symbol_constdef = [x,706,18,19]; @symbol_type<0> = [Number,706,23,29]; ]
+            const x as Number = 240;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 707; @position = 18; @symbol_constdef = [y,707,18,19]; @symbol_type<0> = [Number,707,23,29]; ]
+            const y as Number = 86;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 708; @position = 18; @symbol_constdef = [horizontalJustification,708,18,41]; @symbol_type<0> = [String,708,45,51]; ]
+            const horizontalJustification as String = "center";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 709; @position = 18; @symbol_constdef = [verticalJustification,709,18,39]; @symbol_type<0> = [String,709,43,49]; ]
+            const verticalJustification as String = "center";
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 712; @symbol_moduledef = [prompt_font_enhanced_readability__title,712,15,54]; ]
+        module prompt_font_enhanced_readability__title {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 712; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 713; @position = 18; @symbol_constdef = [exclude,713,18,25]; @symbol_type<0> = [Boolean,713,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 716; @symbol_moduledef = [prompt_color_dark__body,716,15,38]; ]
+        module prompt_color_dark__body {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 716; ]
+            <init> {
+[ "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen" 718 18 ]
+                symbol [ Graphics %tmp.136 718 31 39 ];
+                %tmp.136 = getm $.Toybox.Graphics;
+                symbol [ COLOR_TRANSPARENT %tmp.137 718 40 57 ];
+                %tmp.137 = getv %tmp.136 :COLOR_TRANSPARENT;
+                putv self :background %tmp.137;
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 717; @position = 18; @symbol_constdef = [color,717,18,23]; @symbol_type<0> = [Number,717,27,33]; ]
+            const color as Number = 0xFFFFFF;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 718; @position = 18; @symbol_constdef = [background,718,18,28]; ]
+            const background;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 721; @symbol_moduledef = [confirmation_icon__hint_delete,721,15,45]; ]
+        module confirmation_icon__hint_delete {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 721; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 722; @position = 18; @symbol_constdef = [filename,722,18,26]; @symbol_type<0> = [String,722,30,36]; ]
+            const filename as String = "/Users/fabiansperber/Library/Application Support/Garmin/ConnectIQ/Devices/edge1060/confirmation_icon_dark__hint_delete.svg";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 723; @position = 18; @symbol_constdef = [disableTransparency,723,18,37]; @symbol_type<0> = [Boolean,723,41,48]; ]
+            const disableTransparency as Boolean = false;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 724; @position = 18; @symbol_constdef = [dithering,724,18,27]; @symbol_type<0> = [String,724,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 725; @position = 18; @symbol_constdef = [automaticPalette,725,18,34]; @symbol_type<0> = [Boolean,725,38,45]; ]
+            const automaticPalette as Boolean = false;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 728; @symbol_moduledef = [system_icon_light__hint_button_right_top,728,15,55]; ]
+        module system_icon_light__hint_button_right_top {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 728; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 729; @position = 18; @symbol_constdef = [exclude,729,18,25]; @symbol_type<0> = [Boolean,729,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 732; @symbol_moduledef = [confirmation_size__body,732,15,38]; ]
+        module confirmation_size__body {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 732; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 733; @position = 18; @symbol_constdef = [width,733,18,23]; @symbol_type<0> = [Number,733,27,33]; ]
+            const width as Number = 460;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 734; @position = 18; @symbol_constdef = [height,734,18,24]; @symbol_type<0> = [Number,734,28,34]; ]
+            const height as Number = 671;
+        }
+        [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 737; @symbol_moduledef = [system_icon_positive__check,737,15,42]; ]
+        module system_icon_positive__check {
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 737; ]
+            <init> {
+            }
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 738; @position = 18; @symbol_constdef = [filename,738,18,26]; @symbol_type<0> = [String,738,30,36]; ]
+            const filename as String = "/Users/fabiansperber/Library/Application Support/Garmin/ConnectIQ/Devices/edge1060/system_icon_positive__check.svg";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 739; @position = 18; @symbol_constdef = [disableTransparency,739,18,37]; @symbol_type<0> = [Boolean,739,41,48]; ]
+            const disableTransparency as Boolean = true;
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 740; @position = 18; @symbol_constdef = [dithering,740,18,27]; @symbol_type<0> = [String,740,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 741; @position = 18; @symbol_constdef = [automaticPalette,741,18,34]; @symbol_type<0> = [Boolean,741,38,45]; ]
+            const automaticPalette as Boolean = true;
+        }
+    }
 }
-[ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B2713-00/source/Rez.mcgen"; @line = 1; ]
+[ @file = "/Users/fabiansperber/Documents/Uni/Master_Cloud/Edge_HR2Power/bin/gen/006-B4962-00/source/Rez.mcgen"; @line = 1; ]
 <init> {
 }
